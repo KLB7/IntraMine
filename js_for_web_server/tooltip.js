@@ -861,14 +861,14 @@ function showhintAtferSettingHTML(hintContents, obj, e, tipwidth, isAnImage) {
 
 	// Check if mouse is still over element (which must have
 	// class hintanchor or plainhintanchor)
-	let stillOver = mouseStillOverTipOwner(obj);
+	let stillOver = true; //mouseStillOverTipOwner(obj);
 
 	if (!stillOver)
 		{
 		hintElement.style.visibility = "hidden";
 		hintElement.style.left = "-500px";
 		removeClass(obj, anchorClassName);
-		tipIsShowing = false;
+		tipIsShowing = false;		
 		return;
 		}
 
@@ -974,6 +974,8 @@ function hideTipJustInCase(obj) {
 	hideTip();
 }
 
+const hintDelay = ms => new Promise(resolve => setTimeout(resolve, ms));
+
 function mouseStillOverTipOwner(obj) {
 	let stillOver = false;
 
@@ -994,11 +996,25 @@ function mouseStillOverTipOwner(obj) {
 		stillOver = (c === 'hidden') ? true : false;
 		if (!stillOver)
 			{
-			let hoveredElement = document.querySelectorAll(':hover');
-			hoveredElement = hoveredElement[hoveredElement.length - 1];
-			if (typeof(hoveredElement) !== 'undefined' && typeof(hoveredElement.innerHTML) !== 'undefined' && hoveredElement.innerHTML === obj.innerHTML)
+			//console.log("Delaying");
+			//await hintDelay(100);
+			c = window.getComputedStyle(el).getPropertyValue('border-top-style');
+			stillOver = (c === 'hidden') ? true : false;
+			if (!stillOver)
 				{
-				stillOver = true;
+				let hoveredElement = document.querySelectorAll(':hover');
+				hoveredElement = hoveredElement[hoveredElement.length - 1];
+				if (typeof(hoveredElement) !== 'undefined' && typeof(hoveredElement.innerHTML) !== 'undefined' && hoveredElement.innerHTML === obj.innerHTML)
+					{
+					stillOver = true;
+					}
+				else if (typeof(hoveredElement) !== 'undefined')
+					{
+					if (hasClass(hoveredElement, "invisiblehintanchor"))
+						{
+							stillOver = true;
+						}
+					}
 				}
 			}
 		}
@@ -1084,6 +1100,8 @@ function writeMessageToWindow(str) {
 		errorElem.innerHTML = "<p>" + str + "</p>";
 		}
 }
+
+
 
 if (window.addEventListener)
 	window.addEventListener("load", createhintbox, false);

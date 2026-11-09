@@ -6,7 +6,7 @@ function initSaveAsDialog() {
 	if (driveSelector !== null)
 		{
 		let driveSelected = driveSelector.value;
-		selectTheDirectory(null, driveSelected);
+		saveAsSelectTheDirectory(null, driveSelected);
 		}
 
 	// TEST ONLY
@@ -23,21 +23,21 @@ function initSaveAsDialog() {
 		//remote : weAreRemote,
 		//mobile : onMobile
 	}, function(el, file) {
-		selectTheDirectory(el, file);
+		saveAsSelectTheDirectory(el, file);
 	}, function(dir) {
-		selectCollapsedDirectory(dir);
+		saveAsSelectCollapsedDirectory(dir);
 	}, function() {
 		doSaveAsPickerResize();
 	});
 	
-	document.getElementById("dirpickerMainContainer").addEventListener('keydown', dirKey);
+	document.getElementById("dirpickerMainContainer").addEventListener('keydown', saveAsDirKey);
 
 }
 
-function driveChangedNew(tree_id, value) {
+function saveAsDriveChangedNew(tree_id, value) {
 	let e1 = document.getElementById(tree_id);
 	e1.innerHTML = '';
-	selectTheDirectory(e1, value);
+	saveAsSelectTheDirectory(e1, value);
 
 	$('#' + tree_id).fileTree({
 		root : value,
@@ -49,9 +49,9 @@ function driveChangedNew(tree_id, value) {
 		//pacifierID : 'spinner',
 		//remote : weAreRemote
 	}, function(el, file) {
-		selectTheDirectory(el, file);
+		saveAsSelectTheDirectory(el, file);
 	}, function(dir) {
-		selectCollapsedDirectory(dir);
+		saveAsSelectCollapsedDirectory(dir);
 	}, function() {
 		doSaveAsPickerResize();
 	});
@@ -61,7 +61,7 @@ function currentSortOrder() {
 	return("name_ascending");
 	}
 
-function selectTheDirectory(el, file) {
+function saveAsSelectTheDirectory(el, file) {
 	// Remember pick, and show it in "pickerDisplayedDirectory".
 	// Trim any file name first, though.
 	if (file.length === 0)
@@ -87,7 +87,7 @@ function selectTheDirectory(el, file) {
 	document.getElementById('pickerDisplayedDirectory').innerHTML = file;
 }
 
-function selectCollapsedDirectory(dir) {
+function saveAsSelectCollapsedDirectory(dir) {
 	if (dir.length === 0)
 		{
 		return;
@@ -97,17 +97,17 @@ function selectCollapsedDirectory(dir) {
 }
 
 // Handle Escape and Enter keys when directory picker is visible.
-function dirKey(e) {
+function saveAsDirKey(e) {
 	let code = e.code;
 	if (code === "Escape")
 		{
-		hideNewFilePicker();
+		saveAsHideNewFilePicker();
 		document.getElementById('newFullPathField').value = '';
 		e.preventDefault();
 		}
 	else if (code === "Enter")
 		{
-		setFullPathFromPicker();
+		setSaveAsFullPathFromPicker();
 		e.preventDefault();
 		}
 }
@@ -126,9 +126,9 @@ function showSaveAsFilePicker() {
 }
 
 // On "OK" in the dir picker: set dir and file name.
-function setFullPathFromPicker() {
+function setSaveAsFullPathFromPicker() {
 	document.getElementById('newFullPathField').value = document.getElementById('pickerDisplayedDirectory').innerHTML + document.getElementById('newFileName').value;
-	hideNewFilePicker();
+	saveAsHideNewFilePicker();
 
 	let newFilePath = document.getElementById('newFullPathField').value;
 
@@ -138,7 +138,7 @@ function setFullPathFromPicker() {
 		}
 }
 
-function hideNewFilePicker() {
+function saveAsHideNewFilePicker() {
 	let picker = document.getElementById("dirpickerMainContainer");
 	if (picker !== null)
 		{
@@ -252,23 +252,53 @@ async function saveFileAs(newFilePath) {
 	}
 }
 
+function shouldDoNewFile() {
+	let result = false;
+	if (typeof doNewFile !== 'undefined')
+		{
+		if (doNewFile)
+			{
+			result = true;
+			}
+		}
+
+	return(result);
+}
+
+function clearNewFile() {
+	if (typeof doNewFile !== 'undefined')
+		{
+		doNewFile = false;
+		}
+}
+
 // Based on editor.js#saveFile().
 async function finallyDoTheSaveAs(path) {
-	// TEST ONLY
-	console.log("finallyDoTheSaveAs for path |" + path + "|");
-	//return;
-
+	let newFileParameter = '';
+	if (shouldDoNewFile())
+		{
+		newFileParameter = '&doNewFile=1';
+		}
+	
 	let originalPath = path;
 	showSpinner();
-	let contents = myCodeMirror.doc.getValue();
-	let originalContents = contents;
+
+	let contents = 'none';
+	if (newFileParameter === '')
+		{
+		contents = myCodeMirror.doc.getValue();
+		contents = contents.replace(/%/g, "%25");
+		contents = encodeURIComponent(contents);
+		contents = encodeURIComponent(contents); // sic
+		}
+	
+	//let originalContents = contents;
 	// '%' needs encoding in contents, to survive the encodeURIComponent() below.
-	contents = contents.replace(/%/g, "%25");
+	
 	// And the same for path.
 	path = path.replace(/%/g, "%25");
 	path = encodeURIComponent(path);
-	contents = encodeURIComponent(contents);
-	contents = encodeURIComponent(contents); // sic
+	
 
 	try {
 		let theAction = 'http://' + mainIP + ':' + ourServerPort + '/';
@@ -278,7 +308,7 @@ async function finallyDoTheSaveAs(path) {
 			headers: {
 			'Content-Type': 'application/x-www-form-urlencoded',
 		  },
-		  body: 'req=saveas&file=' + path + '&contents='
+		  body: 'req=saveas&file=' + path + newFileParameter + '&contents='
 		  + contents
 		});
 		if (response.ok)
@@ -292,19 +322,28 @@ async function finallyDoTheSaveAs(path) {
 				}
 			else
 				{
-				// Reload.
+				// Reload, or show new file
 				// Example full href:
 				// http://192.168.40.8:43131/Editor/?href=C:/perlprogs/IntraMine/docs/IntraMine%20July%2021%202025.txt#497
-				let oldHref = window.location.href;
-				let newHref = oldHref.replace(/\/\?href=([^#]+)/, "/?href=" + path);
-
-				sleepABit(500);
-
-				window.location.href = newHref;
+				if (newFileParameter === '')
+					{
+					let oldHref = window.location.href;
+					let newHref = oldHref.replace(/\/\?href=([^#]+)/, "/?href=" + path);
+	
+					sleepABit(500);
+	
+					window.location.href = newHref;
+					}
+				else // new file
+					{
+					editOpen(originalPath);
+					}
 				}
+			clearNewFile();
 			}
 		else
 			{
+			clearNewFile();
 			// We reached our target server, but it returned an error
 			// TODO make this less offensive.
 			let e1 = document.getElementById("editor_error");
@@ -313,6 +352,8 @@ async function finallyDoTheSaveAs(path) {
 			}
 	}
 	catch(error) {
+		clearNewFile();
+
 		// There was a connection error of some sort
 		// TODO make this less vague.
 		let e1 = document.getElementById("editor_error");

@@ -7,6 +7,9 @@
 
 const delay = ms => new Promise(res => setTimeout(res, ms));
 
+// An id (incremented) for Mermaid diagrams.
+let mermInt = 1;
+
 let markerMainElement = document.getElementById(cmTextHolderName);
 if (markerMainElement === null)
 	{
@@ -157,9 +160,6 @@ function reJump(delayMsec) {
 		let lineNumberStr = sessionStorage.getItem('lineNumberStr');
 		if (lineNumberStr !== null && lineNumberStr !== "")
 			{
-			// TEST ONLY
-			//console.log("Session line number is there, |" + lineNumberStr + "|");
-	
 			setTimeout(function() {
 				clearSessionLineNumber();
 				}, 4000);
@@ -180,15 +180,17 @@ function reJump(delayMsec) {
 		// strip leading '#'
 		h = h.replace(/^#/, '');
 		h = decodeURIComponent(h);
+		// TEST ONLY
+		//console.log("Before: |" + h + "|");
+		h = slugifyHeading(h);
+		// TEST ONLY
+		//console.log(" AFTER: |" + h + "|");
 		if (h.indexOf('"') == 0)
 			{
 			h = h.substring(1);
 			h = h.substring(0, h.length - 1);
 			}
 
-		// TEST ONLY
-		//console.log("reJump hash: |" + h + "|");
-		
 		if (isNaN(h))
 			{
 			let el = getElementForHash(h);
@@ -196,9 +198,6 @@ function reJump(delayMsec) {
 				{
 				let simplerHCopy = h.toLowerCase();
 				simplerHCopy = simplerHCopy.replace(/\W/g, '_');
-
-				// TEST ONLY
-				//console.log("Looking for simpler |" + simplerHCopy + "|");
 
 				el = document.getElementById(simplerHCopy);
 				}		
@@ -234,12 +233,38 @@ function reJump(delayMsec) {
 			{
 			if (!isNaN(lineNumberStr))
 				{
-				// TEST ONLY
-				//console.log("Calling reJumpToLineNumber for line " + lineNumberStr);
 				reJumpToLineNumber(lineNumberStr, delayMsec);
 				}
 			}
 		}
+}
+
+/**
+ * Converts a heading string into a clean, URL-safe slug.
+ * @param {string} headingText - The raw text to slugify.
+ * @returns {string} The cleaned, hyphenated slug.
+ */
+function slugifyHeading(headingText) {
+    if (!headingText) return "";
+
+    // 1. Strip out markdown inline elements first (bold, italics, code blocks)
+    let cleanText = headingText;
+    cleanText = cleanText.replace(/\*\*|__/g, "");  // Strip bold syntax
+    cleanText = cleanText.replace(/\*|_/g, "");     // Strip italic syntax
+    cleanText = cleanText.replace(/`/g, "");        // Strip inline backtick code syntax
+    cleanText = cleanText.replace(/<[^>]*>/g, "");  // Strip inline HTML tags (like <kbd>)
+
+    // 2. Convert to lowercase
+    cleanText = cleanText.toLowerCase();
+
+    // 3. Strip all characters that are NOT letters, numbers, spaces, hyphens, or underscores
+    // The 'u' flag enables Unicode property escapes (\p) for global language support
+    cleanText = cleanText.replace(/[^\p{L}\p{M}\p{N}\s\-_]/gu, "");
+
+    // 4. Replace spaces with single hyphens
+    cleanText = cleanText.replace(/\s+/g, "-");
+
+    return cleanText;
 }
 
 function clearSessionLineNumber() {
@@ -274,9 +299,6 @@ function markdownJump() {
 	let markdownLineNumber = Number(markdownLineNumberStr);
 	++markdownLineNumber;
 
-	// TEST ONLY
-	//console.log("markdownJump looking for " + markdownLineNumberStr);
-
 	// Note sure why I was deleting the remembered line number,
 	// leaving it in for now.
 	//localStorage.removeItem(markdownLineNumberKey);
@@ -308,9 +330,6 @@ function markdownJump() {
 	for (let i = 0; i < kids.length; ++i)
 		{
 		let kidsName = kids[i].nodeName;
-
-		// TEST ONLY
-		//console.log("NODENAME: " + kidsName + " at i " + i);
 
 		if ( kidsName === 'P' || kidsName === 'DIV' || kidsName === 'H1'
 				|| kidsName === 'H2' || kidsName === 'H3' || kidsName === 'H4'
@@ -376,9 +395,6 @@ function markdownJump() {
 			}
 		else if (kidsName === 'UL' || kidsName === 'OL')
 			{
-			// TEST ONLY
-			//console.log("IN LIST");
-
 			const listItems = kids[i].children;
 			if (listItems.length === 0)
 				{
@@ -395,9 +411,6 @@ function markdownJump() {
 					el = listItems[j];
 					isSubElement = true;
 					parentElementOffset = kids[i].offsetTop - textDivOffset;
-					// TEST ONLY
-					//console.log("j " + j);
-
 					elementOffset = j * el.offsetHeight; // odd hack, but it works
 					//el = kids[i];
 					done = true;
@@ -411,14 +424,10 @@ function markdownJump() {
 						let subkidsName = subkids[k].nodeName;
 						if (subkidsName === 'UL' || subkidsName === 'OL')
 							{
-							// TEST ONLY
-							//console.log("In sublist");
 							const sublistItems = subkids[k].children;
 							for (let n = 0; n < sublistItems.length; ++n)
 								{
 								++lineNumber;
-								// TEST ONLY
-								//console.log("Checking " + subkidsName + " item " + n + ", line " + lineNumber);
 								if (lineNumber >= markdownLineNumber)
 									{
 									el = listItems[j];
@@ -529,7 +538,6 @@ function preLineHeight() {
 		}
 	}
 
-	//console.log("PRE height: " + lineHeightInPixels); // Typ. around 17
 	return (lineHeightInPixels);
 }
 
@@ -572,8 +580,6 @@ function getElementForHash(h) {
 				{
 				if (!isNaN(hCopy))
 					{
-					// TEST ONLY
-					//console.log("viewerStart.js#449");
 					reJumpToLineNumber(hCopy);
 					break;
 					}
@@ -621,9 +627,6 @@ async function reJumpToLineNumber(h, delayMsec) {
 		lineNum = rows.length - 1;
 		}
 
-	// TEST ONLY
-	//console.log("Looking for line number |" + lineNum + "|");
-	
 	if (lineNum >= 0)
 		{
 		let el = rows[lineNum];
@@ -660,9 +663,6 @@ async function reJumpToLineNumber(h, delayMsec) {
 				let rowLineStr = rowID.substring(1);
 				let rowLineNumber = parseInt(rowLineStr, 10);
 
-				// TEST ONLY
-				//console.log("Line number for that row is |" + rowLineNumber + "|");
-
 				while (rowLineNumber > lineNum && rowNum > 0)
 					{
 					--rowNum;
@@ -672,8 +672,6 @@ async function reJumpToLineNumber(h, delayMsec) {
 						rowID = el.id;
 						rowLineStr = rowID.substring(1);
 						rowLineNumber = parseInt(rowLineStr, 10);
-						// TEST ONLY
-						//console.log("rowline " + rowLineNumber + " seen on row " + rowNum);
 						}
 					else
 						{
@@ -772,7 +770,7 @@ function positionViewItems() {
 
 function finishStartup(reloading = false) {
 
-	if (thePath.match(/\.(txt|log|bat)$/))
+	if (thePath.match(/\.(txt|log|bat|pod)$/))
 		{
 		// use lolight highlighting, and process footnote popup math
 		putInLolightElements();
@@ -802,8 +800,6 @@ function finishStartup(reloading = false) {
 		showMainContent();
 		}, 500);
 
-	// TEST ONLY
-	//console.log("STARTED");
 }
 
 // Call back to Viewer service with req=reloadnoncmfile and 'FULLPATH'.
@@ -837,17 +833,35 @@ async function reloadNonCM(shortServerName, port, useEditorCache) {
 				// Redo MathJax since content has changed.
 				if (typeof MathJax !== 'undefined')
 					{
-					MathJax.typesetPromise([contentDiv]).then(() => {
-						;//console.log('Typesetting complete');
-					}).catch((err) => console.log(err.message));
-
-					setTimeout(doPopupMath, 100);
+					if (typeof MathJax.typesetPromise !== 'undefined')
+						{
+						MathJax.typesetPromise([contentDiv]).then(() => {
+							;//console.log('Typesetting complete');
+						}).catch((err) => console.log(err.message));
+	
+						setTimeout(doPopupMath, 100);
+						}
 					}
 
 				// Needed for reload, but not for initial load. Arg.
 				if (typeof lolight === 'function') {
 					lolight();
 					}
+
+				// A first attempt at Mermaid refresh
+				if (typeof window.mermaid === 'object')
+					{
+					window.delayedCallMermaid();
+					// Older way:
+					//await window.mermaid.run();
+					//checkAndRunMathJaxAndMermaidForPopups();
+					}
+				else
+					{
+					//console.log("mermaid is not defined")
+					}
+
+				initializeIndicatorHandling();
 
 				//finishReload(); too late
 				startReloadCheck();
@@ -1099,8 +1113,12 @@ function lolightTokWrapped(kv) {
 }
 
 let mathJaxPollingTimer = 0;
-function checkAndRunMathJaxForPopups() {
-	mathJaxPollingTimer = setInterval(waitAndRunMathJaxForPopups, 200);
+let mermaidPollingTimer = 0;
+function checkAndRunMathJaxAndMermaidForPopups() {
+	if ((typeof usingMathJax !== 'undefined') && usingMathJax)
+		{
+		mathJaxPollingTimer = setInterval(waitAndRunMathJaxForPopups, 200);
+		}
 }
 
 function waitAndRunMathJaxForPopups() {
@@ -1147,25 +1165,15 @@ function putInMathForPopups(el) {
 	let text = el.innerHTML;
 
 	// Now MathJax.
-	if (text.indexOf('_START_MATH_') >= 0)
-		{
-		//console.log("INITIAL Math start seen.");
-		// if (typeof MathJax === 'undefined')
-		// 	{
-		// 	console.log("BUT MathJax is NOT DEFINED!");
-		// 	}
-		}
 	if (typeof MathJax !== 'undefined')
 		{
 		text = text.replace(/_START_MATH_(.*?)_END_MATH_/g, (match) => {return mathit(match)});
 		}
+	
 	el.innerHTML = text;
 }
+
 function mathit(text) {
-	// if (text.indexOf('_START_MATH_') >= 0)
-	// 	{
-	// 	console.log("Math start seen.");
-	// 	}
 	text = text.replace("_START_MATH_", "");
 	text = text.replace("_END_MATH_", "");
 	text = decodeURIComponent(text);
@@ -1176,12 +1184,122 @@ function mathit(text) {
 		let rawText = String.raw({ raw: [text] });
 		const mathNode = MathJax.tex2chtml(rawText);
 		const htmlString = mathNode.outerHTML;
-
-		//text = horribleEscape(text);
-
 		text = htmlString;
 		}
 	text = encodeURIComponent(text);
+
+	return(text);
+}
+
+
+
+function doFootnoteMermaidDiagrams() {
+	if (thePath.match(/\.(txt|log|bat)$/))
+		{
+		putInMermaidForPopups();
+		//document.querySelectorAll('.footenoteref').forEach(xputInMermaidForPopups);
+		document.querySelectorAll('.rawHTML').forEach(putInMermaidForFootnoteBodies);
+		}
+}
+
+async function putInMermaidForPopups() {
+	const elements = document.querySelectorAll(".footenoteref");
+	const renderPromises = Array.from(elements).map(async (el, index) => {
+		let text = el.innerHTML //textContent
+			.replace(/&gt;/g, ">")
+			.replace(/&lt;/g, "<");
+
+		if (text.indexOf('__START_MERMAID__') >= 0)
+			{
+			const matches = [...text.matchAll(/__START_MERMAID__(.*?)__END_MERMAID__/gs)];
+			for (const match of matches)
+				{
+				const fullMatchText = match[0];
+				try {
+				const renderedSvgText = await mermaidit(fullMatchText);
+				
+				text = text.replace(fullMatchText, renderedSvgText);
+				} catch (error) {
+					if (window.mermaid.parseError) {
+						try { window.mermaid.parseError(); } catch (_) { }
+				}
+				}
+			}
+		el.innerHTML = text;
+		}
+	});
+	await Promise.all(renderPromises);
+}
+
+async function putInMermaidForFootnoteBodies(el) {
+	if (typeof el.innerHTML === 'undefined') {
+		return;
+	}
+	let text = el.innerHTML;
+
+
+	if (text.indexOf('__START_MERMAID__') >= 0) {
+		// 1. Convert matchAll into a true array
+		const matches = [...text.matchAll(/__START_MERMAID__(.*?)__END_MERMAID__/gs)];
+		
+		for (const match of matches) {
+			// FIX: Extract index 0 to get the actual text string, not the match array object!
+			const fullMatchText = match[0]; 
+			
+			// Await the rendered SVG text from your async function
+			const renderedSvgText = await mermaiditForFootnoteBodies(fullMatchText);
+			
+			// Replace the text in the master string
+			text = text.replace(fullMatchText, renderedSvgText);
+		}
+	}
+	
+	el.innerHTML = text;
+}
+
+async function mermaidit(text) {
+	text = text.replace("__START_MERMAID__", "");
+	text = text.replace("__END_MERMAID__", "");
+	text = decodeURIComponent(text);
+	if (typeof text !== 'undefined' && text !== null)
+		{
+		text = horribleUnescape(text);
+
+		// Apply Mermaid
+		text = text.replace('<div class="mermaid">', '');
+		text = text.replace('</div>', '');
+		let uniqueID = 'merm' + String(mermInt++);
+		try {
+			const { svg } = await window.mermaid.render(uniqueID, text);
+			text = '<div class="mermaid">' + svg + '</div>';
+		} catch(error) {
+			console.log("Mermaid error, text |" + text + "|");
+		}
+		}
+	text = encodeURIComponent(text);
+	
+	return(text);
+}
+
+async function mermaiditForFootnoteBodies(text) {
+	text = text.replace("__START_MERMAID__", "");
+	text = text.replace("__END_MERMAID__", "");
+	text = decodeURIComponent(text);
+	if (typeof text !== 'undefined' && text !== null)
+		{
+		// Apply Mermaid
+		text = text.replace('<div class="mermaid">', '');
+		text = text.replace('</div>', '');
+		text = text.replaceAll("&gt;", ">"); 
+		let uniqueID = 'merm' + String(mermInt++);
+		try {
+		const { svg } = await window.mermaid.render(uniqueID, text);
+		text = '<div class="mermaid">' + svg + '</div>';
+		} catch(error) {
+			console.log("Mermaid error, text |" + text + "|");
+		}
+		}
+	// Footnote bodies don't want this: text = encodeURIComponent(text);
 
 	return(text);
 }
@@ -1691,6 +1809,9 @@ function markHitsInScrollbar(textClassName, scrollHitClassName) {
 			}
 		}
 	
+	// arrowHeight is no  more in modern browser.
+	arrowHeight = 0;
+
 	let usableTextHeight = textViewableHeight - arrowMultiplier * arrowHeight;
 	
 	let elements = document.getElementsByClassName(textClassName);
@@ -1712,9 +1833,6 @@ function markHitsInScrollbar(textClassName, scrollHitClassName) {
 }
 
 function markDiffsInScrollbar(scrollHitClassName) {
-	// TEST ONLY
-	//console.log("markDiffsInScrollbar called.");
-
 	// Remove any current scroll markers (for when we are reloading).
 	removeElementsByClass(scrollHitClassName);
 
@@ -1724,7 +1842,6 @@ function markDiffsInScrollbar(scrollHitClassName) {
 		maintainShowHideDiffs();
 		return;
 		}
-	//console.log("still here numdiffs is |" + numDiffArrayEntries + "|");
 
 	// Light themes want a slightly whiter thumb for diff markers to show up.
 	// Revision, this is done unconditionally in non_cm_text.css.
@@ -1775,6 +1892,9 @@ function markDiffsInScrollbar(scrollHitClassName) {
 			}
 		}
 	
+	// arrowHeight is no more in modern browsers.
+	arrowHeight = 0;
+
 	let usableTextHeight = textViewableHeight - arrowMultiplier * arrowHeight;
 
 	for (let i = 0; i < numDiffArrayEntries; ++i)
@@ -1791,7 +1911,7 @@ function markDiffsInScrollbar(scrollHitClassName) {
 			{
 			continue;
 			}
-		//console.log("Line |" + lineNum + "|");
+		
 		let rowElem = document.getElementById("R" + lineNum);
 		if (rowElem !== null)
 			{
@@ -1813,7 +1933,6 @@ function markDiffsInScrollbar(scrollHitClassName) {
 }
 
 async function reloadDiffs(scrollHitClassName) {
-	//console.log("reloadDiffs");
 	let theAction = 'http://' + mainIP + ':' + ourServerPort + '/?req=reloadDiffs' + '&FULLPATH=' + encodeURIComponent(thePath);
 
 	textDiffChangedLines.length = 0;
@@ -1877,8 +1996,6 @@ async function reloadDiffs(scrollHitClassName) {
 							}
 
 						textDiffChangedLines.push(diffs[i]);
-						// TEST ONLY
-						//console.log("PUSHED |" + diffs[i] + "|");
 						}
 					}
 
@@ -2252,8 +2369,6 @@ function matchBraces() {
 						if (braceClassMatches !== null)
 							{
 							let braceClass = braceClassMatches[1];
-							// TEST ONLY
-							//console.log("Brace class: " + braceClass);
 							doOtherBrace(tdElem, dir, braceClass);
 							}
 						break;
@@ -2453,10 +2568,9 @@ if (thePath.match(/\.(pl|pm|cgi|t)$/i))
 	}
 
 ready(finishStartup);
-if (typeof usingMathJax !== 'undefined')
+
+
+if (((typeof usingMathJax !== 'undefined') && usingMathJax) || ((typeof usingMermaid !== 'undefined') && usingMermaid))
 	{
-	if (usingMathJax)
-		{
-		ready(checkAndRunMathJaxForPopups);
-		}
+	ready(checkAndRunMathJaxAndMermaidForPopups);
 	}

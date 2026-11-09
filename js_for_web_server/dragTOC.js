@@ -74,7 +74,7 @@ function addDragger(reloading=false) {
     
     let right = (100-cur-separatorPercent);
     rightPane.style.width = right + '%';
-
+   
     paneSep.addEventListener('mousedown', startDraggingSeparator);
 
     //TEST ONLY

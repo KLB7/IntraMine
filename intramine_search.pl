@@ -32,6 +32,7 @@ use elasticsearcher;
 use swarmserver;
 use win_wide_filepaths;
 use ext;
+use open_using_default_handler;
 
 binmode(STDOUT, ":encoding(UTF-8)");
 Win32::SetConsoleCP(65001);
@@ -91,6 +92,7 @@ $RequestAction{'req|results'}  = \&SearchResults;              # req=results
 $RequestAction{'dir'}          = \&GetDirsAndFiles;            # $formH->{'dir'} is directory path
 $RequestAction{'/test/'}       = \&SelfTest;                   # Ask this server to test itself.
 $RequestAction{'req|docCount'} = \&CountOfIndexedDocuments;    # see eg test_programs/test_Search.pl
+$RequestAction{'req|showhtml'} = \&ShowHTML;                   # Ask a browser to open HTML files
 
 #$RequestAction{'req|id'} = \&Identify; 			# req=id
 
@@ -903,4 +905,15 @@ sub TextDocxPdfLine {
 		. '</li>';    # No edit link.
 
 	return ($result);
+}
+
+sub ShowHTML {
+	my ($obj, $formH, $peeraddress) = @_;
+	my $path = (defined($formH->{'path'})) ? $formH->{'path'} : '';
+	if ($path eq '')
+		{
+		return ('nopath');
+		}
+
+	return (OpenUsingDefaultHandler($path));
 }

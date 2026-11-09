@@ -72,6 +72,7 @@ Search4.png
 
 Some Search limitations
 =======================
+ - files over 700 KB in size will not be indexed. (In practice this doesn't usually miss any important files.)
  - as mentioned, IntraMine's Elasticsearch-based search is always case insensitive.
  - only whole words can be searched for, although they can be prefixed with $ or % or @
  - operators are not indexed. For example you can't search for "++$hitCounter" exactly, and in fact you'll get better results if you search for just "$hitCounter".

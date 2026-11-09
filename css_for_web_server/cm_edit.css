@@ -61,6 +61,8 @@ pointer-events: none;
 .CodeMirror-hscrollbar::-webkit-scrollbar-thumb {
   background: #C0C0C0; /* Dark gray thumb */
 }
+/*  temp out 
 #scrollTextRightOfContents {
 	scrollbar-color: #C0C0C0 white;
 }
+*/

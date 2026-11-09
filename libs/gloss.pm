@@ -111,9 +111,12 @@ sub Gloss {
 	my $unorderedListDepth = 0;    # 0 1 2 for no list, top level, second level.
 	my $justDidHeadingOrHr = 0;
 	# We're in a table from a line that starts with TABLE|[_ \t:.-]? until a line with no tabs.
-	my $inATable     = 0;
-	my $inACodeBlock = 0;          # Set if see CODE on a line by itself,
-								   # continue until ENDCODE on a line by itself.
+	# Or a "toothpick" table, with '|' in a header row and a delimiter row with at least one '|'.
+	my $inATable            = 0;
+	my $haveGlossTables     = 0;
+	my $haveToothpickTables = 0;
+	my $inACodeBlock        = 0;    # Set if see CODE on a line by itself,
+									# continue until ENDCODE on a line by itself.
 		# For ATX-style headings  eg "## heading", require a blank line before the heading line.
 	my $lineIsBlank       = 1;
 	my $lineBeforeIsBlank = 1;    # Initally there is no line before, so it's kinda blank:)
@@ -189,13 +192,35 @@ sub Gloss {
 			$lineIsBlank = 0;
 			}
 
-		if ($lines[$i] =~ m!^TABLE($|[_ \t:.-])!)
+		# A fairly early check to see if we're in a TABLE.
+		# Some things just below depend on it.
+		if (!$inATable || $inATable == 1)
 			{
-			$inATable = 1;
+			if ($lines[$i] =~ m!^TABLE($|[_ \t:.-])!)
+				{
+				$inATable = 1;
+				++$haveGlossTables;
+				}
+			elsif ($inATable && $lines[$i] !~ m!\t!)
+				{
+				$inATable = 0;
+				}
 			}
-		elsif ($inATable && $lines[$i] !~ m!\t!)
+		# Check for toothpick tables too.
+		if (!$inATable || $inATable == 2)
 			{
-			$inATable = 0;
+			if (   $i < $numLines - 1
+				&& $lines[$i + 1] =~ m!^[+= |:\-]+$!
+				&& index($lines[$i + 1], '|') >= 0
+				&& index($lines[$i],     '|') >= 0)
+				{
+				$inATable = 2;
+				++$haveToothpickTables;
+				}
+			elsif ($inATable && index($lines[$i], '|') < 0)
+				{
+				$inATable = 0;
+				}
 			}
 
 		# See if we're entering or leaving a code block.
@@ -208,12 +233,21 @@ sub Gloss {
 		# and lolight will style them when the page is ready.
 		if (!$inATable)
 			{
-			if ($lines[$i] eq 'CODE')
+			if (
+				   $lines[$i] eq 'CODE'
+				|| (!$inACodeBlock && $lines[$i] =~ m!^ {0,3}````*\s*[^`]*$!)
+				|| (!$inACodeBlock && $lines[$i] =~ m!^ {0,3}~~~~?\s*[^~]*$!)
+				|| (  !$inACodeBlock
+					&& $lines[$i] =~ m!^ {0,3}~~~~~~*\s*[^~]*$!
+					&& $lines[$i - 1] =~ m!^<tr><td></td></tr>!)
+				)
 				{
-				$lines[$i] = '_STARTCB_FL_';
 				$inACodeBlock = 1;
+				$lines[$i] = '_STARTCB_FL_';
 				}
-			elsif ($lines[$i] eq 'ENDCODE')
+			elsif ($lines[$i] eq 'ENDCODE'
+				|| ($inACodeBlock == 1 && $lines[$i] =~ m!^ {0,3}````*\s*$!)
+				|| ($inACodeBlock == 1 && $lines[$i] =~ m!^ {0,3}~~~~*\s*$!))
 				{
 				$lines[$i] = '_STARTCB_FL_';
 				$inACodeBlock = 0;
@@ -222,7 +256,7 @@ sub Gloss {
 
 		# Highlight code blocks. Actual highlighting is done by
 		# viewerStart.js#finishStartup().
-		if ($inACodeBlock)
+		if ($inACodeBlock == 1)
 			{
 			if ($lines[$i] ne '_STARTCB_FL_')
 				{
@@ -237,6 +271,22 @@ sub Gloss {
 				}
 			}
 
+		# Code blocks, done with at least four leading spaces: do line by line
+		# trimming four spaces.
+		if ($inACodeBlock != 1)
+			{
+			if (index($lines[$i], '    ') == 0)
+				{
+				$lines[$i]    = substr($lines[$i], 4);
+				$lines[$i]    = '_STARTCB_ ' . $lines[$i] . '_ENDCB_';
+				$inACodeBlock = 2;
+				}
+			else
+				{
+				$inACodeBlock = 0;
+				}
+			}
+
 		AddEmphasis(\$lines[$i]);
 
 		if (!$inATable)
@@ -245,7 +295,8 @@ sub Gloss {
 			OrderedList(\$lines[$i], \$orderedListNum, \$secondOrderListNum);
 
 			# ATX-style headings eg "## heading".
-			if ($lines[$i] =~ m!^#+\s+! && ($lineBeforeIsBlank || !$HashHeadingRequireBlankBefore))
+			if ($lines[$i] =~ m!^ {0,3}#+\s+!
+				&& ($lineBeforeIsBlank || !$HashHeadingRequireBlankBefore))
 				{
 				if ($i > 0)
 					{
@@ -258,7 +309,7 @@ sub Gloss {
 				$justDidHeadingOrHr = 1;
 				}
 			# Underlines -> hr or heading. Heading requires altering line before underline.
-			elsif ($i > 0 && $lines[$i] =~ m!^[=~-][=~-]([=~-]+)$!)
+			elsif ($i > 0 && $lines[$i] =~ m!^ {0,3}[_\*=~-][_\*=~-]([_\*=~-]+)$!)
 				{
 				my $underline = $1;
 				if (length($underline) <= 2)    # ie three or four total
@@ -478,7 +529,15 @@ sub Gloss {
 		}
 
 	# Tables, see below.
-	PutTablesInText(\@lines, \%bqLineIIsIndented);
+	if ($haveGlossTables)
+		{
+		PutTablesInText(\@lines, \%bqLineIIsIndented);
+		}
+
+	if ($haveToothpickTables)
+		{
+		PutToothpickTablesInText(\@lines, \%bqLineIIsIndented);
+		}
 
 	# Put in web links and double-quoted full path links.
 	for (my $i = 0 ; $i < @lines ; ++$i)
@@ -889,7 +948,11 @@ sub AddEmphasis {
 	# For italic and bold, avoid a space or tab as the last character,
 	# to prevent bolding "*this, but *this doesn't always" etc.
 	$$lineR =~ s!\*\*(.*?[^\s])\*\*!<strong>$1</strong>!g;
-	$$lineR =~ s!\*(.*?[^\s])\*!<em>$1</em>!g;
+	$$lineR =~ s!\*(.*?[^\s\*])\*!<em>$1</em>!g;
+	$$lineR =~ s!~~([^~]+)~~!<del>$1</del>!g;
+	# $$lineR =~ s{(?<!\w)___([^\s_](?:.*?_?[^\s_])?)___(?!\w)}{<strong><em>$1</em></strong>}g;
+	# $$lineR =~ s{(?<!\w)__([^\s_](?:.*?_?[^\s_])?)__(?!\w)}{<strong>$1</strong>}g;
+	# $$lineR =~ s{(?<!\w)_([^\s_](?:.*?[^\s_])?)_(?!\w)}{<em>$1</em>}g;
 
 	# # ***code*** **bold** *italic*  (NOTE __bold__  _italic_ not done, they mess up file paths).
 	# # Require non-whitespace before trailing *, avoiding *this and *that mentions.
@@ -918,7 +981,11 @@ sub AddEmphasis {
 
 	$$lineR =~ s!(TODO)!<span class='notabene'>\&#127895;$1</span>!;
 	$$lineR =~ s!(REMINDERS?)!<span class='notabene'>\&#127895;$1</span>!;
-	$$lineR =~ s!(NOTE)(\W)!<span class='notabene'>$1</span>$2!;
+	$$lineR =~ s!\[?\!?(NOTE)\]?(\W|$)!<span class='notabene'>ℹ️$1</span>$2!;
+	$$lineR =~ s!\[?\!?(TIP)\]?(\W|$)!<span class='tipabene'>\&#128161;$1</span>$2!;
+	$$lineR =~ s!\[?\!?(IMPORTANT)\]?(\W|$)!<span class='importantabene'>\&#10071;$1</span>$2!;
+	$$lineR =~ s!\[?\!?(WARNING)\]?(\W|$)!<span class='warningabene'>\&#9888;$1</span>$2!;
+	$$lineR =~ s!\[?\!?(CAUTION)\]?(\W|$)!<span class='cautionabene'>\&#128721;$1</span>$2!;
 	$$lineR =~
 s!(BUGS?)!<span class='textSymbol' style='color: Crimson;'>\&#128029;</span><span class='notabene'>$1</span>!;
 	$$lineR =~ s!^\=\>!<span class='textSymbol' style='color: Green;'>\&#9755;</span>!
@@ -1163,7 +1230,7 @@ sub Heading {
 		}
 
 	# ### style heading, heading is on $lineR.
-	if ($$lineR =~ m!^(#.+)$!)
+	if ($$lineR =~ m!^ {0,3}(#.+)$!)
 		{
 		$isHashedHeader = 1;
 		$beforeHeader   = '';
@@ -1623,6 +1690,386 @@ sub DoTableRows {
 		}
 
 	return ($idx);
+}
+
+sub PutToothpickTablesInText {
+	my ($lines_A, $bqLineIsIndentedH) = @_;
+	my $numLines = @$lines_A;
+	my %alignmentString;
+	$alignmentString{'L'} = " class='left_cell'";
+	$alignmentString{'R'} = " class='right_cell'";
+	$alignmentString{'C'} = " class='centered_cell'";
+	my $lastDataIdx = 0;
+
+	for (my $i = 0 ; $i < $numLines ; ++$i)
+		{
+		# With $i indexing the header line, look for a following line of pure |-: characters
+		# (alignment line). There might be a second header line just above $i.
+		# Num columns in header and alignment must agree or no table.
+		if (   $i < $numLines - 1
+			&& $lines_A->[$i + 1] =~ m!^<tr><td>([+= |:\-]+)</td></tr>!
+			&& index($lines_A->[$i + 1], '|') >= 0
+			&& index($lines_A->[$i],     '|') >= 0)
+			{
+			my $numColumns   = 0;
+			my $idx          = $i;
+			my $startIdx     = $idx;
+			my $dataStartIdx = $idx + 2;
+
+			# Preliminary pass, determine the maximum number of columns. For toothpick
+			# tables, the (immediate) header and the alignment line must agree.
+			my @colAlignment;    # 'L', 'C', 'R' for Left, Center, Right
+			GetNumToothpickColsAndAlignment($startIdx, $numLines, $lines_A, \$numColumns,
+				\@colAlignment);
+			if ($numColumns < 1)
+				{
+				++$i;
+				next;
+				}
+
+			# Do the first header row.
+			PutToothpickTableRow($lines_A, $startIdx, 'th', $numColumns, \%alignmentString,
+				\@colAlignment);
+			# There could be a second header row above the first one.
+			if ($i > 0 && index($lines_A->[$i - 1], '|') >= 0)
+				{
+				#--$idx;
+				--$startIdx;
+				PutToothpickTableRow($lines_A, $startIdx, 'th', $numColumns, \%alignmentString,
+					\@colAlignment);
+				}
+
+			# Shrink the algnment row and close header, start data.
+			$lines_A->[$idx + 1] = "</head><tbody><tr class='reallyshrunkrow'>";
+			$lines_A->[$idx + 1] .= "<td></td>" x $numColumns;
+			$lines_A->[$idx + 1] .= "</tr>";
+			# Start the table, with optional title.
+			StartNewToothpickTable($lines_A, $startIdx, $bqLineIsIndentedH);
+
+			# Do the data rows
+			my $dataIdx = $dataStartIdx;
+			while (
+				$dataIdx < $numLines
+				&& (index($lines_A->[$dataIdx], '|') >= 0
+					|| JustOneBlankLine($lines_A, $dataIdx, $numLines))
+				)
+				{
+				PutToothpickTableRow($lines_A, $dataIdx, 'td', $numColumns, \%alignmentString,
+					\@colAlignment);
+				++$dataIdx;
+				}
+
+			# Try to pick up a MultiMarkdown table caption.
+			if ($dataIdx < $numLines && $lines_A->[$dataIdx] =~ m!(\[.+?\])!)
+				{
+				my $caption = $1;
+				$lines_A->[$dataIdx] = "<tr class='reallyshrunkrow'><td></td></tr>";
+				InsertToothpickCaption($lines_A, $startIdx, $caption);
+				}
+
+			EndToothpickTable($lines_A, $dataIdx, $numLines);
+
+			$i           = $dataIdx;
+			$lastDataIdx = $dataIdx;
+			}
+		}
+
+}
+
+# $tableStartIdx is the index of the first header row (there might be a following one).
+# Here we're just getting the new table started on the first header row.
+sub StartNewToothpickTable {
+	my ($lines_A, $tableStartIdx, $bqLineIsIndentedH) = @_;
+	my $isIndented       = (defined($bqLineIsIndentedH->{$tableStartIdx})) ? 1   : 0;
+	my $placeHolderClass = ($isIndented) ? " class='INDENTED_TABLE_PLACEHOLDER'" : "";
+
+	$lines_A->[$tableStartIdx] =
+		"</tbody></table><div$placeHolderClass><table class='bordered'><thead>"
+		. $lines_A->[$tableStartIdx];
+}
+
+sub InsertToothpickCaption {
+	my ($lines_A, $startIdx, $caption) = @_;
+	$caption =~ s!^\[!!;
+	$caption =~ s!\]$!!;
+	$lines_A->[$startIdx] =~
+s!<table class='bordered'><thead>!<table class='bordered'><caption>$caption</caption><thead>!;
+}
+
+sub EndToothpickTable {
+	my ($lines_A, $idx, $numLines) = @_;
+	# Stop/start table on the last line matched.
+	# No start of new table if we're at the bottom.
+	if ($idx == $numLines)
+		{
+		$lines_A->[$idx - 1] = $lines_A->[$idx - 1] . '</tbody></table></div>';
+		}
+	else
+		{
+		$lines_A->[$idx - 1] = $lines_A->[$idx - 1] . '</tbody></table></div><table><tbody>';
+		}
+}
+
+sub JustOneBlankLine {
+	my ($lines_A, $dataIdx, $numLines) = @_;
+	my $result             = 0;
+	my $currentLineIsBlank = 0;
+	if ($lines_A->[$dataIdx] =~ m!^<tr><td>(.*?)</td></tr>!)
+		{
+		my $content = $1;
+		if ($content eq '')
+			{
+			$currentLineIsBlank = 1;
+			}
+		}
+
+	if (!$currentLineIsBlank)
+		{
+		if (   $lines_A->[$dataIdx] =~ m!<tr\s+class\=['"]shrunkrow['"]>!
+			|| $lines_A->[$dataIdx] =~ m!<tr\s+class\=['"]reallyshrunkrow['"]>!
+			|| $lines_A->[$dataIdx] eq '')
+			{
+			$currentLineIsBlank = 1;
+			}
+		}
+
+	if ($currentLineIsBlank)
+		{
+		if ($dataIdx < $numLines - 1)
+			{
+			if ($lines_A->[$dataIdx + 1] =~ m!^<tr><td>(.+?)</td></tr>!)
+				{
+				# Check that table syntax continues and it's not the start
+				# of another table.
+				if (index($lines_A->[$dataIdx + 1], '|') >= 0)
+					{
+					if ($dataIdx == $numLines - 1)
+						{
+						# End of text, we're done and have a blank
+						$result = 1;
+						}
+					else    # keep looking, might be another table starting
+						{
+						my $lookAheadIdx       = $dataIdx + 2;
+						my $linesChecked       = 1;              # including $dataIdx + 1
+						my $foundAlignmentLine = 0;
+						while ($lookAheadIdx < $numLines && $linesChecked <= 3)
+							{
+							if ($lines_A->[$lookAheadIdx] =~ m!^<tr><td>([+= |:\-]+)</td></tr>!)
+								{
+								$foundAlignmentLine = 1;
+								last;
+								}
+							++$linesChecked;
+							++$lookAheadIdx;
+							}
+						if (!$foundAlignmentLine)
+							{
+							$result = 1;
+							}
+						}
+					}
+				}
+			}
+		}
+
+	return ($result);
+}
+
+sub PutToothpickTableRow {
+	my ($lines_A, $idx, $cellName, $numColumns, $alignmentStringH, $colAlignmentA) = @_;
+
+	# Grab line number and content.
+	my $content = '';
+
+	if ($lines_A->[$idx] =~ m!^<tr><td>(.+?)</td></tr>!)
+		{
+		$content = $1;
+		}
+	else
+		{
+		# Treat as a blank line (stop start tbody too) and return.
+		my $newLine = "</tbody><tbody><tr class='reallyshrunkrow'>";
+		$newLine .= "<td></td>" x $numColumns;
+		$newLine .= "</tr>";
+		$lines_A->[$idx] = $newLine;
+		return;
+		}
+
+	# Break content into cells and trim spaces. Separator is one pipe '|'.
+	# Trim any leading/trailing pipes too.
+
+	my @cells;
+	my @cellSpans;
+	GetToothpickCells($content, \@cells, \@cellSpans);
+	my $newLine            = "<tr>";
+	my $totalColumnsWanted = 0;
+	for (my $j = 0 ; $j < @cells ; ++$j)
+		{
+		$totalColumnsWanted += $cellSpans[$j];
+		}
+	if ($totalColumnsWanted > $numColumns)
+		{
+		my $excessColumnCount       = $totalColumnsWanted - $numColumns;
+		my $numCells                = @cells;
+		my $greatestUsableCellIndex = 0;
+		my $lastCellContent         = '';
+		my $colCount                = 0;
+		for (my $k = 0 ; $k < $numCells ; ++$k)
+			{
+			$colCount += $cellSpans[$k];
+			if ($colCount >= $numColumns)
+				{
+				$greatestUsableCellIndex = $k;
+				if ($colCount > $numColumns)
+					{
+					$cellSpans[$k] -= $colCount - $numColumns;
+					if ($cellSpans[$k] <= 0)
+						{
+						$cellSpans[$k] = 1;
+						}
+					}
+				last;
+				}
+			}
+		for (my $k = $greatestUsableCellIndex + 1 ; $k < $numCells ; ++$k)
+			{
+			$cells[$greatestUsableCellIndex] .= " $cells[$k]";
+			$cells[$k]     = '';
+			$cellSpans[$k] = 0;
+			}
+		}
+	elsif ($totalColumnsWanted < $numColumns)
+		{
+		my $numCells                = @cells;
+		my $greatestUsableCellIndex = $numCells - 1;
+		for (my $k = $numCells - 1 ; $k >= 0 ; --$k)
+			{
+			if ($cellSpans[$k] > 0)
+				{
+				$greatestUsableCellIndex = $k;
+				last;
+				}
+			}
+		$cellSpans[$greatestUsableCellIndex] += $numColumns - $totalColumnsWanted;
+		}
+
+	for (my $j = 0 ; $j < @cells ; ++$j)
+		{
+		if ($cellSpans[$j] > 0)
+			{
+			my $cellAlign = defined($colAlignmentA->[$j]) ? $colAlignmentA->[$j] : 'L';
+			my $alignStr =
+				defined($alignmentStringH->{$cellAlign})
+				? $alignmentStringH->{$cellAlign}
+				: $alignmentStringH->{'L'};
+			my $colspanStr = '';
+			if ($cellSpans[$j] > 1)
+				{
+				$colspanStr = " colspan='$cellSpans[$j]'";
+				}
+			my $cellEntry = "<$cellName$colspanStr$alignStr>$cells[$j]</$cellName>";
+
+			$newLine = $newLine . $cellEntry;
+			}
+		}
+
+	$newLine = $newLine . '</tr>';
+	$lines_A->[$idx] = $newLine;
+}
+
+# Check $idx (immediate header line) and $idx+1 (alignment line), they must agree.
+# "num columns" is one more than internal '|' count.
+sub GetNumToothpickColsAndAlignment {
+	my ($idx, $numLines, $lines_A, $numColumnsR, $colAlignmentA) = @_;
+	my $line  = $lines_A->[$idx];
+	my $count = -1;
+	if (index($line, '|') >= 0)
+		{
+		$line =~ m!^<tr><td>(.+?)</td></tr>!;
+		my $content = $1;
+		# TEST ONLY
+		#print("Content: <$content>\n");
+		$content =~ s!^\s*\|\s*!!;
+		$content =~ s!\s*\|\s*$!!;
+		#print("Trimmed: <<$content>>\n");
+		$count = ($content =~ tr/\|//);
+		#print("\$count: $count\n");
+		}
+
+	$line = $lines_A->[$idx + 1];
+	my $count2 = -1;
+	if (index($line, '|') >= 0)
+		{
+		$line =~ m!^<tr><td>(.+?)</td></tr>!;
+		my $content = $1;
+		$content =~ s!^\s*\|\s*!!;
+		$content =~ s!\s*\|\s*$!!;
+		$count2 = ($content =~ tr/\|//);
+		# This is the alignment line.
+		my @cells = split(/\|/, $content);
+		for (my $i = 0 ; $i < @cells ; ++$i)
+			{
+			# Trim leading and trailing space
+			$cells[$i] =~ s!^\s+!!;
+			$cells[$i] =~ s!\s+$!!;
+			$cells[$i] =~ s!\+!!g;
+			if (index($cells[$i], ':') == 0)
+				{
+				if ($cells[$i] =~ m!:$!)
+					{
+					$colAlignmentA->[$i] = 'C';
+					}
+				else
+					{
+					$colAlignmentA->[$i] = 'L';
+					}
+				}
+			elsif ($cells[$i] =~ m!:$!)
+				{
+				$colAlignmentA->[$i] = 'R';
+				}
+			else
+				{
+				$colAlignmentA->[$i] = 'L';
+				}
+			}
+		}
+
+	if ($count >= 0 && $count == $count2)
+		{
+		# The count of pipe separators is one less than the count of columns.
+		++$count;
+		$$numColumnsR = $count;
+		}
+	else
+		{
+		$$numColumnsR = -1;
+		}
+}
+
+sub GetToothpickCells {
+	my ($content, $cellsA, $cellSpansA) = @_;
+	$content =~ s!^\|\s*!!;
+	$content =~ s!\s*|$!!;
+	@$cellsA = split(/\|/, $content);
+	my $numCells              = @$cellsA;
+	my $lastOccupiedCellIndex = 0;
+	for (my $i = 0 ; $i < $numCells ; ++$i)
+		{
+		if ($cellsA->[$i] ne '')
+			{
+			$cellsA->[$i] =~ s!^\s+!!;
+			$cellsA->[$i] =~ s!\s+$!!;
+			$cellSpansA->[$i] = 1;
+			$lastOccupiedCellIndex = $i;
+			}
+		else
+			{
+			$cellSpansA->[$i] = 0;
+			++$cellSpansA->[$lastOccupiedCellIndex];
+			}
+		}
 }
 
 # Put in links to
@@ -2271,11 +2718,17 @@ sub GetImageFileRepGloss {
 
 	if (!defined($mainServerPort) || $doNotCacheImages)
 		{
-		GetOptionallyLoadedImageFileRep($serverAddr, $mainServerPort, $longestSourcePath,
-			$repStringR, $doNotCacheImages);
-
+		my $fullPath = $longestSourcePath;
+		# TEST ONLY OUT
+		###$fullPath =~ s!\\!/!g;
+		###$fullPath =~ s!%!%25!g;
+		###$fullPath =~ s!\+!\%2B!g;
 		# TEST ONLY
-		#print("\$repStringR |$$repStringR|\n");
+		#print("Path: |$fullPath|\n");
+
+		#$fullPath =~ s! !__SPCE__!g;
+		GetOptionallyLoadedImageFileRep($serverAddr, $mainServerPort, $fullPath,
+			$repStringR, $doNotCacheImages);
 		return;
 		}
 
@@ -2283,6 +2736,7 @@ sub GetImageFileRepGloss {
 	$fullPath =~ s!\\!/!g;
 	$fullPath =~ s!%!%25!g;
 	$fullPath =~ s!\+!\%2B!g;
+
 
 	my $host              = $serverAddr;
 	my $port              = $mainServerPort;

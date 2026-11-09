@@ -179,7 +179,8 @@ sub LoadIncrementalFullPathLists {
 	my $ext      = $2;
 	my $num      = 2;
 	my $fragPath = $base . $num . $ext;
-	while (-f $fragPath)
+
+	while (FileOrDirExistsWide($fragPath) == 1)
 		{
 		my %rawFileNameForFullPath;
 		my $pathCount = LC_LoadKeyTabValueHashFromFile(\%rawFileNameForFullPath, $fragPath,
@@ -214,7 +215,8 @@ sub LoadIncrementalDirectoryFinderLists {
 	my $ext      = $2;
 	my $num      = 2;
 	my $fragPath = $base . $num . $ext;
-	while (-f $fragPath)
+
+	while (FileOrDirExistsWide($fragPath) == 1)
 		{
 		my %rawFileNameForFullPath;
 		my $pathCount = LC_LoadKeyTabValueHashFromFile(\%rawFileNameForFullPath, $fragPath,
@@ -522,7 +524,8 @@ sub ConsolidateFullPathLists {
 	my $fragPath       = $base . $num . $ext;
 	my $fileWatcherDir = DirectoryFromPathTS($FullPathListPath);
 
-	if ($forceConsolidation || (-f $fragPath || !(-f $FullPathListPath)))
+	if ($forceConsolidation
+		|| (FileOrDirExistsWide($fragPath) == 1 || FileOrDirExistsWide($FullPathListPath) != 1))
 		{
 		unlink($FullPathListPath);
 		unlink($fragPath);
@@ -1262,7 +1265,7 @@ sub DeleteFullPathListFiles {
 
 	unlink($filePath);
 
-	while (-f $fragPath)
+	while (FileOrDirExistsWide($fragPath) == 1)
 		{
 		unlink($fragPath);
 		++$num;

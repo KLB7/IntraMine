@@ -233,7 +233,7 @@ function todoEditItem(el, target, source, sibling) {
 		}
 	
 	elements.item(0).value = movedItem.title;
-	elements.item(1).value = horribleUnescape(movedItem.description);
+	elements.item(1).value = horribleUnescapeOldAndNew(movedItem.description);
 	elements.item(2).value = movedItem.date;
 	elements.item(4).value = movedItem.code;
 	elements.item(5).value = movedItem.created;
@@ -452,7 +452,7 @@ function generateElement(params) {
 	newElement = parent.appendChild(newElement);
 	addClass(newElement, o.todoDescription);
 	params.html = putInLolightForItem(params.html);
-	newElement.innerHTML = horribleUnescape(decodeURIComponent(params.html));
+	newElement.innerHTML = horribleUnescapeOldAndNew(decodeURIComponent(params.html));
 }
 
 // Apply lolight to CODE/ENDCODE chunks. Along the way, CODE and ENDCODE

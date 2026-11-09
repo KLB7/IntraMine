@@ -19,6 +19,7 @@ use File::Slurp;
 use Encode;
 use Encode::Guess;
 use URI::Escape;
+use IO::Socket::SSL;
 use MIME::Base64 qw(encode_base64);
 use Path::Tiny   qw(path);
 use lib path($0)->absolute->parent->child('libs')->stringify;
@@ -44,6 +45,7 @@ my $JS_DIR;
 my $INLINE_IMAGES;
 my $SUPPRESS_IMAGE_LINKS;
 my $HashHeadingRequireBlankBefore;
+my $RequireBangForHTML;
 
 my $CallbackNotify;    # Send a WebSockets message
 my $USECALLBACK;
@@ -141,6 +143,13 @@ sub ConvertGlossToHTML {
 	# (which is the default).
 	$HashHeadingRequireBlankBefore = CVal("HASH_HEADING_NEEDS_BLANK_BEFORE");
 
+	# "Raw" HTML: by default IntraMine's Viewer and Glosser require a '!' at the
+	# beginning of a line that starts a raw HTML block. This setting is in
+	# intramine_config_10.txt, called REQUIRE_BANG_TO_START_HTML. Setting it
+	# to 0 will make IntraMine's raw HTML handling compliant with GFM, and
+	# raw HTML tags such as <div> will be recognized when placed flush left.
+	$RequireBangForHTML = CVal('REQUIRE_BANG_TO_START_HTML');
+
 	Output("Using JavaScript folder |$JS_DIR|\n");
 
 	# Just a whimsy - for contents.txt files that start with CONTENTS, try to make it look
@@ -190,14 +199,20 @@ sub ConvertTextToHTML {
 	# Initialize JS code for the image cache used with glossary popups.
 	InitImageCache();    #gloss.pm#InitImageCache()
 
+	InitTempPathForWebLink();
+
 	my $contents = "";
-	StartHtmlFile($filePath, $context, \$contents);               # Start HTML, inline CSS
-	my $shouldIncludeMathJax = GetPrettyText($context, $filePath, \$contents); # The text, in tables
-	EndHtmlFile($filePath, \$contents, $shouldIncludeMathJax);    # inline JavaScript, finish HTML
+	StartHtmlFile($filePath, $context, \$contents);        # Start HTML, inline CSS
+	my ($shouldIncludeMathJax, $includeMermaid) =
+		GetPrettyText($context, $filePath, \$contents);    # The text, in tables
+	EndHtmlFile($filePath, \$contents, $shouldIncludeMathJax, $includeMermaid)
+		;                                                  # inline JavaScript, finish HTML
 	my $outPath = $filePath;
 	$outPath =~ s!txt$!html!i;
 
 	WriteTextFileWide($outPath, $contents);
+
+	DeleteCachedWebImages();
 }
 
 # Get text file as a big string. Returns 1 if successful, 0 on failure.
@@ -320,9 +335,10 @@ sub GetPrettyText {
 
 	my @lines = split(/\n/, $octets);
 
+	InitSectionLinksSeen();
+
 	my @jumpList;
-	my $lineNum = 1;
-	my %sectionIdExists;           # used to avoid duplicated anchor id's for sections.
+	my $lineNum            = 1;
 	my $orderedListNum     = 0;
 	my $secondOrderListNum = 0;
 	my $unorderedListDepth = 0;    # 0 1 2 for no list, top level, second level.
@@ -330,16 +346,25 @@ sub GetPrettyText {
 	# Track whether within TABLE, and skip lists, hr, and heading if so.
 	# We are in a table from seeing a line that starts with TABLE[_ \t:.-]?
 	# until a line with no tabs.
-	my $inATable          = 0;
-	my $inACodeBlock      = 0;    # Set if see CODE on a line by itself,
-								  # continue until ENDCODE on a line by itself.
-	my $lineIsBlank       = 1;
-	my $lineBeforeIsBlank = 1;    # Initally there is no line before, so it's kinda blank:)
-	my $inlineIndex       = 1;    # Key numbers start at 1.
+	# Or a "toothpick" table, with '|' in a header row and a delimiter row with at least one '|'.
+	my $inATable            = 0;
+	my $haveGlossTables     = 0;
+	my $haveToothpickTables = 0;
+	my $inACodeBlock        = 0;    # Set if see CODE on a line by itself,
+									# continue until ENDCODE on a line by itself.
+	my $lineIsBlank         = 1;
+	my $lineBeforeIsBlank   = 1;    # Initally there is no line before, so it's kinda blank:)
+	my $inlineIndex         = 1;    # Key numbers start at 1.
+
+	# GFM-style link and image tracking.
+	InitMarkdownReferences();
 
 	# The return value, means include MathJax JavaScript if 1.
 	my $mathJaxFound = 0;
 	my $numLines     = @lines;
+
+	# Also pick up whether Mermaid is present and its JS should be included.
+	my $includeMermaid = 0;
 
 	# Block quote tracking.
 	my $MaxBlockQuoteNumber = 5;    # max block quote indent level: see non_cm_text.css#br
@@ -353,6 +378,13 @@ sub GetPrettyText {
 	# Gloss, aka minimal memorable Markdown for your intranet.
 	for (my $i = 0 ; $i < @lines ; ++$i)
 		{
+		# Remember GFM-style link and img reference definitions, and
+		# note lines with potential references.
+		if (index($lines[$i], "[") >= 0 || index($lines[$i], "![") >= 0)
+			{
+			NoteMarkdownRef($lines[$i], $i);
+			}
+
 		# Pick up on block quote lines, starting with '>'. Remove the
 		# block quote marker(s), remember nesting level for down below at the end.
 		if (index($lines[$i], ">") >= 0 && $i > 1 && $lines[$i] =~ m!^\s*>!)
@@ -400,6 +432,16 @@ sub GetPrettyText {
 				}
 			}
 
+		# Turn GitHub-sourced images of the form
+		# ![..](...)
+		# into
+		# ![..](...?raw=true). They don't display,
+		# but at least the link works.
+		if ($lines[$i] =~ m!\!\[[^\]]+]\([^)]+\)!)
+			{
+			$lines[$i] =~ s!(\!\[[^\]]+]\([^)]+)\)!$1\?raw\=true\)!;
+			}
+
 		if (index($lines[$i], '__HH__') == 0)
 			{
 			my $lpos = -1;
@@ -409,11 +451,15 @@ sub GetPrettyText {
 				# reduces errors caused by user entering a line
 				# that mimics an __HH__ line used for inline HTML
 				# removal and subsequent replacement.
+				# REMOVED, $index can be out of sequence due to
+				# mermaid diagrams.
 				my $fullKey = substr($lines[$i], 0, $lpos);
 				my $index   = substr($fullKey,   6);    # 6 == length('__HH__')
-				if (   $index =~ m!^\d+$!
-					&& $index == $inlineIndex
-					&& InlineHTMLKeyIsDefined($fullKey))
+				if (
+					$index =~ m!^\d+$!
+					#&& $index == $inlineIndex
+					&& InlineHTMLKeyIsDefined($fullKey)
+					)
 					{
 					++$inlineIndex;
 					my $lineCount = substr($lines[$i], $lpos + 3);
@@ -452,13 +498,33 @@ sub GetPrettyText {
 
 		# A fairly early check to see if we're in a TABLE.
 		# Some things just below depend on it.
-		if ($lines[$i] =~ m!^TABLE($|[_ \t:.-])!)
+		if (!$inATable || $inATable == 1)
 			{
-			$inATable = 1;
+			if ($lines[$i] =~ m!^TABLE($|[_ \t:.-])!)
+				{
+				$inATable = 1;
+				++$haveGlossTables;
+				}
+			elsif ($inATable && $lines[$i] !~ m!\t!)
+				{
+				$inATable = 0;
+				}
 			}
-		elsif ($inATable && $lines[$i] !~ m!\t!)
+		# Check for toothpick tables too.
+		if (!$inATable || $inATable == 2)
 			{
-			$inATable = 0;
+			if (   $i < $numLines - 1
+				&& $lines[$i + 1] =~ m!^[+= |:\-]+$!
+				&& index($lines[$i + 1], '|') >= 0
+				&& index($lines[$i],     '|') >= 0)
+				{
+				$inATable = 2;
+				++$haveToothpickTables;
+				}
+			elsif ($inATable && index($lines[$i], '|') < 0)
+				{
+				$inATable = 0;
+				}
 			}
 
 		# See if we're entering or leaving a code block.
@@ -471,12 +537,21 @@ sub GetPrettyText {
 		# and lolight will style them when the page is ready.
 		if (!$inATable)
 			{
-			if ($lines[$i] eq 'CODE')
+			if (
+				   $lines[$i] eq 'CODE'
+				|| (!$inACodeBlock && $lines[$i] =~ m!^ {0,3}````*\s*[^`]*$!)
+				|| (!$inACodeBlock && $lines[$i] =~ m!^ {0,3}~~~~?\s*[^~]*$!)
+				|| (  !$inACodeBlock
+					&& $lines[$i] =~ m!^ {0,3}~~~~~~*\s*[^~]*$!
+					&& $lines[$i - 1] =~ m!^<tr.+><td.+><td></td></tr>!)
+				)
 				{
-				$lines[$i] = '_STARTCB_FL_';
 				$inACodeBlock = 1;
+				$lines[$i] = '_STARTCB_FL_';
 				}
-			elsif ($lines[$i] eq 'ENDCODE')
+			elsif ($lines[$i] eq 'ENDCODE'
+				|| ($inACodeBlock == 1 && $lines[$i] =~ m!^ {0,3}````*\s*$!)
+				|| ($inACodeBlock == 1 && $lines[$i] =~ m!^ {0,3}~~~~*\s*$!))
 				{
 				$lines[$i] = '_STARTCB_FL_';
 				$inACodeBlock = 0;
@@ -484,12 +559,35 @@ sub GetPrettyText {
 			}
 
 		# Highlight code blocks. Actual highlighting is done by
-		# lolight.js for all class="lolight" elements.
-		if ($inACodeBlock)
+		# viewerStart.js#finishStartup().
+		if ($inACodeBlock == 1)
 			{
 			if ($lines[$i] ne '_STARTCB_FL_')
 				{
-				$lines[$i] = '_STARTCB_' . $lines[$i];
+				if ($lines[$i] eq '')
+					{
+					$lines[$i] = '_STARTCB_ ' . $lines[$i];
+					}
+				else
+					{
+					$lines[$i] = '_STARTCB_' . $lines[$i];
+					}
+				}
+			}
+
+		# Code blocks, done with at least four leading spaces: do line by line
+		# trimming four spaces.
+		if ($inACodeBlock != 1)
+			{
+			if (index($lines[$i], '    ') == 0)
+				{
+				$lines[$i]    = substr($lines[$i], 4);
+				$lines[$i]    = '_STARTCB_ ' . $lines[$i];
+				$inACodeBlock = 2;
+				}
+			else
+				{
+				$inACodeBlock = 0;
 				}
 			}
 
@@ -501,13 +599,14 @@ sub GetPrettyText {
 			OrderedList(\$lines[$i], \$orderedListNum, \$secondOrderListNum);
 
 			# Hashed heading eg ## Heading.
-			if ($lines[$i] =~ m!^#+\s+! && ($lineBeforeIsBlank || !$HashHeadingRequireBlankBefore))
+			if ($lines[$i] =~ m!^ {0,3}#+\s+!
+				&& ($lineBeforeIsBlank || !$HashHeadingRequireBlankBefore))
 				{
-				Heading(\$lines[$i], undef, undef, \@jumpList, $i, \%sectionIdExists);
+				Heading(\$lines[$i], undef, undef, \@jumpList, $i);
 				$justDidHeadingOrHr = 1;
 				}
 			# Underlines -> hr or heading. Heading requires altering line before underline.
-			elsif ($i > 0 && $lines[$i] =~ m!^[=~-][=~-]([=~-]+)$!)
+			elsif ($i > 0 && $lines[$i] =~ m!^ {0,3}[_\*=~-][_\*=~-]([_\*=~-]+)$!)
 				{
 				my $underline = $1;
 				if (length($underline) <= 2)    # ie three or four total
@@ -517,8 +616,7 @@ sub GetPrettyText {
 				elsif (
 					$justDidHeadingOrHr == 0)   # a heading - put in anchor and add to jump list too
 					{
-					Heading(\$lines[$i], \$lines[$i - 1],
-						$underline, \@jumpList, $i, \%sectionIdExists);
+					Heading(\$lines[$i], \$lines[$i - 1], $underline, \@jumpList, $i);
 					}
 				else                            # treat like any ordinary line
 					{
@@ -719,14 +817,23 @@ sub GetPrettyText {
 		++$lineNum;
 		}
 
-	PutTablesInText(\@lines);
+	# Tables
+	if ($haveGlossTables)
+		{
+		PutTablesInText(\@lines);
+		}
+
+	if ($haveToothpickTables)
+		{
+		PutToothpickTablesInText(\@lines);
+		}
 
 	# Put in links that reference headers within the current document.
 	if (!$isGlossaryFile)
 		{
 		for (my $i = 0 ; $i < @lines ; ++$i)
 			{
-			AddInternalLinksToLine(\${lines [$i]}, \%sectionIdExists);
+			AddInternalLinksToLine(\${lines [$i]});
 			AddGlossaryHints(\${lines [$i]}, $context, 0);
 			}
 		}
@@ -736,6 +843,14 @@ sub GetPrettyText {
 			{
 			AddGlossaryAnchor(\${lines [$i]});
 			}
+		}
+
+	# Put in GFM-style reference links and images.
+	my $numPotentialReferenceLines = NumRefLines();
+	for (my $k = 0 ; $k < $numPotentialReferenceLines ; ++$k)
+		{
+		my $lineI = LineIndex($k);
+		PutInReferences(\${lines [$lineI]});
 		}
 
 	DoFinalLinkReps(\@lines);
@@ -789,7 +904,7 @@ sub GetPrettyText {
 
 		# Replace raw HTML placeholders with original HTML. Add footnotes.
 		my $numLines = @lines;
-		ReplaceKeysWithHTMLAndFootnotes(\@lines, $numLines, $filePath, $context);
+		$includeMermaid = ReplaceKeysWithHTMLAndFootnotes(\@lines, $numLines, $filePath, $context);
 
 		$textContents .=
 			  "<div id='scrollTextRightOfContents'>$topSpan<table class='imt'>"
@@ -798,8 +913,349 @@ sub GetPrettyText {
 		}
 
 	$$contents_R .= encode_utf8($textContents);
-	return ($mathJaxFound);
+	return ($mathJaxFound, $includeMermaid);
 }
+
+{ ##### Markdown references, link and image.
+my %ReplacementForReference;
+my %ReplacementForimageReference;
+my @LineIndexForPotentialReference;
+
+sub InitMarkdownReferences {
+	%ReplacementForReference        = ();
+	@LineIndexForPotentialReference = ();
+}
+
+sub NumRefLines {
+	my $numLines = @LineIndexForPotentialReference;
+	return ($numLines);
+}
+
+sub LineIndex {
+	my ($i) = @_;
+	my $lineIdx = $LineIndexForPotentialReference[$i];
+	return ($lineIdx);
+}
+
+sub NoteMarkdownRef {
+	my ($line, $i) = @_;
+	if (index($line, ']') > 0)
+		{
+		# Is it a definition or a reference?
+		if ($line =~ m!^ {0,3}\[.+?]:!)
+			{
+			# Definition, cook up HTML version and remember it.
+			MakeAndRememberRefDef($line);
+			}
+		else
+			{
+			push @LineIndexForPotentialReference, $i;
+			}
+		}
+}
+
+# Link:
+# ^[key phrase]: URL or <URL> optional spaces and "title" or 'title' or (title)
+# Image:
+# ^![... then same as link
+# Put HTML entry in $ReplacementForReference{'key phrase'}.
+sub MakeAndRememberRefDef {
+	my ($line) = @_;
+	if ($line =~ m!^[ ]{0,3}\[([^\]]+)\]:\s*<?([^\s>]+)>?(?:\s+["'(]([^"')]*)["')])?\s*$!)
+		{
+		my $label    = $1;
+		my $url      = $2;
+		my $title    = defined($3) ? $3 : '';
+		my $titleStr = '';
+		if ($title ne '')
+			{
+			$title =~ s!'!&#39!g;
+			$title =~ s!"!&quot;!g;
+			$titleStr = " title='$title'";
+			}
+
+		my $repString = "<a href='$url' target='_blank'$titleStr>$label</a>";
+		$ReplacementForReference{lc($label)} = $repString;
+
+		# For images.
+		$label =~ s!'!&#39!g;
+		$label =~ s!"!&quot;!g;
+		my $altStr = " alt='$label'";
+		$repString = "<img src='$url'$titleStr$altStr />";
+		$ReplacementForimageReference{lc($label)} = $repString;
+		}
+}
+
+sub PutInReferences {
+	my ($txtR)  = @_;
+	my $line    = $$txtR;
+	my $didARef = 0;
+
+	my @repStrR;
+	my @repLenR;
+	my @repStartPosR;
+
+	my $didSups = PreserveSubs(\$line);
+
+	while ($line =~
+m!(\[\!\[([^\]]+)\](\[|\()([^(\]]+)(\]|\))\]\[([^\]]+)\])|(\!?\[([^\]]+)\]\[([^\]]+)\])|(\!?\[(.+?)\]\[\])|(\!?\[(.+?)\])!g
+		)
+		#while ($line =~ m!(\!?\[(.+?)\])!g)
+		{
+		# Which of the four parts matched?
+		# Part 1: (\[\!\[([^\]]+)\](\[|\()([^(\]]+)(\]|\))\]\[([^\]]+)\]) parens 1..6
+		# part 2: (\!?\[([^\]]+)\]\[([^\]]+)\]) parens 7 8 9
+		# part 3: (\!?\[(.+?)\]\[\]) parens 10 11
+		# part 4: (\!?\[(.+?)\]) parens 12 13
+		my $goodMatch = 0;
+		my $repString = '';
+		my $match     = '';
+		if (defined($1))
+			{
+			# [![moon](moon.jpg)][label]
+			# [label]: /uri title="title" (optional)
+			# <p><a href="/uri" title="title"><img src="moon.jpg" alt="moon" /></a></p>
+			# [![anchor text][img label]][link label]
+			$match = $1;
+			my $anchorText   = $2;
+			my $imageLabel   = $4;
+			my $lcImageLabel = lc($imageLabel);
+			my $linkLabel    = $6;
+			my $lcLabel      = lc($linkLabel);
+			my $imgString    = '';
+			my $linkString   = '';
+
+			if (defined($ReplacementForimageReference{$imageLabel}))
+				{
+				$imgString = $ReplacementForimageReference{$imageLabel};
+				}
+			else
+				{
+				my $imgAlt = $anchorText;
+				$imgAlt =~ s!'!&#39!g;
+				$imgAlt =~ s!"!&quot;!g;
+				$imgString = "<img src='$imageLabel' alt='$imgAlt' />";
+				}
+
+			if (defined($ReplacementForReference{$lcLabel}))
+				{
+				$linkString = $ReplacementForReference{$lcLabel};
+				}
+
+			if ($imgString ne '' && $linkString ne '')
+				{
+				$goodMatch = 1;
+				# Put img in anchor
+				$repString = $linkString;
+				$repString =~ s!>[^<]+<!>$imgString<!;
+				}
+
+			}
+		elsif (defined($7))
+			{
+			$match = $7;
+			my $linkText   = $8;
+			my $label      = $9;
+			my $lcLabel    = lc($label);
+			my $doingImage = 0;
+
+			if (index($match, '!') == 0)
+				{
+				$doingImage = 1;
+				if (defined($ReplacementForimageReference{$label}))
+					{
+					$goodMatch = 1;
+					my $newAlt = $linkText;
+					$newAlt =~ s!'!&#39!g;
+					$newAlt =~ s!"!&quot;!g;
+					$repString = $ReplacementForimageReference{$label};
+					$repString =~ s!alt='[^']+'!alt='$newAlt'!;
+					}
+				}
+			else
+				{
+				if (defined($ReplacementForReference{$label}))
+					{
+					$goodMatch = 1;
+					$repString = $ReplacementForReference{$label};
+					$repString =~ s!>[^<]+<!>$linkText<!;
+					}
+				}
+			}
+		elsif (defined($10))
+			{
+			$match = $10;
+			my $label      = lc($11);
+			my $doingImage = 0;
+
+			if (index($match, '!') == 0)
+				{
+				$doingImage = 1;
+				if (defined($ReplacementForimageReference{$label}))
+					{
+					$goodMatch = 1;
+					$repString = $ReplacementForimageReference{$label};
+					}
+				}
+			else
+				{
+				if (defined($ReplacementForReference{$label}))
+					{
+					$goodMatch = 1;
+					$repString = $ReplacementForReference{$label};
+					}
+				}
+			}
+		elsif (defined($12))
+			{
+			$match = $12;
+			my $label      = lc($13);
+			my $doingImage = 0;
+
+			if (index($match, '!') == 0)
+				{
+				$doingImage = 1;
+				if (defined($ReplacementForimageReference{$label}))
+					{
+					$goodMatch = 1;
+					$repString = $ReplacementForimageReference{$label};
+					}
+				}
+			else
+				{
+				if (defined($ReplacementForReference{$label}))
+					{
+					$goodMatch = 1;
+					$repString = $ReplacementForReference{$label};
+					}
+				}
+			}
+		# TEST ONLY
+		else
+			{
+			;    #print("MAINTENANCE ERROR in intramine_viewer.pl#PutInReferences!\n");
+			}
+
+		if ($goodMatch)
+			{
+			my $startPos  = $-[0];
+			my $repLength = length($match);
+
+			push @repStrR,      $repString;
+			push @repLenR,      $repLength;
+			push @repStartPosR, $startPos;
+			$didARef = 1;
+			}
+		}    # while
+
+	my $numReps = @repStrR;
+	for (my $j = $numReps - 1 ; $j >= 0 ; --$j)
+		{
+		substr($line, $repStartPosR[$j], $repLenR[$j], $repStrR[$j]);
+		}
+
+	if ($didARef && $didSups)
+		{
+		RestoreSubs(\$line);
+		}
+
+	if ($didARef)
+		{
+		$$txtR = $line;
+		}
+}
+}    ##### Markdown references
+
+{ ##### <sup>...</sup> preserve and tokenize / restore
+# The goal: temporarily remove <sup>...</sup> elements,
+# replacing them with tokens, and then restore the sup
+# elements later.
+# For use in PutInReferences() just above.
+# I'm not entirely sure why this works, but skipping
+# sups in PutInReferences() cures a problem
+# where autoLinks.js#StringReplacer couldn't restore
+# the sups in its restoreMatches().
+my @repStr;
+my @repLen;
+my @repStartPos;
+my %supMap;
+
+# Pull sup elements into a hash keyed by unique tokens
+# (TOKENATOR_N where N is digits).
+# Replace sup with the tokens in the original line.
+sub PreserveSubs {
+	my ($txtR)  = @_;
+	my $line    = $$txtR;
+	my $didASub = 0;
+	my $counter = 0;
+
+	while ($line =~ m!(<sup>.+?</sup>)!g)
+		{
+		if (!$didASub)
+			{
+			@repStr      = ();
+			@repLen      = ();
+			@repStartPos = ();
+			%supMap      = ();
+			}
+		my $nextToken = '__TOKENATOR_' . $counter++;
+		$supMap{$nextToken} = $1;
+		my $repLength        = $+[0] - $-[0];
+		my $repStartPosition = $-[0];
+		push @repStr,      $nextToken;
+		push @repLen,      $repLength;
+		push @repStartPos, $repStartPosition;
+		$didASub = 1;
+		}
+
+	if ($didASub)
+		{
+		my $numReps = @repStr;
+		if ($numReps)
+			{
+			for (my $i = $numReps - 1 ; $i >= 0 ; --$i)
+				{
+
+				substr($line, $repStartPos[$i], $repLen[$i], $repStr[$i]);
+				}
+			$$txtR = $line;
+			}
+		}
+
+	return ($didASub);
+}
+
+# Look for tokens () in $$txtR, replace with sup elements
+# captured in %supMap in PreserveSubs above.
+#
+sub RestoreSubs {
+	my ($txtR) = @_;
+	my $numReps = @repStr;
+	if (!$numReps)
+		{
+		return;
+		}
+	my $line = $$txtR;
+	@repLen      = ();
+	@repStartPos = ();
+	while ($line =~ m!(__TOKENATOR_\d+)!g)
+		{
+		my $repLength        = $+[0] - $-[0];
+		my $repStartPosition = $-[0];
+		push @repLen,      $repLength;
+		push @repStartPos, $repStartPosition;
+		}
+
+	for (my $i = $numReps - 1 ; $i >= 0 ; --$i)
+		{
+		my $nextToken = substr($line, $repStartPos[$i], $repLen[$i]);
+		my $rep       = $supMap{$nextToken};
+		substr($line, $repStartPos[$i], $repLen[$i], $rep);
+		}
+	$$txtR = $line;
+
+}
+}    ##### <sup>...</sup> tokenize / restore
 
 # Block quotes: indent, vertical stripe, a bit of background color.
 sub BlockQuote {
@@ -996,6 +1452,7 @@ my %popupFootnotes;
 my %newIdForOld;
 my %referenceSeen;    # defined if a reference id has already been seen
 
+# Requirement for '!' at beginning of line has been optionally removed to conform with GFM.
 sub ReplaceHTMLAndFootnoteswithKeys {
 	my ($text) = @_;
 
@@ -1006,8 +1463,7 @@ sub ReplaceHTMLAndFootnoteswithKeys {
 	%referenceSeen  = ();
 	my $block_tags_a =
 qr/p|div|h[1-6]|blockquote|pre|table|dl|ol|ul|script|noscript|form|fieldset|iframe|math|ins|del/;
-	my $htmlStart = qr/!/;    # Inline HTML must start with a !
-	my $index     = 1;
+	my $index = 1;
 
 	# Look for nested blocks, e.g.:
 	# 	!<div>
@@ -1017,7 +1473,32 @@ qr/p|div|h[1-6]|blockquote|pre|table|dl|ol|ul|script|noscript|form|fieldset|ifra
 	# 	</div>
 	#
 	# See "Gloss.html#Inline HTML" for details.
-	$text =~ s{
+	if (!$RequireBangForHTML)
+		{
+		$text =~ s{
+				^						# start of line  (with /m)
+				(						# save in $1
+					<($block_tags_a)	# start tag = $2
+					\b					# word break
+					(.*\n)*?			# any number of lines, minimally matching
+					</\2>				# the matching end tag
+					[ \t]*				# trailing spaces/tabs
+					(?=\n+|\Z)			# followed by a newline or end of document
+				)
+			}{
+				my $key = '__HH__' . $index++;
+				$g_html_blocks{$key} = $1;
+				my $nr_of_lines = $1 =~ tr/\n//;
+				++$nr_of_lines; # num lines == num newlines + 1
+				# Return key with number of lines in original appended
+				# so we can adjust Viewer line count to match Editor.
+				$key . '_L_' . $nr_of_lines;
+			}egmx;
+		}
+	else
+		{
+		my $htmlStart = qr/!/;    # If inline HTML must start with a !
+		$text =~ s{
 				^						# start of line  (with /m)
 				$htmlStart				# inline HTML marker start char
 				(						# save in $1
@@ -1037,6 +1518,23 @@ qr/p|div|h[1-6]|blockquote|pre|table|dl|ol|ul|script|noscript|form|fieldset|ifra
 				# so we can adjust Viewer line count to match Editor.
 				$key . '_L_' . $nr_of_lines;
 			}egmx;
+		}
+
+	# Also pick up backticked mermaid diagrams, ```mermaid\n...\n```.
+	$text =~ s{
+		^(```mermaid\n
+		(.*\n)*?			# any number of lines, minimally matching
+		```
+		[ \t]*				# trailing spaces/tabs
+		(?=\n+|\Z)			# followed by a newline or end of document
+		)
+		}{
+		my $key = '__HH__' . $index++;
+		$g_html_blocks{$key} = $1;
+		my $nr_of_lines = $1 =~ tr/\n//;
+		++$nr_of_lines; # num lines == num newlines + 1
+		$key . '_L_' . $nr_of_lines;
+		}egmx;
 
 	# Pick up footnote text, put in link to where footnote will be mentioned.
 	$index = 1;
@@ -1060,8 +1558,15 @@ qr/p|div|h[1-6]|blockquote|pre|table|dl|ol|ul|script|noscript|form|fieldset|ifra
 		my $backLink = "<a href=\"#fnref_BACKREF_\" onclick=\"scrollBackToFootnoteRef(this); return(false);\"" . " class=\"footnote-backref\">↩</a>";
 
 		chomp($note);
-		$footnotes{$key} = "<div id='fn$idProper'>" . $note . ' ' . $backLink . "</div>";
 		$popupFootnotes{'__FNP__' . $idProper} = $note;
+		# Add a blank line if it looks like a toothpick [caption] ends the note.
+		# Otherwise the footnote backref doesn't show.
+		if ($note =~ m!\]\s*$!)
+			{
+			$note .= "\n ";
+			}
+
+		$footnotes{$key} = "<div id='fn$idProper'>" . $note . ' ' . $backLink . "</div>";
 		$key;
 	}egmx;
 
@@ -1078,17 +1583,23 @@ sub ReplaceKeysWithHTMLAndFootnotes {
 	my $previousLineForChunk = -1;
 	my $footIndex            = 1;
 	my $newIndex             = 1;
+	my $includeMermaid       = 0;
 
 	for (my $i = 0 ; $i < $numLines ; ++$i)
 		{
-		# Inline HTML.
+		# Inline HTML. Either a key by itself on the line or a key in a <td> cell by itself.
 		my $key = '';
-		if (index($linesA->[$i], '__HH__') == 0)
+		if (
+			   (index($linesA->[$i], '__HH__') == 0)
+			|| (index($linesA->[$i], '__HH__') > 0 && $linesA->[$i] =~ m!__HH__\d+_L_\d+</td></tr>!)
+			)
 			{
+
 			my $lpos = -1;
 			if (($lpos = index($linesA->[$i], '_L_')) > 0)
 				{
-				$key = substr($linesA->[$i], 0, $lpos);
+				my $hhPos = index($linesA->[$i], '__HH__');
+				$key = substr($linesA->[$i], $hhPos, $lpos - $hhPos);
 				}
 			}
 
@@ -1096,6 +1607,19 @@ sub ReplaceKeysWithHTMLAndFootnotes {
 			{
 			my $putEndTable   = 1;
 			my $putStartTable = 1;
+			my $rep           = $g_html_blocks{$key};
+
+			if ($g_html_blocks{$key} =~ m!^<div\s+class\=['"]mermaid['"]>!)
+				{
+				$includeMermaid = 1;
+				}
+			elsif (index($g_html_blocks{$key}, '```mermaid') == 0)
+				{
+				# Convert backticks to div.
+				$rep =~ s!^```mermaid!<div class\="mermaid">!;
+				$rep =~ s!```$!</div>!;
+				$includeMermaid = 1;
+				}
 
 			# Check for a preceding chunk.
 			if ($i == $previousLineForChunk + 1)
@@ -1114,22 +1638,19 @@ sub ReplaceKeysWithHTMLAndFootnotes {
 			if ($putEndTable && $putStartTable)
 				{
 				$linesA->[$i] =
-					  "</table><div class='rawHTML'>"
-					. $g_html_blocks{$key}
-					. "</div><table class='imt'>";
+					"</table><div class='rawHTML'>" . $rep . "</div><table class='imt'>";
 				}
 			elsif (!$putEndTable && !$putStartTable)
 				{
-				$linesA->[$i] = "<div class='rawHTML'>" . $g_html_blocks{$key} . "</div>";
+				$linesA->[$i] = "<div class='rawHTML'>" . $rep . "</div>";
 				}
 			elsif (!$putEndTable)
 				{
-				$linesA->[$i] =
-					"<div class='rawHTML'>" . $g_html_blocks{$key} . "</div><table class='imt'>";
+				$linesA->[$i] = "<div class='rawHTML'>" . $rep . "</div><table class='imt'>";
 				}
 			elsif (!$putStartTable)    # possibly redundant:)
 				{
-				$linesA->[$i] = "</table><div class='rawHTML'>" . $g_html_blocks{$key} . "</div>";
+				$linesA->[$i] = "</table><div class='rawHTML'>" . $rep . "</div>";
 				}
 
 			$previousLineForChunk = $i;
@@ -1169,7 +1690,7 @@ sub ReplaceKeysWithHTMLAndFootnotes {
 						my $supStart = ($isFootnote) ? "<sup class='footenoteref'>": '';
 						my $supEnd = ($isFootnote) ? "</sup>": '';
 						my $refID = 'fnref' . $newIndex . '_' . $referenceSeen{$2};
-						"$supStart<a href='#fn$newIndex' onclick=\"scrollToFootnote('$noteId', '$refLineNumber')\"  id='$refID'" . GlossedPopupForFootnote($2, $newIndex, $filePath) . ">\[$newIndex]</a>$supEnd";
+						"$supStart<a href='#fn$newIndex' onclick=\"scrollToFootnote('$noteId', '$refLineNumber')\"  id='$refID'" . GlossedPopupForFootnote($2, $newIndex, $filePath, $includeMermaid) . ">\[$newIndex]</a>$supEnd";
 						}
 					else
 						{
@@ -1203,7 +1724,7 @@ sub ReplaceKeysWithHTMLAndFootnotes {
 			if ($isReferenced)
 				{
 				my $footnote = $footnotes{$key};
-				$footnote = GlossedFootnote($footnote, $filePath, $context);
+				$footnote = GlossedFootnote($footnote, $filePath, $context, $includeMermaid);
 				push(@{$linesA}, $footnote);
 				}
 			}
@@ -1215,10 +1736,13 @@ sub ReplaceKeysWithHTMLAndFootnotes {
 	%popupFootnotes = ();
 	%newIdForOld    = ();
 	%referenceSeen  = ();
+
+	return ($includeMermaid);
 }
 
 sub ReplaceKeysWithHTMLInsideFootnotes {
-	my ($linesA, $numLines) = @_;
+	my ($linesA, $numLines, $includeMermaid) = @_;
+	$includeMermaid ||= 0;
 	my $previousLineForChunk = -1;
 
 	for (my $i = 0 ; $i < $numLines ; ++$i)
@@ -1239,6 +1763,19 @@ sub ReplaceKeysWithHTMLInsideFootnotes {
 			{
 			my $putEndTable   = 1;
 			my $putStartTable = 1;
+			if (index($g_html_blocks{$key}, '```mermaid') == 0)
+				{
+				# Convert backticks to div.
+				$g_html_blocks{$key} =~ s!^```mermaid!<div class\="mermaid">!;
+				$g_html_blocks{$key} =~ s!```$!</div>!;
+				}
+
+			my $rep = $g_html_blocks{$key};
+			if ($rep =~ m!<div class\="mermaid">!)
+				{
+				$rep =~ s!<div class\="mermaid">!__START_MERMAID__!;
+				$rep =~ s!</div>!__END_MERMAID__!;
+				}
 
 			# Check for a preceding chunk.
 			if ($i == $previousLineForChunk + 1)
@@ -1263,28 +1800,20 @@ sub ReplaceKeysWithHTMLInsideFootnotes {
 			if ($putEndTable && $putStartTable)
 				{
 				$linesA->[$i] =
-					  "</table><div class='rawHTML'>"
-					. $g_html_blocks{$key}
-					. $backRef
-					. "</div><table class='imt'>";
+					"</table><div class='rawHTML'>" . $rep . $backRef . "</div><table class='imt'>";
 				}
 			elsif (!$putEndTable && !$putStartTable)
 				{
-				$linesA->[$i] =
-					"<div class='rawHTML'>" . $g_html_blocks{$key} . $backRef . "</div>";
+				$linesA->[$i] = "<div class='rawHTML'>" . $rep . $backRef . "</div>";
 				}
 			elsif (!$putEndTable)
 				{
 				$linesA->[$i] =
-					  "<div class='rawHTML'>"
-					. $g_html_blocks{$key}
-					. $backRef
-					. "</div><table class='imt'>";
+					"<div class='rawHTML'>" . $rep . $backRef . "</div><table class='imt'>";
 				}
 			elsif (!$putStartTable)    # possibly redundant:)
 				{
-				$linesA->[$i] =
-					"</table><div class='rawHTML'>" . $g_html_blocks{$key} . $backRef . "</div>";
+				$linesA->[$i] = "</table><div class='rawHTML'>" . $rep . $backRef . "</div>";
 				}
 
 			$previousLineForChunk = $i;
@@ -1306,7 +1835,7 @@ sub FootNoteIsDefined {
 }
 
 sub GlossedFootnote {
-	my ($footnote, $filePath, $context) = @_;
+	my ($footnote, $filePath, $context, $includeMermaid) = @_;
 	my @footnoteLines = split(/\n/, $footnote);
 	my $oldIndex      = '';
 	my $newIndex      = '';
@@ -1354,7 +1883,7 @@ sub GlossedFootnote {
 	# Rep inline HTML keys with HTML, preserving the back reference.
 	@footnoteLines = split(/\n/, $glossedFootnote);
 	my $numLines = @footnoteLines;
-	ReplaceKeysWithHTMLInsideFootnotes(\@footnoteLines, $numLines);
+	ReplaceKeysWithHTMLInsideFootnotes(\@footnoteLines, $numLines, $includeMermaid);
 	# Move backref outside of any table etc.
 	if ($numLines)
 		{
@@ -1386,7 +1915,7 @@ sub GlossedFootnote {
 }
 
 sub GlossedPopupForFootnote {
-	my ($idProper, $newIndex, $filePath) = @_;
+	my ($idProper, $newIndex, $filePath, $includeMermaid) = @_;
 	my $gloss = '';
 
 	my $key = '__FNP__' . $idProper;
@@ -1408,7 +1937,7 @@ sub GlossedPopupForFootnote {
 		# Rep inline HTML keys with HTML, preserving the back reference.
 		my @footnoteLines = split(/\n/, $glossedFootnote);
 		my $numLines      = @footnoteLines;
-		ReplaceKeysWithHTMLInsideFootnotes(\@footnoteLines, $numLines);
+		ReplaceKeysWithHTMLInsideFootnotes(\@footnoteLines, $numLines, $includeMermaid);
 		# Pad out the footnote vertically if it's tiny, to allow easier mousing over (sic).
 
 		# Add glossary popups ("secondary" style only).
@@ -1485,10 +2014,16 @@ sub AddEmphasis {
 	$$lineR =~ s!\&#62;!&gt;!g;
 
 	$$lineR =~ s!\*\!\*(.*?)\*\!\*!<code>$1</code>!g;
+	$$lineR =~ s!`([^`]+)`!<code>$1</code>!g;
+	$$lineR =~ s!~~([^~]+)~~!<del>$1</del>!g;
+	#$$lineR =~ s!~~(.+?)~~!<del>$1</del>!g;
 	# For italic and bold, avoid a space or tab as the last character,
 	# to prevent bolding "*this, but *this doesn't always" etc.
 	$$lineR =~ s!\*\*(.*?[^\s])\*\*!<strong>$1</strong>!g;
-	$$lineR =~ s!\*(.*?[^\s])\*!<em>$1</em>!g;
+	$$lineR =~ s!\*(.*?[^\s\*])\*!<em>$1</em>!g;
+	# $$lineR =~ s{(?<!\w)___([^\s_](?:.*?_?[^\s_])?)___(?!\w)}{<strong><em>$1</em></strong>}g;
+	# $$lineR =~ s{(?<!\w)__([^\s_](?:.*?_?[^\s_])?)__(?!\w)}{<strong>$1</strong>}g;
+	# $$lineR =~ s{(?<!\w)_([^\s_](?:.*?[^\s_])?)_(?!\w)}{<em>$1</em>}g;
 
 	# Some "markdown": make TODO etc prominent.
 	# CSS for .textSymbol has font-family: "Segoe UI Symbol", that font has better looking
@@ -1511,7 +2046,11 @@ sub AddEmphasis {
 
 	$$lineR =~ s!(TODO)!<span class='notabene'>\&#127895;$1</span>!;
 	$$lineR =~ s!(REMINDERS?)!<span class='notabene'>\&#127895;$1</span>!;
-	$$lineR =~ s!(NOTE)(\W)!<span class='notabene'>$1</span>$2!;
+	$$lineR =~ s!\[?\!?(NOTE)\]?(\W|$)!<span class='notabene'>ℹ️$1</span>$2!;
+	$$lineR =~ s!\[?\!?(TIP)\]?(\W|$)!<span class='tipabene'>\&#128161;$1</span>$2!;
+	$$lineR =~ s!\[?\!?(IMPORTANT)\]?(\W|$)!<span class='importantabene'>\&#10071;$1</span>$2!;
+	$$lineR =~ s!\[?\!?(WARNING)\]?(\W|$)!<span class='warningabene'>\&#9888;$1</span>$2!;
+	$$lineR =~ s!\[?\!?(CAUTION)\]?(\W|$)!<span class='cautionabene'>\&#128721;$1</span>$2!;
 	$$lineR =~
 s!(BUGS?)!<span class='textSymbol' style='color: Crimson;'>\&#128029;</span><span class='notabene'>$1</span>!;
 	$$lineR =~ s!^\=\>!<span class='textSymbol' style='color: Green;'>\&#9755;</span>!
@@ -1530,7 +2069,32 @@ s!(BUGS?)!<span class='textSymbol' style='color: Crimson;'>\&#128029;</span><spa
 		$$lineR =~ s!@@@@*!$sectionImage!;
 		}
 
+	# A (sort of) progress bar.
+	# Eg HBAR(90, 100, 200px, 12px, green) for a bar that's
+	# set to 90 out of 100, 200px long, 12 px high, and green.
+	if ($$lineR =~ m!HBAR\(([^)]+)\)!)
+		{
+		my $args     = $1;
+		my @argArray = split(/, */, $args);
+		my $numArgs  = @argArray;
+		if ($numArgs == 5)
+			{
+			my $bar = StaticProgressBar($argArray[0], $argArray[1], $argArray[2], $argArray[3],
+				$argArray[4]);
+			if ($bar ne '')
+				{
+				$$lineR =~ s!HBAR\(([^)]+)\)!$bar!;
+				}
+			}
+		}
 	# No good, messes up glossary popup: $$lineR =~ s!FLASH!F<span class='smallCaps'>LASH</span>!g;
+}
+
+sub StaticProgressBar {
+	my ($value, $max, $width, $height, $accentColor) = @_;
+	my $styleStuff = "style='height: $height; width: $width; accent-color: green;'";
+	my $bar        = "<progress value='$value' max='$max' $styleStuff></progress>";
+	return ($bar);
 }
 
 # Bulleted lists start with space? hyphen hyphen* space? then not-a-hyphen, and then anything goes.
@@ -1698,12 +2262,12 @@ sub Underline {
 "<tr id='$rowID'><td n='$lineNum'></td><td class='vam'><img style='display: block;' src=\"data:image/png;base64,$enc64\" width='98%' height='$height' /></td></tr>";
 }
 
-# Heading(\$lines[$i], \$lines[$i-1], $underline, \@jumpList, $i, \%sectionIdExists);
+# Heading(\$lines[$i], \$lines[$i-1], $underline, \@jumpList, $i);
 # Note if doing underlined header then line before will have td etc, but
 # if doing # header then the line we're on will be plain text.
 # Note line counts as # header only if the #'s are followed by at least one space.
 sub Heading {
-	my ($lineR, $lineBeforeR, $underline, $jumpListA, $i, $sectionIdExistsH) = @_;
+	my ($lineR, $lineBeforeR, $underline, $jumpListA, $i) = @_;
 
 	# Use text of header for anchor id if possible.
 	my $isHashedHeader = 0;    #  ### header vs underlined header
@@ -1712,7 +2276,7 @@ sub Heading {
 	my $afterHeader    = '';
 	my $headerLevel    = 0;
 	# ### style heading, heading is on $lineR.
-	if ($$lineR =~ m!^(#.+)$!)
+	if ($$lineR =~ m!^ {0,3}(#.+)$!)
 		{
 		$isHashedHeader = 1;
 		$beforeHeader   = '';
@@ -1762,7 +2326,7 @@ sub Heading {
 		return;
 		}
 
-	my ($jumperHeader, $id) = GetJumperHeaderAndId($headerProper, $jumpListA, $sectionIdExistsH);
+	my ($jumperHeader, $id) = GetJumperHeaderAndId($headerProper, $jumpListA);
 
 	my $contentsClass = 'h' . $headerLevel;
 
@@ -1800,7 +2364,7 @@ sub Heading {
 # $jumperHeader is $headerProper (orginal header text) with HTML etc removed.
 # $id also has unicode etc removed, and is forced to be unique.
 sub GetJumperHeaderAndId {
-	my ($headerProper, $jumpListA, $sectionIdExistsH) = @_;
+	my ($headerProper, $jumpListA) = @_;
 
 	my $id = $headerProper;
 	# Remove leading white from header, it looks better.
@@ -1815,24 +2379,7 @@ sub GetJumperHeaderAndId {
 	$id =~ s!\s+$!!;
 	$id =~ s!\t+! !g;
 	my $jumperHeader = $id;
-	$id =~ s!\s+!_!g;
-	# File links can have &nbsp; Strip any leading ones, and convert the rest to _.
-	$id =~ s!^&nbsp;!!;
-	$id =~ s!&nbsp;!_!g;
-	$id =~ s!_+$!!;
-	# Quotes don't help either.
-	$id =~ s!['"]!!g;
-	# Remove unicode symbols from $id, especially the ones inserted by markdown above, to make
-	# it easier to type the headers in links.
-	# Eg 'server swarm.txt#TODO_List' for header '&#127895;TODO List'.
-	$id =~ s!\&#\d+;!!g;    # eg &#9755;
-
-	if ($id eq '' || defined($sectionIdExistsH->{$id}))
-		{
-		my $anchorNumber = @$jumpListA;
-		$id = "hdr_$anchorNumber";
-		}
-	$sectionIdExistsH->{$id} = 1;
+	$id = GFMSectionLink($id, 0);
 
 	return ($jumperHeader, $id);
 }
@@ -2170,7 +2717,381 @@ sub DoTableRows {
 	return ($idx);
 }
 
+# Loop over the whole document, put in "toothpick" tables.
+sub PutToothpickTablesInText {
+	my ($lines_A) = @_;
+	my $numLines = @$lines_A;
+	my %alignmentString;
+	$alignmentString{'L'} = " class='left_cell'";
+	$alignmentString{'R'} = " class='right_cell'";
+	$alignmentString{'C'} = " class='centered_cell'";
 
+	for (my $i = 0 ; $i < $numLines ; ++$i)
+		{
+		# With $i indexing the header line, look for a following line of pure |-: characters
+		# (alignment line). There might be a second header line just above $i.
+		# Num columns in header and alignment must agree or no table.
+		if (   $i < $numLines - 1
+			&& $lines_A->[$i + 1] =~
+			m!^<tr id='R\d+'><td\s+n\=['"](\d+)['"]></td><td>([+= |:\-]+)</td></tr>!
+			&& index($lines_A->[$i + 1], '|') >= 0
+			&& index($lines_A->[$i],     '|') >= 0)
+			{
+			my $numColumns   = 0;
+			my $idx          = $i;
+			my $startIdx     = $idx;
+			my $dataStartIdx = $idx + 2;
+
+			# Preliminary pass, determine the maximum number of columns. For toothpick
+			# tables, the (immediate) header and the alignment line must agree.
+			my @colAlignment;    # 'L', 'C', 'R' for Left, Center, Right
+			GetNumToothpickColsAndAlignment($startIdx, $numLines, $lines_A, \$numColumns,
+				\@colAlignment);
+			if ($numColumns < 1)
+				{
+				++$i;
+				next;
+				}
+
+			# Do the first header row.
+			PutToothpickTableRow($lines_A, $startIdx, 'th', $numColumns, \%alignmentString,
+				\@colAlignment);
+			# There could be a second header row above the first one.
+			if ($i > 0 && index($lines_A->[$i - 1], '|') >= 0)
+				{
+				#--$idx;
+				--$startIdx;
+				PutToothpickTableRow($lines_A, $startIdx, 'th', $numColumns, \%alignmentString,
+					\@colAlignment);
+				}
+
+			# Shrink the algnment row and close header, start data.
+			$lines_A->[$idx + 1] = "</head><tbody><tr class='reallyshrunkrow'><td></td>";
+			$lines_A->[$idx + 1] .= "<td></td>" x $numColumns;
+			$lines_A->[$idx + 1] .= "</tr>";
+			# Start the table, with optional title.
+			StartNewToothpickTable($lines_A, $startIdx);
+
+			# Do the data rows
+			my $dataIdx = $dataStartIdx;
+			while (
+				$dataIdx < $numLines
+				&& (index($lines_A->[$dataIdx], '|') >= 0
+					|| JustOneBlankLine($lines_A, $dataIdx, $numLines))
+				)
+				{
+				PutToothpickTableRow($lines_A, $dataIdx, 'td', $numColumns, \%alignmentString,
+					\@colAlignment);
+				++$dataIdx;
+				}
+
+			# Try to pick up a MultiMarkdown table caption.
+			if ($dataIdx < $numLines && $lines_A->[$dataIdx] =~ m!(\[.+?\])!)
+				{
+				my $caption = $1;
+				$lines_A->[$dataIdx] = "<tr class='reallyshrunkrow'><td></td></tr>";
+				InsertToothpickCaption($lines_A, $startIdx, $caption);
+				}
+
+			EndToothpickTable($lines_A, $dataIdx, $numLines);
+
+			$i = $dataIdx;
+			}
+		}
+
+}
+
+# $tableStartIdx is the index of the first header row (there might be a following one).
+# Here we're just getting the new table started on the first header row.
+sub StartNewToothpickTable {
+	my ($lines_A, $tableStartIdx) = @_;
+
+	$lines_A->[$tableStartIdx] =
+		"</tbody></table><table class='bordered imt'><thead>" . $lines_A->[$tableStartIdx];
+}
+
+sub InsertToothpickCaption {
+	my ($lines_A, $startIdx, $caption) = @_;
+	$caption =~ s!^\[!!;
+	$caption =~ s!\]$!!;
+	$lines_A->[$startIdx] =~
+s!<table class='bordered imt'><thead>!<table class='bordered imt'><caption>$caption</caption><thead>!;
+}
+
+sub EndToothpickTable {
+	my ($lines_A, $idx, $numLines) = @_;
+	# Stop/start table on the last line matched.
+	# No start of new table if we're at the bottom.
+	if ($idx == $numLines)
+		{
+		$lines_A->[$idx - 1] = $lines_A->[$idx - 1] . '</tbody></table>';
+		}
+	else
+		{
+		$lines_A->[$idx - 1] =
+			$lines_A->[$idx - 1] . '</tbody></table><table class=\'imt\'><tbody>';
+		}
+}
+
+sub JustOneBlankLine {
+	my ($lines_A, $dataIdx, $numLines) = @_;
+	my $result             = 0;
+	my $currentLineIsBlank = 0;
+	if ($lines_A->[$dataIdx] =~ m!^<tr id='R\d+'><td\s+n\=['"](\d+)['"]></td><td>(.*?)</td></tr>!)
+		{
+		my $content = $2;
+		if ($content eq '')
+			{
+			$currentLineIsBlank = 1;
+			}
+		}
+
+	if (!$currentLineIsBlank)
+		{
+		if (   $lines_A->[$dataIdx] =~ m!<tr\s+class\=['"]shrunkrow['"]>!
+			|| $lines_A->[$dataIdx] =~ m!<tr\s+class\=['"]reallyshrunkrow['"]>!
+			|| $lines_A->[$dataIdx] eq '')
+			{
+			$currentLineIsBlank = 1;
+			}
+		}
+
+	if ($currentLineIsBlank)
+		{
+		if ($dataIdx < $numLines - 1)
+			{
+			if ($lines_A->[$dataIdx + 1] =~
+				m!^<tr id='R\d+'><td\s+n\=['"](\d+)['"]></td><td>(.+?)</td></tr>!)
+				{
+				# Check that table syntax continues and it's not the start
+				# of another table.
+				if (index($lines_A->[$dataIdx + 1], '|') >= 0)
+					{
+					if ($dataIdx == $numLines - 1)
+						{
+						# End of text, we're done and have a blank
+						$result = 1;
+						}
+					else    # keep looking, might be another table starting
+						{
+						my $lookAheadIdx       = $dataIdx + 2;
+						my $linesChecked       = 1;              # including $dataIdx + 1
+						my $foundAlignmentLine = 0;
+						while ($lookAheadIdx < $numLines && $linesChecked <= 3)
+							{
+							if ($lines_A->[$lookAheadIdx] =~
+m!^<tr id='R\d+'><td\s+n\=['"](\d+)['"]></td><td>([+= |:\-]+)</td></tr>!
+								)
+								{
+								$foundAlignmentLine = 1;
+								last;
+								}
+							++$linesChecked;
+							++$lookAheadIdx;
+							}
+						if (!$foundAlignmentLine)
+							{
+							$result = 1;
+							}
+						}
+					}
+				}
+			}
+		}
+
+	return ($result);
+}
+
+sub PutToothpickTableRow {
+	my ($lines_A, $idx, $cellName, $numColumns, $alignmentStringH, $colAlignmentA) = @_;
+	# Grab line number and content.
+	my $lineNum = 0;
+	my $content = '';
+
+	if ($lines_A->[$idx] =~ m!^<tr id='R\d+'><td\s+n\=['"](\d+)['"]></td><td>(.+?)</td></tr>!)
+		{
+		$lineNum = $1;
+		$content = $2;
+		}
+	else
+		{
+		# Treat as a blank line (stop start tbody too) and return.
+		my $newLine = "</tbody><tbody><tr class='reallyshrunkrow'><td></td>";
+		$newLine .= "<td></td>" x $numColumns;
+		$newLine .= "</tr>";
+		$lines_A->[$idx] = $newLine;
+		return;
+		}
+
+	my @cells;
+	my @cellSpans;
+	GetToothpickCells($content, \@cells, \@cellSpans);
+	my $rowID              = 'R' . $lineNum;
+	my $newLine            = "<tr id='$rowID'><$cellName n='$lineNum'></$cellName>";
+	my $totalColumnsWanted = 0;
+	for (my $j = 0 ; $j < @cells ; ++$j)
+		{
+		$totalColumnsWanted += $cellSpans[$j];
+		}
+	if ($totalColumnsWanted > $numColumns)
+		{
+		my $excessColumnCount       = $totalColumnsWanted - $numColumns;
+		my $numCells                = @cells;
+		my $greatestUsableCellIndex = 0;
+		my $lastCellContent         = '';
+		my $colCount                = 0;
+		for (my $k = 0 ; $k < $numCells ; ++$k)
+			{
+			$colCount += $cellSpans[$k];
+			if ($colCount >= $numColumns)
+				{
+				$greatestUsableCellIndex = $k;
+				if ($colCount > $numColumns)
+					{
+					$cellSpans[$k] -= $colCount - $numColumns;
+					if ($cellSpans[$k] <= 0)
+						{
+						$cellSpans[$k] = 1;
+						}
+					}
+				last;
+				}
+			}
+		for (my $k = $greatestUsableCellIndex + 1 ; $k < $numCells ; ++$k)
+			{
+			$cells[$greatestUsableCellIndex] .= " $cells[$k]";
+			$cells[$k]     = '';
+			$cellSpans[$k] = 0;
+			}
+		}
+	elsif ($totalColumnsWanted < $numColumns)
+		{
+		my $numCells                = @cells;
+		my $greatestUsableCellIndex = $numCells - 1;
+		for (my $k = $numCells - 1 ; $k >= 0 ; --$k)
+			{
+			if ($cellSpans[$k] > 0)
+				{
+				$greatestUsableCellIndex = $k;
+				last;
+				}
+			}
+		$cellSpans[$greatestUsableCellIndex] += $numColumns - $totalColumnsWanted;
+		}
+
+	for (my $j = 0 ; $j < @cells ; ++$j)
+		{
+		if ($cellSpans[$j] > 0)
+			{
+			my $cellAlign = defined($colAlignmentA->[$j]) ? $colAlignmentA->[$j] : 'L';
+			my $alignStr =
+				defined($alignmentStringH->{$cellAlign})
+				? $alignmentStringH->{$cellAlign}
+				: $alignmentStringH->{'L'};
+			my $colspanStr = '';
+			if ($cellSpans[$j] > 1)
+				{
+				$colspanStr = " colspan='$cellSpans[$j]'";
+				}
+			my $cellEntry = "<$cellName$colspanStr$alignStr>$cells[$j]</$cellName>";
+
+			$newLine = $newLine . $cellEntry;
+			}
+		}
+
+	$newLine = $newLine . '</tr>';
+	$lines_A->[$idx] = $newLine;
+}
+
+# Check $idx (immediate header line) and $idx+1 (alignment line), they must agree.
+# "num columns" is one more than internal '|' count.
+sub GetNumToothpickColsAndAlignment {
+	my ($idx, $numLines, $lines_A, $numColumnsR, $colAlignmentA) = @_;
+	my $line  = $lines_A->[$idx];
+	my $count = -1;
+	if (index($line, '|') >= 0)
+		{
+		$line =~ m!^<tr id='R\d+'><td\s+n\=['"](\d+)['"]></td><td>(.+?)</td></tr>!;
+		my $content = $2;
+		$content =~ s!^\s*\|\s*!!;
+		$content =~ s!\s*\|\s*$!!;
+		$count = ($content =~ tr/\|//);
+		}
+
+	$line = $lines_A->[$idx + 1];
+	my $count2 = -1;
+	if (index($line, '|') >= 0)
+		{
+		$line =~ m!^<tr id='R\d+'><td\s+n\=['"](\d+)['"]></td><td>(.+?)</td></tr>!;
+		my $content = $2;
+		$content =~ s!^\s*\|\s*!!;
+		$content =~ s!\s*\|\s*$!!;
+		$count2 = ($content =~ tr/\|//);
+		# This is the alignment line.
+		my @cells = split(/\|/, $content);
+		for (my $i = 0 ; $i < @cells ; ++$i)
+			{
+			# Trim leading and trailing space, and '+'
+			$cells[$i] =~ s!^\s+!!;
+			$cells[$i] =~ s!\s+$!!;
+			$cells[$i] =~ s!\+!!g;
+			if (index($cells[$i], ':') == 0)
+				{
+				if ($cells[$i] =~ m!:$!)
+					{
+					$colAlignmentA->[$i] = 'C';
+					}
+				else
+					{
+					$colAlignmentA->[$i] = 'L';
+					}
+				}
+			elsif ($cells[$i] =~ m!:$!)
+				{
+				$colAlignmentA->[$i] = 'R';
+				}
+			else
+				{
+				$colAlignmentA->[$i] = 'L';
+				}
+			}
+		}
+
+	if ($count >= 0 && $count == $count2)
+		{
+		# The count of pipe separators is one less than the count of columns.
+		++$count;
+		$$numColumnsR = $count;
+		}
+	else
+		{
+		$$numColumnsR = -1;
+		}
+}
+
+sub GetToothpickCells {
+	my ($content, $cellsA, $cellSpansA) = @_;
+	$content =~ s!^\|\s*!!;
+	$content =~ s!\s*|$!!;
+	@$cellsA = split(/\|/, $content);
+	my $numCells              = @$cellsA;
+	my $lastOccupiedCellIndex = 0;
+	for (my $i = 0 ; $i < $numCells ; ++$i)
+		{
+		if ($cellsA->[$i] ne '')
+			{
+			$cellsA->[$i] =~ s!^\s+!!;
+			$cellsA->[$i] =~ s!\s+$!!;
+			$cellSpansA->[$i] = 1;
+			$lastOccupiedCellIndex = $i;
+			}
+		else
+			{
+			$cellSpansA->[$i] = 0;
+			++$cellSpansA->[$lastOccupiedCellIndex];
+			}
+		}
+}
 
 { ##### Special handling for contents.txt table of CONTENTS files
 my $IndexGetsSpecialTreatment;
@@ -2234,7 +3155,7 @@ sub GetFlourishImage {
 		my $extension = $2;
 		$flourishImageName = $baseName . $suffix . '.' . $extension;
 		}
-	ImageLink($flourishImageName, $contextDir, $imageR, $forcedWidth);
+	ImageLink($flourishImageName, $contextDir, $imageR, '', '', $forcedWidth);
 }
 
 sub GetOldBackgroundImage {
@@ -2242,7 +3163,7 @@ sub GetOldBackgroundImage {
 
 	ImageBase64($SpecialImageBackgroundImage, $contextDir, $imageR);
 
-	#ImageLink($SpecialImageBackgroundImage, $contextDir, $imageR);
+	#ImageLink($SpecialImageBackgroundImage, $contextDir, $imageR, '', '');
 }
 }    ##### Special handling for contents.txt table of CONTENTS files
 
@@ -2310,15 +3231,16 @@ sub EvaluateLinkCandidates {
 	# .ext up to 7 chars
 	# http:// or https://
 	while ($line =~
-m!((\[([^\]]+)]\((https?://[^)]+)\))|(\"([^"]+)\.\w+(#[^"]+)?\")|(\'([^']+)\.\w+(#[^']+)?\')|\.(\w\w?\w?\w?\w?\w?\w?)(\#[\w:]+)?|((https?://([^\s)<\"](?\!ttp:))+)))!g
+m!((\[([^\]]+)]\(([^)]+)\))|(\"([^"]+)\.\w+(#[^"]+)?\")|(\'([^']+)\.\w+(#[^']+)?\')|\.(\w\w?\w?\w?\w?\w?\w?)(\#[\w:]+)?|((https?://([^\s)<\"](?\!ttp:))+)))!g
 		)
 		{
 		my $startPos = $-[0];    # this does include the '.', beginning of entire match
 		my $endPos   = $+[0];    # pos of char after end of entire match
 		my $ext      = $1;       # double-quoted chunk, or extension (plus any anchor), or url
-		my $doMarkdownLink      = (defined($3))     ? 1  : 0;
-		my $markdownDisplayText = ($doMarkdownLink) ? $3 : '';
-		my $markdownLink        = ($doMarkdownLink) ? $4 : '';
+		my $doMarkdownLink      = (defined($3))     ? 1                               : 0;
+		my $markdownDisplayText = ($doMarkdownLink) ? $3                              : '';
+		my $markdownLink        = ($doMarkdownLink) ? $4                              : '';
+		my $charBefore          = ($startPos > 0)   ? substr($line, $startPos - 1, 1) : '';
 
 		$haveGoodMatch = 0;
 
@@ -2330,7 +3252,6 @@ m!((\[([^\]]+)]\((https?://[^)]+)\))|(\"([^"]+)\.\w+(#[^"]+)?\")|(\'([^']+)\.\w+
 			# Check for non-word or BOL before first quote, non-word or EOL after second.
 			if ($startPos > 0)
 				{
-				my $charBefore = substr($line, $startPos - 1, 1);
 				if ($charBefore !~ m!\W!)
 					{
 					$badQuotation = 1;
@@ -2423,7 +3344,18 @@ m!((\[([^\]]+)]\((https?://[^)]+)\))|(\"([^"]+)\.\w+(#[^"]+)?\")|(\'([^']+)\.\w+
 				}
 			elsif ($doMarkdownLink)
 				{
-				PackUpMarkdownLinkRep($startPos, $ext, $markdownDisplayText, $markdownLink);
+				# A '!' before means it's an image.
+				my $isAnImage = ($charBefore eq '!') ? 1 : 0;
+				if ($isAnImage)
+					{
+					PackUpMarkdownImage($startPos, $ext, $markdownDisplayText, $markdownLink,
+						$isGlossaryFile);
+					}
+				else
+					{
+					PackUpMarkdownLinkRep($startPos, $ext, $markdownDisplayText, $markdownLink, 0,
+						$isGlossaryFile);
+					}
 				$haveGoodMatch = 1;
 				}
 
@@ -2472,6 +3404,7 @@ sub CheckForTextOrImageFile {
 
 	$longestSourcePath = '';
 	$bestVerifiedPath  = '';
+	my $haveGoodMatch = 0;
 
 	# Get quotes out of the way first:
 	# $haveQuotation: set $longestSourcePath, $bestVerifiedPath, $doingQuotedPath
@@ -2487,11 +3420,13 @@ sub CheckForTextOrImageFile {
 			}
 		#my $verifiedPath = FullPathInContextNS($pathToCheck, $contextDir);
 		my $verifiedPath = FullPathForFile($pathToCheck, $contextDir);
+
 		if ($verifiedPath ne '')
 			{
 			$longestSourcePath = $pathToCheck;
 			$bestVerifiedPath  = $verifiedPath;
 			$doingQuotedPath   = 1;
+			$haveGoodMatch     = 1;
 			}
 		elsif ($checkStdImageDirs && $pathToCheck ne '')
 			{
@@ -2501,6 +3436,7 @@ sub CheckForTextOrImageFile {
 				$verifiedPath      = $IMAGES_DIR . $pathToCheck;
 				$bestVerifiedPath  = $verifiedPath;
 				$doingQuotedPath   = 1;
+				$haveGoodMatch     = 1;
 				}
 			elsif ($COMMON_IMAGES_DIR ne ''
 				&& FileOrDirExistsWide($COMMON_IMAGES_DIR . $pathToCheck) == 1)
@@ -2509,6 +3445,7 @@ sub CheckForTextOrImageFile {
 				$verifiedPath      = $COMMON_IMAGES_DIR . $pathToCheck;
 				$bestVerifiedPath  = $verifiedPath;
 				$doingQuotedPath   = 1;
+				$haveGoodMatch     = 1;
 				}
 			}
 		}
@@ -2530,7 +3467,6 @@ sub CheckForTextOrImageFile {
 	GetLongestGoodPath($doingQuotedPath, $checkStdImageDirs, $revStrToSearch, $fileTail,
 		\$imageName, \$commonDirForImageName);
 
-	my $haveGoodMatch = 0;
 	if (
 		($longestSourcePath ne '' || $commonDirForImageName ne '')
 		&& (   $extProper =~ m!txt|(html?)$!i
@@ -2549,8 +3485,9 @@ sub CheckForTextOrImageFile {
 
 		if ($haveTextExtension)
 			{
+			my $displayText = '';
 			GetTextFileRep($haveQuotation, $quoteChar, $extProper, $longestSourcePath,
-				$anchorWithNum, \$repString);
+				$anchorWithNum, $displayText, \$repString);
 			}
 		# Video is limited to the /images/ subdirectory for the moment.
 		elsif ($haveVideoExtension && LocationIsImageSubdirectory($bestVerifiedPath, $contextDir))
@@ -2562,7 +3499,7 @@ sub CheckForTextOrImageFile {
 			{
 			$linkType = 'image';    # For CodeMirror
 			GetImageFileRep($haveQuotation, $quoteChar, $usingCommonImageLocation,
-				$imageName, $isGlossaryFile, \$repString);
+				$imageName, $isGlossaryFile, \$repString, undef, undef);
 			}
 
 		my $repLength = length($longestSourcePath) + $anchorLength;
@@ -2707,8 +3644,9 @@ sub IsStopCharacter {
 }
 
 sub GetTextFileRep {
-	my ($haveQuotation, $quoteChar, $extProper, $longestSourcePath, $anchorWithNum, $repStringR) =
-		@_;
+	my ($haveQuotation, $quoteChar, $extProper, $longestSourcePath, $anchorWithNum, $displayText,
+		$repStringR)
+		= @_;
 
 	my $editLink   = '';
 	my $viewerPath = $bestVerifiedPath;
@@ -2738,10 +3676,14 @@ sub GetTextFileRep {
 	$editorPath =~ s!%!%25!g;
 	$editorPath =~ s!\+!\%2B!g;
 
-	my $displayedLinkName = $longestSourcePath . $anchorWithNum;
-	if ($haveQuotation)
+	my $displayedLinkName = $displayText;
+	if ($displayedLinkName eq '')
 		{
-		$displayedLinkName = $quoteChar . $displayedLinkName . $quoteChar;
+		$displayedLinkName = $longestSourcePath . $anchorWithNum;
+		if ($haveQuotation)
+			{
+			$displayedLinkName = $quoteChar . $displayedLinkName . $quoteChar;
+			}
 		}
 
 	$$repStringR = "<a href='$viewerPath$anchorWithNum' target='_blank'>$displayedLinkName</a>";
@@ -2816,8 +3758,16 @@ sub ShortenedText {
 
 sub GetImageFileRep {
 	my ($haveQuotation, $quoteChar, $usingCommonImageLocation, $imageName,
-		$isGlossaryFile, $repStringR)
+		$isGlossaryFile, $repStringR, $title, $alt)
 		= @_;
+	$title ||= '';
+	$alt   ||= '';
+	$title =~ s!'!&#39!g;
+	$title =~ s!"!&quot;!g;
+	$alt   =~ s!'!&#39!g;
+	$alt   =~ s!"!&quot;!g;
+	my $titleString = ($title ne '') ? " title='$title'" : '';
+	my $altString   = ($alt ne '')   ? " alt='$alt'"     : '';
 
 	$bestVerifiedPath =~ s!%!%25!g;
 	$bestVerifiedPath =~ s!\+!\%2B!g;
@@ -2840,7 +3790,7 @@ sub GetImageFileRep {
 	if (($INLINE_IMAGES || $isGlossaryFile) && !($bestVerifiedPath =~ m!\.gif!i && $hoverGIFS))
 		{
 		my $bin64Img = '';
-		ImageLink($originalPath, $contextDir, \$bin64Img);
+		ImageLink($originalPath, $contextDir, \$bin64Img, $titleString, $altString);
 		if ($SUPPRESS_IMAGE_LINKS)
 			{
 			$$repStringR = $bin64Img;
@@ -2856,9 +3806,9 @@ sub GetImageFileRep {
 		ImageLinkQuoted($originalPath, $contextDir, \$bin64Img);
 		$bin64Img =~ s!\n!!g;    # JS doesn't like \n inside the image string
 		my $bin64LeftHover = '';
-		ImageLink('hoverleft.png', $contextDir, \$bin64LeftHover, 17, 12);
+		ImageLink('hoverleft.png', $contextDir, \$bin64LeftHover, '', '', 17, 12);
 		my $bin64RightHover = '';
-		ImageLink('hoverright.png', $contextDir, \$bin64RightHover, 17, 12);
+		ImageLink('hoverright.png', $contextDir, \$bin64RightHover, '', '', 17, 12);
 		if ($SUPPRESS_IMAGE_LINKS)
 			{
 			$$repStringR =
@@ -2907,10 +3857,501 @@ sub PackUpUrlRep {
 	push @linkIsPotentiallyTooLong, $linkIsMaybeTooLong;
 }
 
-sub PackUpMarkdownLinkRep {
-	my ($startPos, $captured, $markdownDisplayText, $markdownLink) = @_;
+# For a web image, copy down the image to a temp file and then call GetImageFileRep
+# passing the temp path. This way the image is in the final html file and it
+# remains self-contained as much as possible (MathJax is the exception).
+sub PackUpMarkdownImage {
+	my ($startPos, $captured, $markdownDisplayText, $markdownLink, $isGlossaryFile) = @_;
+	my $tempBestPath   = $bestVerifiedPath;
+	my $tempSourcePath = $longestSourcePath;
+	$markdownDisplayText =~ s!"!&quot;!g;
 
-	my $repString        = "<a href='$markdownLink' target='_blank'>$markdownDisplayText</a>";
+	my $linkProper = $markdownLink;
+	my $title      = '';
+	if ($markdownLink =~ m!^http!i && index($markdownLink, ' ') > 0)
+		{
+		my $spacePos = index($markdownLink, ' ');
+		$linkProper = substr($markdownLink, 0, $spacePos);
+		$title      = substr($markdownLink, $spacePos);
+		$title =~ s!'!&#39!g;
+		$title =~ s!"!&quot;!g;
+		}
+
+	my $repString = '';
+
+	if ($linkProper !~ m!^http!i)
+		{
+		my $linkProperNoDotSlash = $linkProper;
+		if ($linkProper =~ m!(\.\.?/)(.+)$!)
+			{
+			$linkProperNoDotSlash = $2;
+			}
+		$linkProperNoDotSlash =~ s!\?raw=true$!!;
+
+		#my $fullPath = FullPathForFile($linkProperNoDotSlash, $contextDir);
+		my $fullPath = AbsolutePathForImage($linkProperNoDotSlash, $contextDir);
+
+		if ($fullPath ne '')
+			{
+			$bestVerifiedPath  = $fullPath;
+			$longestSourcePath = $fullPath;
+			GetImageFileRep(0, '', 0, $fullPath, $isGlossaryFile, \$repString, $title,
+				$markdownDisplayText);
+
+			my $repLength        = length($captured);
+			my $repStartPosition = $startPos;
+			push @repStr,                   $repString;
+			push @repLen,                   $repLength;
+			push @repStartPos,              $repStartPosition;
+			push @linkIsPotentiallyTooLong, 0;
+			}
+		return;
+		}
+
+	my $tempWebImagePath = GetTempWebImagePath($linkProper);
+	if ($tempWebImagePath eq '')
+		{
+		return;
+		}
+	$bestVerifiedPath  = $tempWebImagePath;
+	$longestSourcePath = $tempWebImagePath;
+
+	GetImageFileRep(0, '', 0, $tempWebImagePath, $isGlossaryFile, \$repString, $title,
+		$markdownDisplayText);
+
+	my $repLength        = length($captured);
+	my $repStartPosition = $startPos;
+
+	push @repStr,                   $repString;
+	push @repLen,                   $repLength;
+	push @repStartPos,              $repStartPosition;
+	push @linkIsPotentiallyTooLong, 0;
+
+	$longestSourcePath = $tempSourcePath;
+	$bestVerifiedPath  = $tempBestPath;
+}
+
+{ ##### Cached web images
+my %TempPathForWebLink;
+
+sub InitTempPathForWebLink {
+	%TempPathForWebLink = ();
+}
+
+sub RememberCachedWebImage {
+	my ($webURL, $tempPath) = @_;
+	$TempPathForWebLink{$webURL} = $tempPath;
+}
+
+sub DeleteCachedWebImages {
+	foreach my $key (keys %TempPathForWebLink)
+		{
+		DeleteFileWide($TempPathForWebLink{$key});
+		}
+
+	%TempPathForWebLink = ();
+}
+
+sub TemporaryPathForWebImage {
+	my ($url, $mimeType) = @_;
+	my $simplifiedURL = $url;
+	$simplifiedURL =~ s!\?.*$!!;
+	$simplifiedURL =~ s!/!_!g;
+	my $ext      = 'jpg';
+	my $slashPos = -1;
+	if (($slashPos = index($mimeType, '/')) > 0)
+		{
+		$ext = substr($mimeType, $slashPos + 1);
+		if ($ext eq 'jpeg')
+			{
+			$ext = 'jpg';
+			}
+		}
+
+	my $logDir = FullDirectoryPath('LogDir');
+
+	my $filePath = $logDir . 'temp/tempImage' . '_' . $simplifiedURL . '.' . $ext;
+
+	return ($filePath);
+}
+
+sub GetTempWebImagePath {
+	my ($url) = @_;
+
+	my $host     = '';
+	my $webPath  = '';
+	my $slashPos = 0;
+	if (($slashPos = index($url, '/')) > 0)
+		{
+		# host is up to but not including the first / after //.
+		# https://picsum.photos/200
+		my $doubleSlashPos = index($url, '//');
+		if ($doubleSlashPos > 0)
+			{
+			my $nextSlashPos = index($url, '/', $doubleSlashPos + 2);
+			if ($nextSlashPos > 0)
+				{
+				$host    = substr($url,  0, $nextSlashPos);
+				$host    = substr($host, $doubleSlashPos + 2);
+				$webPath = substr($url,  $nextSlashPos);
+				}
+			}
+		}
+	if ($host eq '')
+		{
+		return ('');
+		}
+
+	my $sock = IO::Socket::SSL->new(
+		Proto    => 'tcp',     # protocol
+		PeerHost => "$host",
+		PeerPort => "443",
+		#SSL_verify_mode => SSL_VERIFY_PEER
+	) or (print("No socket in GetTempWebImagePath\n") and return (''));
+
+	print $sock "GET $webPath HTTP/1.1\r\n";
+	print $sock "Host: $host\r\n";
+	#print $sock "User-Agent: Perl-SocketClient\r\n";
+	print $sock "Connection: close\r\n\r\n";
+
+	my $line      = '';
+	my $headers   = '';
+	my $rawResult = '';
+	my $is_body   = 0;
+
+	while ($line = <$sock>)
+		{
+		if (!$is_body && $line =~ m!^\r?\n$!)
+			{
+			$is_body = 1;    # Empty line separates headers from body
+			next;
+			}
+		if ($is_body)
+			{
+			$rawResult .= $line;
+			}
+		else
+			{
+			$headers .= $line;
+			}
+		}
+	close $sock;
+
+	# Could be we got back a different location to use in location: or x-raw-download:
+	#  in which case, well, we'll try that instead.
+	my ($contentLength) = $headers =~ /^Content-Length:\s*([^\s;]+)/mi;
+	if (!defined($contentLength) || $contentLength eq '0')
+		#if ($contentLength eq '0')
+		{
+		# Prefer x-raw-download over location
+		my ($location) = $headers =~ /^x-raw-download:\s*([^\s;]+)/mi;
+		if (!defined($location))
+			{
+			($location) = $headers =~ /^location:\s*([^\s;]+)/mi;
+			}
+
+		if (defined($location) && $location ne '')
+			#if ($location ne '')
+			{
+			$url     = $location;
+			$host    = '';
+			$webPath = '';
+
+			if (($slashPos = index($url, '/')) > 0)
+				{
+				# host is up to but not including the first / after //.
+				# https://picsum.photos/200
+				my $doubleSlashPos = index($url, '//');
+				if ($doubleSlashPos > 0)
+					{
+					my $nextSlashPos = index($url, '/', $doubleSlashPos + 2);
+					if ($nextSlashPos > 0)
+						{
+						$host    = substr($url,  0, $nextSlashPos);
+						$host    = substr($host, $doubleSlashPos + 2);
+						$webPath = substr($url,  $nextSlashPos);
+						}
+					}
+				}
+
+			$sock = IO::Socket::SSL->new(
+				Proto    => 'tcp',     # protocol
+				PeerHost => "$host",
+				PeerPort => "443",
+				#SSL_verify_mode => SSL_VERIFY_PEER
+			) or (print("No second socket") and return (''));
+
+			print $sock "GET $webPath HTTP/1.1\r\n";
+			print $sock "Host: $host\r\n";
+			#print $sock "User-Agent: Perl-SocketClient\r\n";
+			print $sock "Connection: close\r\n\r\n";
+
+			$line      = '';
+			$headers   = '';
+			$rawResult = '';
+			$is_body   = 0;
+
+			while ($line = <$sock>)
+				{
+				if (!$is_body && $line =~ m!^\r?\n$!)
+					{
+					$is_body = 1;    # Empty line separates headers from body
+					next;
+					}
+				if ($is_body)
+					{
+					$rawResult .= $line;
+					}
+				else
+					{
+					$headers .= $line;
+					}
+				}
+			close $sock;
+			}
+		else
+			{
+			return ('');
+			}
+		}
+
+	if ($rawResult eq '')
+		{
+		return ('');
+		}
+
+	my ($mime_type) = $headers =~ /^Content-Type:\s*([^\s;]+)/mi;
+	$mime_type ||= 'image/jpeg';    # Fallback if header is missing
+
+	my $filePath = TemporaryPathForWebImage($webPath, $mime_type);
+
+	RememberCachedWebImage($webPath, $filePath);
+	if ($filePath ne '' && FileOrDirExistsWide($filePath) == 1)
+		{
+		return ($filePath);
+		}
+
+	my $status = WriteBinFileWide($filePath, $rawResult);
+	if ($status == 0)
+		{
+		$filePath = '';
+		}
+	return ($filePath);
+}
+
+sub GetTempWebImagePathHttpOld {
+	my ($url) = @_;
+	my $filePath = TemporaryPathForWebImage($url);
+	RememberCachedWebImage($url, $filePath);
+	if (FileOrDirExistsWide($filePath) == 1)
+		{
+		return ($filePath);
+		}
+
+	my $host     = '';
+	my $webPath  = '';
+	my $slashPos = 0;
+	if (($slashPos = index($url, '/')) > 0)
+		{
+		# host is up to but not including the first / after //.
+		# https://picsum.photos/200
+		my $doubleSlashPos = index($url, '//');
+		if ($doubleSlashPos > 0)
+			{
+			my $nextSlashPos = index($url, '/', $doubleSlashPos + 2);
+			if ($nextSlashPos > 0)
+				{
+				$host    = substr($url,  0, $nextSlashPos);
+				$webPath = substr($url,  $nextSlashPos);
+				$host    = substr($host, $doubleSlashPos + 2);
+				}
+			}
+		}
+	if ($host eq '')
+		{
+		# TEST ONLY
+		#print("GetTempWebImagePath 3476 no host\n");
+		return ('');
+		}
+
+	print("Host: |$host|\n");
+
+	my $sock = IO::Socket::INET->new(
+		Proto    => 'tcp',     # protocol
+		PeerAddr => "$host",
+		PeerPort => "80"
+	) or (print("No socket") and return (''));
+
+	print $sock "GET $webPath HTTP/1.1\r\n";
+	print $sock "Host: $host\r\n";
+	print $sock "User-Agent: Perl-SocketClient\r\n";
+	print $sock "Connection: close\r\n\r\n";
+
+	# TEST ONLY
+	#print("GetTempWebImagePath 3493 post socket\n");
+
+	my $line      = '';
+	my $headers   = '';
+	my $rawResult = '';
+	my $is_body   = 0;
+
+	while ($line = <$sock>)
+		{
+		if (!$is_body && /^\r?\n$/)
+			{
+			$is_body = 1;    # Empty line separates headers from body
+			next;
+			}
+		if ($is_body)
+			{
+			$rawResult .= $line;
+			}
+		else
+			{
+			$headers .= $line;
+			}
+		}
+	close $sock;
+
+	if ($rawResult eq '')
+		{
+		# TEST ONLY
+		#print("GetTempWebImagePath 3521 no rawResult\n");
+		return ('');
+		}
+
+	my ($mime_type) = $headers =~ /^Content-Type:\s*([^\s;]+)/mi;
+	$mime_type ||= 'image/jpeg';    # Fallback if header is missing
+
+	#Not needed here: my $base64_data = encode_base64($rawResult, '');
+
+	my $status = WriteUTF8FileWide($filePath, $rawResult);
+	if ($status == 0)
+		{
+		# TEST ONLY
+		#print("GetTempWebImagePath 3534 WriteUTF8FileWide failed\n");
+		$filePath = '';
+		}
+	return ($filePath);
+}
+}    ##### Cached web images
+
+# Convert source for GitHub-style links into actual links.
+# [$markdownDisplayText]($linkProper $title)
+# $isAnImage is always 0 at the moment, but code is left in as a fallback, you never know.
+sub PackUpMarkdownLinkRep {
+	my ($startPos, $captured, $markdownDisplayText, $markdownLink, $isAnImage, $isGlossaryFile) =
+		@_;
+	$markdownDisplayText =~ s!'!&#39!g;
+	$markdownDisplayText =~ s!"!&quot;!g;
+
+	my $linkProper = $markdownLink;
+	my $title      = '';
+	if ((index($markdownLink, ' ') > 0)
+		&& index($markdownLink, 'http') >= 0)
+		# if ((index($markdownLink, ' ') > 0 || index($markdownLink, '%20') > 0)
+		# 	&& index($markdownLink, 'http') >= 0)
+		{
+		my $spacePos = index($markdownLink, ' ');
+		# This doesn't work, literal "%20" can be in a file path.
+		# if ($spacePos < 0)
+		# 	{
+		# 	$spacePos = index($markdownLink, '%20');
+		# 	}
+		$linkProper = substr($markdownLink, 0, $spacePos);
+		$title      = substr($markdownLink, $spacePos);
+		$title =~ s!'!&#39!g;
+		$title =~ s!"!&quot;!g;
+		}
+
+	my $repString = '';
+
+	if ($linkProper !~ m!^http!i)
+		{
+		my $linkProperNoDotSlash = $linkProper;
+		# if ($linkProper =~ m!(\.\.?/)(.+)$!)
+		# 	{
+		# 	$linkProperNoDotSlash = $2;
+		# 	}
+
+		my $anchorWithNum = '';
+		my $anchorPos     = -1;
+		if (!$isAnImage && ($anchorPos = index($linkProperNoDotSlash, '#')) > 0)
+			{
+			$anchorWithNum        = substr($linkProperNoDotSlash, $anchorPos);
+			$linkProperNoDotSlash = substr($linkProperNoDotSlash, 0, $anchorPos);
+			}
+
+		# NOTE we only support links to .html or .htm, .txt is accepted here
+		# but the extension is change to .html.
+		if ($linkProperNoDotSlash !~ m!\.(htm|html|txt)$!)
+			{
+			# EARLY RETURN.
+			return;
+			}
+		if ($linkProperNoDotSlash =~ m!\.txt$!)
+			{
+			$linkProperNoDotSlash =~ s!\.txt$!.html!;
+			}
+
+		my $fullPath = FullPathForFile($linkProperNoDotSlash, $contextDir);
+
+		if ($fullPath ne '')
+			{
+			$bestVerifiedPath  = $fullPath;
+			$longestSourcePath = $bestVerifiedPath;
+			my $extProper = '';
+			if ($bestVerifiedPath =~ m!\.(\w+)$!)
+				{
+				$extProper = $1;
+				}
+
+			GetTextFileRep(0, '', $extProper, $bestVerifiedPath, $anchorWithNum,
+				$markdownDisplayText, \$repString);
+
+			my $repLength        = length($captured);
+			my $repStartPosition = $startPos;
+			push @repStr,                   $repString;
+			push @repLen,                   $repLength;
+			push @repStartPos,              $repStartPosition;
+			push @linkIsPotentiallyTooLong, 0;
+			}
+		return;
+		}
+
+	if ($title ne '')
+		{
+		if ($isAnImage)
+			{
+			$repString = "<img src='$linkProper' title='$title' alt='$markdownDisplayText' />";
+			}
+		else
+			{
+			$repString =
+				"<a href='$linkProper' target='_blank' title='$title'>$markdownDisplayText</a>";
+			}
+		}
+	else
+		{
+		if ($isAnImage)
+			{
+			if ($markdownDisplayText ne '')
+				{
+				$repString =
+"<img src='$linkProper' title='$markdownDisplayText' alt='$markdownDisplayText' />";
+				}
+			else
+				{
+				$repString = "<img src='$linkProper'  alt='$markdownDisplayText' />";
+				}
+			}
+		else
+			{
+			$repString = "<a href='$linkProper' target='_blank'>$markdownDisplayText</a>";
+			}
+		}
+
+	#my $repString        = "<a href='$markdownLink' target='_blank'>$markdownDisplayText</a>";
 	my $repLength        = length($captured);
 	my $repStartPosition = $startPos;
 
@@ -2998,6 +4439,7 @@ sub DoFinalLinkReps {
 
 sub FullPathForFile {
 	my ($pathToCheck, $contextDir) = @_;
+
 	my $textPath = '';
 	if ($pathToCheck =~ m!\.html?$!i)
 		{
@@ -3029,6 +4471,31 @@ sub FullPathForFile {
 			$result = $contextDir . $pathToCheck;
 			}
 		}
+
+	if ($result eq '')
+		{
+		if ($pathToCheck =~ m!\.\./! || $pathToCheck =~ m!/!)
+			{
+			$pathToCheck =~ s!\.\./!!;
+			$textPath    =~ s!\.\./!!;
+			$contextDir  =~ s![^/]+/$!!;
+			if (FileOrDirExistsWide($contextDir . $pathToCheck) == 1)
+				{
+				$result = '../' . $pathToCheck;
+				}
+			elsif (FileOrDirExistsWide($contextDir . 'images/' . $pathToCheck) == 1)
+				{
+				$result = '../' . 'images/' . $pathToCheck;
+				}
+			elsif ($textPath ne '')
+				{
+				if (FileOrDirExistsWide($contextDir . $textPath) == 1)
+					{
+					$result = '../' . $pathToCheck;
+					}
+				}
+			}
+		}
 	return ($result);
 }
 
@@ -3044,7 +4511,6 @@ my @repStartPos
 
 # AddInternalLinksToLine
 # Turn mention of a header within a txt file into a link.
-# Called only for .txt files, see GetPrettyTextContents() above.
 # Header mentions must start with # or be enclosed in "", and can be either the
 # actual text of the header or the boiled-down anchor (spaces -> underscores etc) eg:
 # #Header name #Header_name "Header name" "Header_name"
@@ -3058,7 +4524,7 @@ my @repStartPos
 # form that IntraMine's Viewer supports. It used to support #hash mentions, but that proved
 # too slow. Here, speed doesn't matter as much.
 sub AddInternalLinksToLine {
-	my ($txtR, $sectionIdExistsH) = @_;
+	my ($txtR) = @_;
 
 	# Skip any line that does have a header element <h1> <h2> etc or doesn't have a header delimiter.
 	if (index($$txtR, '><h') > 0 || (index($$txtR, '#') < 0 && index($$txtR, '"') < 0))
@@ -3074,7 +4540,7 @@ sub AddInternalLinksToLine {
 	@repStartPos = ()
 		; # where header being replaced starts, eg zero-based positon of '#' in '#Header within doc'
 
-	EvaluateInternalLinkCandidates($sectionIdExistsH);
+	EvaluateInternalLinkCandidates();
 
 	# Do all reps in reverse order at end.
 	my $numReps = @repStr;
@@ -3087,9 +4553,71 @@ sub AddInternalLinksToLine {
 			}
 		$$txtR = $line;
 		}
+
+	# Repeat for [](#) style header links.
+	$line   = $$txtR;
+	$len    = length($line);
+	@repStr = ();             # new link, eg <a href="#Header_within_doc">#Header within doc</a>
+	@repLen = ();             # length of substr to replace in line, eg length('#Header within doc')
+	@repStartPos = ();
+	EvaluateInternalMarkdownSectionLinks();
+	# Do all reps in reverse order at end.
+	$numReps = @repStr;
+	if ($numReps)
+		{
+		for (my $i = $numReps - 1 ; $i >= 0 ; --$i)
+			{
+			# substr($line, $pos, $srcLen, $repString);
+			substr($line, $repStartPos[$i], $repLen[$i], $repStr[$i]);
+			}
+		$$txtR = $line;
+		}
 }
 
+# Look for heading in double quotes, turn into a link.
 sub EvaluateInternalLinkCandidates {
+	while ($line =~ m!"([^"]+)"!g)
+		{
+		my $linkCandidate = $1;
+		my $potentialID   = GFMSectionLink($linkCandidate, 1);
+		if ($potentialID ne '')
+			{
+			my $replacementAnchor = "<a href=\"#$potentialID\">\"$linkCandidate\"</a>";
+			my $repLength         = length($linkCandidate) + 2;
+			my $repStartPosition  = $-[0];
+			push @repStr,      $replacementAnchor;
+			push @repLen,      $repLength;
+			push @repStartPos, $repStartPosition;
+			}
+
+		}
+}
+
+sub EvaluateInternalMarkdownSectionLinks {
+	while ($line =~ m!\[([^\]]+)]\(#([^)]+)\)!g)
+		{
+		my $textToShow    = $1;
+		my $linkCandidate = $2;
+		my $potentialID   = GFMSectionLink($linkCandidate, 1);
+		# Revision, allow any old text if it's not a known table of contents entry,
+		# to allow for custom anchors. This is how GFM does it.
+		if ($potentialID eq '')
+			{
+			$potentialID = $linkCandidate;
+			}
+		if ($potentialID ne '')
+			{
+			my $replacementAnchor = "<a href=\"#$potentialID\">$textToShow</a>";
+			my $repLength         = length($textToShow) + length($linkCandidate) + 5;
+			my $repStartPosition  = $-[0];
+			push @repStr,      $replacementAnchor;
+			push @repLen,      $repLength;
+			push @repStartPos, $repStartPosition;
+			}
+		}
+}
+
+sub xEvaluateInternalLinkCandidates {
 	my ($sectionIdExistsH) = @_;
 
 	# Get things started by spotting the first delimiter, # or ". At least one is guaranteed above.
@@ -3255,9 +4783,70 @@ sub InsideExistingAnchor {
 }
 }    ##### Internal Links
 
+{ ##### Section links
+my %Seen_slugs;
+
+sub InitSectionLinksSeen {
+	%Seen_slugs = ();
+}
+
+# Generate a GFM style unique id for heading text in a txt document.
+# If $mustExistAlready == 0, we are generating the id's.
+# If $mustExistAlready == 1, we are checking if arbitrary text is an id,
+# return the id if seen or '' otherwise.
+sub GFMSectionLink {
+	my ($heading_text, $mustExistAlready) = @_;
+
+	# 1. Strip out markdown inline elements first (bold, italics, code blocks)
+	my $clean_text = $heading_text;
+	$clean_text =~ s/\*\*|__//g;    # Strip bold syntax
+	$clean_text =~ s/\*|_//g;       # Strip italic syntax
+	$clean_text =~ s/`//g;          # Strip inline backtick code syntax
+	$clean_text =~ s/<[^>]*>//g;    # Strip inline HTML tags (like <kbd>)
+
+	# 2. Convert to lowercase
+	$clean_text = lc($clean_text);
+
+	# Remove &amp;.
+	$clean_text =~ s!\&amp;!!g;
+
+	# 3. Strip all characters that are NOT letters, numbers, spaces, hyphens, or underscores
+	# [^\p{L}\p{M}\p{N}\s\-_] handles alphanumeric global characters safely
+	$clean_text =~ s/[^\p{L}\p{M}\p{N}\s\-_]//g;
+
+	# 4. Replace spaces with single hyphens
+	$clean_text =~ s/\s+/-/g;
+
+	my $final_slug = $clean_text;
+	if (!$mustExistAlready)
+		{
+		# 5. Handle deduplication if the exact same slug already exists in this document
+		if (exists $Seen_slugs{$clean_text})
+			{
+			$Seen_slugs{$clean_text}++;
+			$final_slug = "$clean_text-" . ($Seen_slugs{$clean_text} - 1);
+			}
+		else
+			{
+			$Seen_slugs{$clean_text} = 1;
+			}
+		}
+	else
+		{
+		if (!(exists $Seen_slugs{$clean_text}))
+			{
+			$final_slug = '';
+			}
+		}
+
+	# Return the rendered section link.
+	return ($final_slug);
+}
+}    ##### Section links
+
 # Inline the needed JavaScript, and finish off the HTML.
 sub EndHtmlFile {
-	my ($filePath, $contents_R, $shouldIncludeMathJax) = @_;
+	my ($filePath, $contents_R, $shouldIncludeMathJax, $includeMermaid) = @_;
 	$$contents_R .= "</div>\n";    # This closes <div id='scrollAdjustedHeight'>
 
 
@@ -3282,6 +4871,7 @@ let useLolight = true;
 let weAreStandalone = true;
 const textDiffChangedLines = [];
 let usingMathJax = _USINGMATHJAX_;
+let usingMermaid = _USINGMERMAID_;
 </script>
 <script>
 	// Call fn when ready.
@@ -3330,6 +4920,13 @@ DONEIT
 		}
 	$topJS =~ s!_USINGMATHJAX_!$useMathJaxValue!;
 
+	my $useMermaidValue = 'false';
+	if ($includeMermaid)
+		{
+		$useMermaidValue = 'true';
+		}
+	$topJS =~ s!_USINGMERMAID_!$useMermaidValue!;
+
 	$$contents_R .= $topJS;
 
 
@@ -3368,6 +4965,51 @@ DONEIT
 		$$contents_R .= "\n"
 			. '<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>'
 			. "\n";
+		}
+
+	# Do Mermaid diagrams if any are present in the body text.
+	if ($includeMermaid)
+		{
+		$useMermaidValue = 'true';
+
+		$$contents_R .= "\n" . '<script type="module">
+			import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs";
+			window.mermaid = mermaid;
+
+			mermaid.initialize({ 
+				startOnLoad: false,
+				logLevel: "error", // Silences non-critical warnings
+				securityLevel: "loose" // Vital if your content has any HTML tags or specific text markers
+			});
+
+			document.addEventListener("DOMContentLoaded", delayedCallMermaid);
+			async function delayedCallMermaid() {
+			setTimeout(callMermaid, 500);
+			}
+
+			async function callMermaid() {
+	const elements = document.querySelectorAll(".mermaid");
+
+	const renderPromises = Array.from(elements).map(async (el, index) => {
+		let graphDefinition = el.textContent
+			.replace(/&gt;/g, ">")
+			.replace(/&lt;/g, "<")
+			.trim();
+		const id = `mermaid-diagram-${index}`;
+		try {
+			const { svg } = await mermaid.render(id, graphDefinition);
+			el.innerHTML = svg;
+		} catch (error) {
+			if (mermaid.parseError) {
+				try { mermaid.parseError(); } catch (_) { }
+			}
+		}
+	});
+
+	await Promise.all(renderPromises);
+	setTimeout(doFootnoteMermaidDiagrams, 300);
+}			</script>' . "\n";
+
 		}
 
 	# Add the JS image cache.
@@ -3444,9 +5086,10 @@ sub ImageLinkQuoted {
 }
 
 # "<img src=\"data:image/png;base64,$enc64\" (optional width height) />";
-# This simpler variant of ImageLinkQuoted() is used for 'hoverleft.png' and 'hoverright.png' above.
+# This simpler variant of ImageLinkQuoted() is used for 'hoverleft.png' and 'hoverright.png' above,
+# and also in GetImageFileRep().
 sub ImageLink {
-	my ($fileName, $contextDir, $linkR, $width, $height) = @_;
+	my ($fileName, $contextDir, $linkR, $titleString, $altString, $width, $height) = @_;
 	$width  ||= '';
 	$height ||= '';
 	$$linkR = '';
@@ -3467,8 +5110,9 @@ sub ImageLink {
 			{
 			$imgType = 'gif';
 			}
-		#$result = "<img src=\"data:image/$imgType;base64,$enc64\"$width$height  />";
-		$$linkR = "<img src=\"data:image/$imgType;base64,$enc64\"$width$height  />";
+		#$$linkR = "<img src=\"data:image/$imgType;base64,$enc64\"$width$height  />";
+		$$linkR =
+			"<img src=\"data:image/$imgType;base64,$enc64\"$width$height$titleString$altString  />";
 		}
 	else
 		{
@@ -3481,7 +5125,21 @@ sub ImageBase64 {
 	my ($fileName, $contextDir, $encContentsR) = @_;
 	$$encContentsR = '';
 
+	my $filePath = AbsolutePathForImage($fileName, $contextDir);
+
+	if (FileOrDirExistsWide($filePath) != 1)
+		{
+		print("ImageBase64 file error, |$filePath| not found on disk!\n");
+		return;
+		}
+
+	$$encContentsR = encode_base64(ReadBinFileWide($filePath));
+}
+
+sub AbsolutePathForImage {
+	my ($fileName, $contextDir) = @_;
 	my $filePath = '';
+
 	if (FileOrDirExistsWide($fileName) == 1)
 		{
 		$filePath = $fileName;
@@ -3503,7 +5161,7 @@ sub ImageBase64 {
 		$filePath = $contextDir . 'images/' . $fileName;
 		}
 
-	$$encContentsR = encode_base64(ReadBinFileWide($filePath));
+	return ($filePath);
 }
 
 { ##### Glossary load, evaluate, and add entries for terms when seen in text.

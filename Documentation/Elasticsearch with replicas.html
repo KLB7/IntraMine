@@ -68,6 +68,15 @@ color: #333;
 border-bottom: 1px solid #333;
 }
 
+a[href^="#"] {
+	border-bottom: 1px dashed #0066cc;
+	text-decoration: none;
+}
+
+a[href^="#"]:hover {
+	border-bottom-style: solid;
+}
+
 #scrollContentsList a:link {
 	border-bottom: 0;
 }
@@ -353,7 +362,7 @@ html[xmlns] #nav {
 #scrollTextRightOfContents {
 	flex: auto;
 	padding-left: 0; /* was 1em */
-	overflow: auto;
+	/*overflow: auto;*/
 	-moz-tab-size: 4;
 	tab-size: 4;
 }
@@ -364,6 +373,34 @@ html[xmlns] #nav {
 	-moz-tab-size: 4;
 	tab-size: 4;
 }
+
+#scrollTextRightOfContents, #scrollText {
+	/* Forces the scrollbar tracking space to always be active */
+	overflow-y: auto;
+
+	scrollbar-gutter: stable; /* Reserves the visual space permanently */
+	
+	/* Prevents Chrome/Safari from hiding the scrollbar as an overlay */
+	&::-webkit-scrollbar {
+	  -webkit-appearance: none;
+	  width: 8px; /* Width of the vertical scrollbar */
+	  height: 8px; /* Height of the horizontal scrollbar */
+	}
+  
+	&::-webkit-scrollbar-track {
+	  background: #f1f1f1; /* Color of the scrollbar track */
+	  border-radius: 4px;
+	}
+  
+	&::-webkit-scrollbar-thumb {
+	  background: #888; /* Color of the draggable scrollbar handle */
+	  border-radius: 4px;
+	}
+  
+	&::-webkit-scrollbar-thumb:hover {
+	  background: #555; /* Color when hovering over the scrollbar handle */
+	}
+  }
 
 #scrollTextRightOfContents h1, #scrollTextRightOfContents h2, #scrollTextRightOfContents h3, #scrollTextRightOfContents h4, #scrollTextRightOfContents h5, #scrollTextRightOfContents h6 {
 	display: inline;
@@ -611,13 +648,40 @@ html[xmlns] #nav {
 	min-width: 3em;
 }
 
+/* Force scrollbar to show in CodeMirror. But it doesn't.
+.CodeMirror-scroll {
+	overflow-y: scroll !important;
+	overflow-x: auto !important;
+}
+*/
+
 a.embedded_image {
 	text-decoration: none;
 }
 
 .notabene {
-	color: Crimson;
-	font-size: 0.9em;
+    color: blue;
+    font-size: 0.9em;
+}
+
+.tipabene {
+    color: green;
+    font-size: 0.9em;
+}
+
+.importantabene {
+    color: #7658b2;
+    font-size: 0.9em;
+}
+
+.warningabene {
+    color: Crimson;
+    font-size: 0.9em;
+}
+
+.cautionabene {
+    color: darkorange;
+    font-size: 0.9em;
 }
 
 .textSymbol {
@@ -845,9 +909,11 @@ a.embedded_image {
 	max-width: 100%;
 }
 
+/*  temp out
 #scrollTextRightOfContents, #scrollText {
 	scrollbar-color: #C0C0C0 white;
 }
+	*/
 
 /* Footnotes */
 .footDiv {
@@ -2632,38 +2698,38 @@ span.ll-com { /* comments */
 <div id='scrollAdjustedHeight'>
 <div id='scrollContentsList'><ul>
 <li class='h2' im-text-ln='1'><a href='#top-of-document'>TOP</a></li>
-<li class='h1' im-text-ln='1'><a href='#Elasticsearch_with_replicas'>Elasticsearch with replicas</a></li>
-<li class='h2' im-text-ln='4'><a href='#Why_would_you_do_this?'>Why would you do this?</a></li>
-<li class='h2' im-text-ln='8'><a href='#Use_static_local_IP_addresses'>Use static local IP addresses</a></li>
-<li class='h2' im-text-ln='12'><a href='#Install_a_second_Elasticsearch'>Install a second Elasticsearch</a></li>
-<li class='h2' im-text-ln='16'><a href='#Some_names_and_numbers'>Some names and numbers</a></li>
-<li class='h2' im-text-ln='22'><a href='#Main_PC_config_changes'>Main PC config changes</a></li>
-<li class='h2' im-text-ln='32'><a href='#Replica_PC_config_changes'>Replica PC config changes</a></li>
-<li class='h2' im-text-ln='43'><a href='#Restart_Elasticsearch'>Restart Elasticsearch</a></li>
-<li class='h2' im-text-ln='49'><a href='#Rebuild_your_index'>Rebuild your index</a></li>
-<li class='h2' im-text-ln='53'><a href='#Verify_the_replica_is_ok'>Verify the replica is ok</a></li>
-<li class='h2' im-text-ln='63'><a href='#I_want_to_go_back_to_one_node'>I want to go back to one node</a></li></ul></div><div id='scrollTextRightOfContents'><span id='top-of-document'></span><table class='imt'><tr id='R1'><td n='1'></td><td><h1 id="Elasticsearch_with_replicas"><a class='glossary' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EElasticsearch%3C%2Fstrong%3E%3A%20Arguably%20the%20best%20free%20search%20engine.%20IntraMine%20uses%20Elasticsearch%20for%20indexing%20source%20and%20text%20files%2C%20and%20searching%20them.%20It_SQR_s%20a%20bit%20huge%2C%20details%20can%20be%20found%20at%20%3Ca%20href_EQR__SQR_https%3A%2F%2Fwww.elastic.co%2Felasticsearch%2F_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_https%3A%2F%2Fwww.elastic.co%2Felas%3Cspan%20class_EQR__DQR_noshow_DQR_%3E%3C%2Fspan%3Eticsearch%2F_DQR_%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Elasticsearch</a> with replicas</h1></td></tr>
+<li class='h1' im-text-ln='1'><a href='#elasticsearch-with-replicas'>Elasticsearch with replicas</a></li>
+<li class='h2' im-text-ln='4'><a href='#why-would-you-do-this'>Why would you do this?</a></li>
+<li class='h2' im-text-ln='8'><a href='#use-static-local-ip-addresses'>Use static local IP addresses</a></li>
+<li class='h2' im-text-ln='12'><a href='#install-a-second-elasticsearch'>Install a second Elasticsearch</a></li>
+<li class='h2' im-text-ln='16'><a href='#some-names-and-numbers'>Some names and numbers</a></li>
+<li class='h2' im-text-ln='22'><a href='#main-pc-config-changes'>Main PC config changes</a></li>
+<li class='h2' im-text-ln='32'><a href='#replica-pc-config-changes'>Replica PC config changes</a></li>
+<li class='h2' im-text-ln='43'><a href='#restart-elasticsearch'>Restart Elasticsearch</a></li>
+<li class='h2' im-text-ln='49'><a href='#rebuild-your-index'>Rebuild your index</a></li>
+<li class='h2' im-text-ln='53'><a href='#verify-the-replica-is-ok'>Verify the replica is ok</a></li>
+<li class='h2' im-text-ln='63'><a href='#i-want-to-go-back-to-one-node'>I want to go back to one node</a></li></ul></div><div id='scrollTextRightOfContents'><span id='top-of-document'></span><table class='imt'><tr id='R1'><td n='1'></td><td><h1 id="elasticsearch-with-replicas"><a class='glossary' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EElasticsearch%3C%2Fstrong%3E%3A%20Arguably%20the%20best%20free%20search%20engine.%20IntraMine%20uses%20Elasticsearch%20for%20indexing%20source%20and%20text%20files%2C%20and%20searching%20them.%20It_SQR_s%20a%20bit%20huge%2C%20details%20can%20be%20found%20at%20%3Ca%20href_EQR__SQR_https%3A%2F%2Fwww.elastic.co%2Felasticsearch%2F_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_https%3A%2F%2Fwww.elastic.co%2Felas%3Cspan%20class_EQR__DQR_noshow_DQR_%3E%3C%2Fspan%3Eticsearch%2F_DQR_%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Elasticsearch</a> with replicas</h1></td></tr>
 <tr class='shrunkrow'><td></td><td></td></tr>
 <tr id='R3'><td n='3'></td><td></td></tr>
-<tr id='R4'><td n='4'></td><td><h2 id="Why_would_you_do_this?">Why would you do this?</h2></td></tr>
+<tr id='R4'><td n='4'></td><td><h2 id="why-would-you-do-this">Why would you do this?</h2></td></tr>
 <tr class='shrunkrow'><td></td><td></td></tr>
 <tr id='R6'><td n='6'></td><td>If you run a second instance of <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EElasticsearch%3C%2Fstrong%3E%3A%20Arguably%20the%20best%20free%20search%20engine.%20IntraMine%20uses%20Elasticsearch%20for%20indexing%20source%20and%20text%20files%2C%20and%20searching%20them.%20It_SQR_s%20a%20bit%20huge%2C%20details%20can%20be%20found%20at%20%3Ca%20href_EQR__SQR_https%3A%2F%2Fwww.elastic.co%2Felasticsearch%2F_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_https%3A%2F%2Fwww.elastic.co%2Felas%3Cspan%20class_EQR__DQR_noshow_DQR_%3E%3C%2Fspan%3Eticsearch%2F_DQR_%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Elasticsearch</a> on another computer and tie it in to your main one where IntraMine is running, you will have a backup of your IntraMine index and potentially faster searching. Having said that, I tried it and wasn't able to push searching hard enough that the second instance of Elasticsearch helped any. But if you like the idea, here's how to set up a "replica node" for Elasticsearch. Generalizing to two or more replica nodes is I hope obvious after you've done one of them.</td></tr>
 <tr id='R7'><td n='7'></td><td></td></tr>
-<tr id='R8'><td n='8'></td><td><h2 id="Use_static_local_IP_addresses">Use static local IP addresses</h2></td></tr>
+<tr id='R8'><td n='8'></td><td><h2 id="use-static-local-ip-addresses">Use static local IP addresses</h2></td></tr>
 <tr class='shrunkrow'><td></td><td></td></tr>
 <tr id='R10'><td n='10'></td><td>If you haven't already, assign static local (LAN) IP addresses to both PCs. You know what I mean, I'm talking local IP addresses such as 192.168.1.22 or 10.0.0.90 addresses, reserved for local area network use, as opposed to a public IP address used for the world wide web. That's something you might well have done before, but if not, google "router set static local IP address" or "router local static leases" or check your router's manual. If you have installed dd-wrt on your router you can find the details on adding static LAN leases at <a href='https://wiki.dd-wrt.com/wiki/index.php/Static_DHCP' target='_blank'>https://wiki.dd-wrt.com/wiki/index.php/Static_DHCP</a>.</td></tr>
 <tr id='R11'><td n='11'></td><td></td></tr>
-<tr id='R12'><td n='12'></td><td><h2 id="Install_a_second_Elasticsearch">Install a second <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EElasticsearch%3C%2Fstrong%3E%3A%20Arguably%20the%20best%20free%20search%20engine.%20IntraMine%20uses%20Elasticsearch%20for%20indexing%20source%20and%20text%20files%2C%20and%20searching%20them.%20It_SQR_s%20a%20bit%20huge%2C%20details%20can%20be%20found%20at%20%3Ca%20href_EQR__SQR_https%3A%2F%2Fwww.elastic.co%2Felasticsearch%2F_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_https%3A%2F%2Fwww.elastic.co%2Felas%3Cspan%20class_EQR__DQR_noshow_DQR_%3E%3C%2Fspan%3Eticsearch%2F_DQR_%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Elasticsearch</a></h2></td></tr>
+<tr id='R12'><td n='12'></td><td><h2 id="install-a-second-elasticsearch">Install a second <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EElasticsearch%3C%2Fstrong%3E%3A%20Arguably%20the%20best%20free%20search%20engine.%20IntraMine%20uses%20Elasticsearch%20for%20indexing%20source%20and%20text%20files%2C%20and%20searching%20them.%20It_SQR_s%20a%20bit%20huge%2C%20details%20can%20be%20found%20at%20%3Ca%20href_EQR__SQR_https%3A%2F%2Fwww.elastic.co%2Felasticsearch%2F_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_https%3A%2F%2Fwww.elastic.co%2Felas%3Cspan%20class_EQR__DQR_noshow_DQR_%3E%3C%2Fspan%3Eticsearch%2F_DQR_%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Elasticsearch</a></h2></td></tr>
 <tr class='shrunkrow'><td></td><td></td></tr>
 <tr id='R14'><td n='14'></td><td>Install <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EElasticsearch%3C%2Fstrong%3E%3A%20Arguably%20the%20best%20free%20search%20engine.%20IntraMine%20uses%20Elasticsearch%20for%20indexing%20source%20and%20text%20files%2C%20and%20searching%20them.%20It_SQR_s%20a%20bit%20huge%2C%20details%20can%20be%20found%20at%20%3Ca%20href_EQR__SQR_https%3A%2F%2Fwww.elastic.co%2Felasticsearch%2F_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_https%3A%2F%2Fwww.elastic.co%2Felas%3Cspan%20class_EQR__DQR_noshow_DQR_%3E%3C%2Fspan%3Eticsearch%2F_DQR_%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Elasticsearch</a> on the second PC, in the same way you originally installed it on the PC that's running IntraMine.</td></tr>
 <tr id='R15'><td n='15'></td><td></td></tr>
-<tr id='R16'><td n='16'></td><td><h2 id="Some_names_and_numbers">Some names and numbers</h2></td></tr>
+<tr id='R16'><td n='16'></td><td><h2 id="some-names-and-numbers">Some names and numbers</h2></td></tr>
 <tr class='shrunkrow'><td></td><td></td></tr>
 <tr id='R18'><td n='18'></td><td>I'll be calling the PC that's running <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EElasticsearch%3C%2Fstrong%3E%3A%20Arguably%20the%20best%20free%20search%20engine.%20IntraMine%20uses%20Elasticsearch%20for%20indexing%20source%20and%20text%20files%2C%20and%20searching%20them.%20It_SQR_s%20a%20bit%20huge%2C%20details%20can%20be%20found%20at%20%3Ca%20href_EQR__SQR_https%3A%2F%2Fwww.elastic.co%2Felasticsearch%2F_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_https%3A%2F%2Fwww.elastic.co%2Felas%3Cspan%20class_EQR__DQR_noshow_DQR_%3E%3C%2Fspan%3Eticsearch%2F_DQR_%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Elasticsearch</a> and IntraMine your "Main" PC, and the one where the new instance of Elasticsearch is installed will be your "Replica" PC. And I'll use actual IP numbers in the examples, be sure to change them to your numbers.</td></tr>
 <tr id='R19'><td n='19'></td><td>For the Main PC: 192.168.1.132</td></tr>
 <tr id='R20'><td n='20'></td><td>For the Replica PC: 192.168.1.128</td></tr>
 <tr id='R21'><td n='21'></td><td></td></tr>
-<tr id='R22'><td n='22'></td><td><h2 id="Main_PC_config_changes">Main PC config changes</h2></td></tr>
+<tr id='R22'><td n='22'></td><td><h2 id="main-pc-config-changes">Main PC config changes</h2></td></tr>
 <tr class='shrunkrow'><td></td><td></td></tr>
 <tr id='R24'><td n='24'></td><td>Locate /config/<a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EElasticsearch%3C%2Fstrong%3E%3A%20Arguably%20the%20best%20free%20search%20engine.%20IntraMine%20uses%20Elasticsearch%20for%20indexing%20source%20and%20text%20files%2C%20and%20searching%20them.%20It_SQR_s%20a%20bit%20huge%2C%20details%20can%20be%20found%20at%20%3Ca%20href_EQR__SQR_https%3A%2F%2Fwww.elastic.co%2Felasticsearch%2F_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_https%3A%2F%2Fwww.elastic.co%2Felas%3Cspan%20class_EQR__DQR_noshow_DQR_%3E%3C%2Fspan%3Eticsearch%2F_DQR_%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">elasticsearch</a>.yml in your Elasticsearch folder. Save a copy somewhere, so you can restore it if something goes wrong. Add the following three lines to the bottom of the file:</td></tr>
 <tr id='R25'><td n='25'></td><td class='vam'><img style='display: block;' src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA3oAAAADCAIAAABK9Oq7AAAABGdBTUEAALGPC/xhBQAAAAlwSFlz
@@ -2671,7 +2737,7 @@ AAAOwgAADsIBFShKgAAAABh0RVh0U29mdHdhcmUAcGFpbnQubmV0IDQuMC45bDN+TgAAADNJREFU
 aEPt1rENACAMBDH2ny4lXUZ5hMQIpLN1Q9wKAACMubvZuyRJkqTvvd0EAIARyQF9AZMaj4RsiwAA
 AABJRU5ErkJggg==
 " width='98%' height='3' /></td></tr>
-<tr id='R26'><td n='26'></td><td>network.host: ["192.168.1.132", _local_]</td></tr>
+<tr id='R26'><td n='26'></td><td>network.host: ["192.168.1.132", <em>local</em>]</td></tr>
 <tr id='R27'><td n='27'></td><td>http.port: 9200</td></tr>
 <tr id='R28'><td n='28'></td><td>discovery.zen.ping.unicast.hosts: "192.168.1.128"</td></tr>
 <tr id='R29'><td n='29'></td><td class='vam'><img style='display: block;' src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA3oAAAADCAIAAABK9Oq7AAAABGdBTUEAALGPC/xhBQAAAAlwSFlz
@@ -2681,7 +2747,7 @@ AABJRU5ErkJggg==
 " width='98%' height='3' /></td></tr>
 <tr id='R30'><td n='30'></td><td>Save and close your Main <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EElasticsearch%3C%2Fstrong%3E%3A%20Arguably%20the%20best%20free%20search%20engine.%20IntraMine%20uses%20Elasticsearch%20for%20indexing%20source%20and%20text%20files%2C%20and%20searching%20them.%20It_SQR_s%20a%20bit%20huge%2C%20details%20can%20be%20found%20at%20%3Ca%20href_EQR__SQR_https%3A%2F%2Fwww.elastic.co%2Felasticsearch%2F_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_https%3A%2F%2Fwww.elastic.co%2Felas%3Cspan%20class_EQR__DQR_noshow_DQR_%3E%3C%2Fspan%3Eticsearch%2F_DQR_%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">elasticsearch</a>.yml file.</td></tr>
 <tr id='R31'><td n='31'></td><td></td></tr>
-<tr id='R32'><td n='32'></td><td><h2 id="Replica_PC_config_changes">Replica PC config changes</h2></td></tr>
+<tr id='R32'><td n='32'></td><td><h2 id="replica-pc-config-changes">Replica PC config changes</h2></td></tr>
 <tr class='shrunkrow'><td></td><td></td></tr>
 <tr id='R34'><td n='34'></td><td>Locate /config/<a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EElasticsearch%3C%2Fstrong%3E%3A%20Arguably%20the%20best%20free%20search%20engine.%20IntraMine%20uses%20Elasticsearch%20for%20indexing%20source%20and%20text%20files%2C%20and%20searching%20them.%20It_SQR_s%20a%20bit%20huge%2C%20details%20can%20be%20found%20at%20%3Ca%20href_EQR__SQR_https%3A%2F%2Fwww.elastic.co%2Felasticsearch%2F_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_https%3A%2F%2Fwww.elastic.co%2Felas%3Cspan%20class_EQR__DQR_noshow_DQR_%3E%3C%2Fspan%3Eticsearch%2F_DQR_%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">elasticsearch</a>.yml in your Elasticsearch folder on your Replica PC, make a backup copy, and add the following four lines to the bottom of the file:</td></tr>
 <tr id='R35'><td n='35'></td><td class='vam'><img style='display: block;' src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA3oAAAADCAIAAABK9Oq7AAAABGdBTUEAALGPC/xhBQAAAAlwSFlz
@@ -2689,7 +2755,7 @@ AAAOwgAADsIBFShKgAAAABh0RVh0U29mdHdhcmUAcGFpbnQubmV0IDQuMC45bDN+TgAAADNJREFU
 aEPt1rENACAMBDH2ny4lXUZ5hMQIpLN1Q9wKAACMubvZuyRJkqTvvd0EAIARyQF9AZMaj4RsiwAA
 AABJRU5ErkJggg==
 " width='98%' height='3' /></td></tr>
-<tr id='R36'><td n='36'></td><td>network.host: ["192.168.1.128", _local_]</td></tr>
+<tr id='R36'><td n='36'></td><td>network.host: ["192.168.1.128", <em>local</em>]</td></tr>
 <tr id='R37'><td n='37'></td><td>http.port: 9200</td></tr>
 <tr id='R38'><td n='38'></td><td>discovery.zen.ping.unicast.hosts: "192.168.1.132"</td></tr>
 <tr id='R39'><td n='39'></td><td>node.master: false</td></tr>
@@ -2700,17 +2766,17 @@ AABJRU5ErkJggg==
 " width='98%' height='3' /></td></tr>
 <tr id='R41'><td n='41'></td><td>Save and close your Replica <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EElasticsearch%3C%2Fstrong%3E%3A%20Arguably%20the%20best%20free%20search%20engine.%20IntraMine%20uses%20Elasticsearch%20for%20indexing%20source%20and%20text%20files%2C%20and%20searching%20them.%20It_SQR_s%20a%20bit%20huge%2C%20details%20can%20be%20found%20at%20%3Ca%20href_EQR__SQR_https%3A%2F%2Fwww.elastic.co%2Felasticsearch%2F_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_https%3A%2F%2Fwww.elastic.co%2Felas%3Cspan%20class_EQR__DQR_noshow_DQR_%3E%3C%2Fspan%3Eticsearch%2F_DQR_%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">elasticsearch</a>.yml file.</td></tr>
 <tr id='R42'><td n='42'></td><td></td></tr>
-<tr id='R43'><td n='43'></td><td><h2 id="Restart_Elasticsearch">Restart <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EElasticsearch%3C%2Fstrong%3E%3A%20Arguably%20the%20best%20free%20search%20engine.%20IntraMine%20uses%20Elasticsearch%20for%20indexing%20source%20and%20text%20files%2C%20and%20searching%20them.%20It_SQR_s%20a%20bit%20huge%2C%20details%20can%20be%20found%20at%20%3Ca%20href_EQR__SQR_https%3A%2F%2Fwww.elastic.co%2Felasticsearch%2F_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_https%3A%2F%2Fwww.elastic.co%2Felas%3Cspan%20class_EQR__DQR_noshow_DQR_%3E%3C%2Fspan%3Eticsearch%2F_DQR_%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Elasticsearch</a></h2></td></tr>
+<tr id='R43'><td n='43'></td><td><h2 id="restart-elasticsearch">Restart <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EElasticsearch%3C%2Fstrong%3E%3A%20Arguably%20the%20best%20free%20search%20engine.%20IntraMine%20uses%20Elasticsearch%20for%20indexing%20source%20and%20text%20files%2C%20and%20searching%20them.%20It_SQR_s%20a%20bit%20huge%2C%20details%20can%20be%20found%20at%20%3Ca%20href_EQR__SQR_https%3A%2F%2Fwww.elastic.co%2Felasticsearch%2F_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_https%3A%2F%2Fwww.elastic.co%2Felas%3Cspan%20class_EQR__DQR_noshow_DQR_%3E%3C%2Fspan%3Eticsearch%2F_DQR_%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Elasticsearch</a></h2></td></tr>
 <tr class='shrunkrow'><td></td><td></td></tr>
 <tr id='R45'><td n='45'></td><td>On both Main and Replica, stop and start <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EElasticsearch%3C%2Fstrong%3E%3A%20Arguably%20the%20best%20free%20search%20engine.%20IntraMine%20uses%20Elasticsearch%20for%20indexing%20source%20and%20text%20files%2C%20and%20searching%20them.%20It_SQR_s%20a%20bit%20huge%2C%20details%20can%20be%20found%20at%20%3Ca%20href_EQR__SQR_https%3A%2F%2Fwww.elastic.co%2Felasticsearch%2F_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_https%3A%2F%2Fwww.elastic.co%2Felas%3Cspan%20class_EQR__DQR_noshow_DQR_%3E%3C%2Fspan%3Eticsearch%2F_DQR_%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Elasticsearch</a> by running</td></tr>
 <tr id='R46'><td n='46'></td><td>C:\elasticsearch-6.7.0\bin\elasticsearch-service.bat manager</td></tr>
 <tr id='R47'><td n='47'></td><td>in a cmd window (change the path to match your system) and clicking the Stop and Start buttons at the bottom of the General tab.</td></tr>
 <tr id='R48'><td n='48'></td><td></td></tr>
-<tr id='R49'><td n='49'></td><td><h2 id="Rebuild_your_index">Rebuild your index</h2></td></tr>
+<tr id='R49'><td n='49'></td><td><h2 id="rebuild-your-index">Rebuild your index</h2></td></tr>
 <tr class='shrunkrow'><td></td><td></td></tr>
 <tr id='R51'><td n='51'></td><td>This is perhaps optional, but why not get off to a clean start just to be safe? Rebuild your <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EElasticsearch%3C%2Fstrong%3E%3A%20Arguably%20the%20best%20free%20search%20engine.%20IntraMine%20uses%20Elasticsearch%20for%20indexing%20source%20and%20text%20files%2C%20and%20searching%20them.%20It_SQR_s%20a%20bit%20huge%2C%20details%20can%20be%20found%20at%20%3Ca%20href_EQR__SQR_https%3A%2F%2Fwww.elastic.co%2Felasticsearch%2F_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_https%3A%2F%2Fwww.elastic.co%2Felas%3Cspan%20class_EQR__DQR_noshow_DQR_%3E%3C%2Fspan%3Eticsearch%2F_DQR_%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Elasticsearch</a> IntraMine index by running elastic_stop_INIT_rebuild_start.bat, located in your IntraMine /bats/ folder. This will take an hour or two but I think the peace of mind is worth it.</td></tr>
 <tr id='R52'><td n='52'></td><td></td></tr>
-<tr id='R53'><td n='53'></td><td><h2 id="Verify_the_replica_is_ok">Verify the replica is ok</h2></td></tr>
+<tr id='R53'><td n='53'></td><td><h2 id="verify-the-replica-is-ok">Verify the replica is ok</h2></td></tr>
 <tr class='shrunkrow'><td></td><td></td></tr>
 <tr id='R55'><td n='55'></td><td>After the re-indexing, open up an IntraMine Search page, typically at <a href='http://localhost:81/Search' target='_blank'>http://localhost:81/Search</a>. In the top right of the search dialog where it shows the number of documents indexed, the background color behind the text will be green if all went well. If you turn off the Replica PC, then the background color will be light yellow due to the replica node not being available.</td></tr>
 <tr id='R56'><td n='56'></td><td></td></tr>
@@ -2720,7 +2786,7 @@ AABJRU5ErkJggg==
 <tr id='R60'><td n='60'></td><td>"failed" : 0</td></tr>
 <tr id='R61'><td n='61'></td><td>near the top if all went well.</td></tr>
 <tr id='R62'><td n='62'></td><td></td></tr>
-<tr id='R63'><td n='63'></td><td><h2 id="I_want_to_go_back_to_one_node">I want to go back to one node</h2></td></tr>
+<tr id='R63'><td n='63'></td><td><h2 id="i-want-to-go-back-to-one-node">I want to go back to one node</h2></td></tr>
 <tr class='shrunkrow'><td></td><td></td></tr>
 <tr id='R65'><td n='65'></td><td>Stop and remove the <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EElasticsearch%3C%2Fstrong%3E%3A%20Arguably%20the%20best%20free%20search%20engine.%20IntraMine%20uses%20Elasticsearch%20for%20indexing%20source%20and%20text%20files%2C%20and%20searching%20them.%20It_SQR_s%20a%20bit%20huge%2C%20details%20can%20be%20found%20at%20%3Ca%20href_EQR__SQR_https%3A%2F%2Fwww.elastic.co%2Felasticsearch%2F_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_https%3A%2F%2Fwww.elastic.co%2Felas%3Cspan%20class_EQR__DQR_noshow_DQR_%3E%3C%2Fspan%3Eticsearch%2F_DQR_%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Elasticsearch</a> service on your Replica, using elasticsearch-service.bat manager as decribed above, then delete the Elasticsearch folder there. Revert the elasticsearch.yml file on your Main computer, using the backup copy you made. And then stop and start Elasticsearch on your Main PC.</td></tr>
 <tr id='R66'><td n='66'></td><td></td></tr>
@@ -2757,6 +2823,7 @@ let useLolight = true;
 let weAreStandalone = true;
 const textDiffChangedLines = [];
 let usingMathJax = false;
+let usingMermaid = false;
 </script>
 <script>
 	// Call fn when ready.
@@ -3671,14 +3738,14 @@ function showhintAtferSettingHTML(hintContents, obj, e, tipwidth, isAnImage) {
 
 	// Check if mouse is still over element (which must have
 	// class hintanchor or plainhintanchor)
-	let stillOver = mouseStillOverTipOwner(obj);
+	let stillOver = true; //mouseStillOverTipOwner(obj);
 
 	if (!stillOver)
 		{
 		hintElement.style.visibility = "hidden";
 		hintElement.style.left = "-500px";
 		removeClass(obj, anchorClassName);
-		tipIsShowing = false;
+		tipIsShowing = false;		
 		return;
 		}
 
@@ -3784,6 +3851,8 @@ function hideTipJustInCase(obj) {
 	hideTip();
 }
 
+const hintDelay = ms => new Promise(resolve => setTimeout(resolve, ms));
+
 function mouseStillOverTipOwner(obj) {
 	let stillOver = false;
 
@@ -3804,11 +3873,25 @@ function mouseStillOverTipOwner(obj) {
 		stillOver = (c === 'hidden') ? true : false;
 		if (!stillOver)
 			{
-			let hoveredElement = document.querySelectorAll(':hover');
-			hoveredElement = hoveredElement[hoveredElement.length - 1];
-			if (typeof(hoveredElement) !== 'undefined' && typeof(hoveredElement.innerHTML) !== 'undefined' && hoveredElement.innerHTML === obj.innerHTML)
+			//console.log("Delaying");
+			//await hintDelay(100);
+			c = window.getComputedStyle(el).getPropertyValue('border-top-style');
+			stillOver = (c === 'hidden') ? true : false;
+			if (!stillOver)
 				{
-				stillOver = true;
+				let hoveredElement = document.querySelectorAll(':hover');
+				hoveredElement = hoveredElement[hoveredElement.length - 1];
+				if (typeof(hoveredElement) !== 'undefined' && typeof(hoveredElement.innerHTML) !== 'undefined' && hoveredElement.innerHTML === obj.innerHTML)
+					{
+					stillOver = true;
+					}
+				else if (typeof(hoveredElement) !== 'undefined')
+					{
+					if (hasClass(hoveredElement, "invisiblehintanchor"))
+						{
+							stillOver = true;
+						}
+					}
 				}
 			}
 		}
@@ -3894,6 +3977,8 @@ function writeMessageToWindow(str) {
 		errorElem.innerHTML = "<p>" + str + "</p>";
 		}
 }
+
+
 
 if (window.addEventListener)
 	window.addEventListener("load", createhintbox, false);
@@ -5235,6 +5320,28 @@ function horribleUnescape(text) {
 	return(text);
 }
 
+function horribleUnescapeOldAndNew(text) {
+	text = text.replace(/__EQUALSIGN_REP__/g, '=');
+	text = text.replace(/__DQUOTE_REP__/g, '\"');
+	text = text.replace(/__ONEQUOTE_REP__/g, '\'');
+	text = text.replace(/__PLUSSIGN_REP__/g, '+');
+	text = text.replace(/__PERCENTSIGN_REP__/g, '%');
+	text = text.replace(/__AMPERSANDSIGN_REP__/g, '&');
+	text = text.replace(/__TABERINO__/g, '\\t');
+	text = text.replace(/__BSINO__/g, '\\');
+
+	text = text.replace(/_EQR_/g, '=');
+	text = text.replace(/_DQR_/g, '\"');
+	text = text.replace(/_SQR_/g, '\'');
+	text = text.replace(/_PSR_/g, '+');
+	text = text.replace(/_PCR_/g, '%');
+	text = text.replace(/_AMR_/g, '&');
+	text = text.replace(/_TR_/g, '\\t');
+	text = text.replace(/_BSR_/g, '\\');
+
+	return(text);
+}
+
 function putRealQuotes(text) {
 	text = text.replace(/\&quot;/g, '\"');
 
@@ -5251,6 +5358,9 @@ function putRealQuotes(text) {
 // text before marking, then restoring text and selection range after marking (patent not pending).
 
 const delay = ms => new Promise(res => setTimeout(res, ms));
+
+// An id (incremented) for Mermaid diagrams.
+let mermInt = 1;
 
 let markerMainElement = document.getElementById(cmTextHolderName);
 if (markerMainElement === null)
@@ -5402,9 +5512,6 @@ function reJump(delayMsec) {
 		let lineNumberStr = sessionStorage.getItem('lineNumberStr');
 		if (lineNumberStr !== null && lineNumberStr !== "")
 			{
-			// TEST ONLY
-			//console.log("Session line number is there, |" + lineNumberStr + "|");
-	
 			setTimeout(function() {
 				clearSessionLineNumber();
 				}, 4000);
@@ -5425,15 +5532,17 @@ function reJump(delayMsec) {
 		// strip leading '#'
 		h = h.replace(/^#/, '');
 		h = decodeURIComponent(h);
+		// TEST ONLY
+		//console.log("Before: |" + h + "|");
+		h = slugifyHeading(h);
+		// TEST ONLY
+		//console.log(" AFTER: |" + h + "|");
 		if (h.indexOf('"') == 0)
 			{
 			h = h.substring(1);
 			h = h.substring(0, h.length - 1);
 			}
 
-		// TEST ONLY
-		//console.log("reJump hash: |" + h + "|");
-		
 		if (isNaN(h))
 			{
 			let el = getElementForHash(h);
@@ -5441,9 +5550,6 @@ function reJump(delayMsec) {
 				{
 				let simplerHCopy = h.toLowerCase();
 				simplerHCopy = simplerHCopy.replace(/\W/g, '_');
-
-				// TEST ONLY
-				//console.log("Looking for simpler |" + simplerHCopy + "|");
 
 				el = document.getElementById(simplerHCopy);
 				}		
@@ -5479,12 +5585,38 @@ function reJump(delayMsec) {
 			{
 			if (!isNaN(lineNumberStr))
 				{
-				// TEST ONLY
-				//console.log("Calling reJumpToLineNumber for line " + lineNumberStr);
 				reJumpToLineNumber(lineNumberStr, delayMsec);
 				}
 			}
 		}
+}
+
+/**
+ * Converts a heading string into a clean, URL-safe slug.
+ * @param {string} headingText - The raw text to slugify.
+ * @returns {string} The cleaned, hyphenated slug.
+ */
+function slugifyHeading(headingText) {
+    if (!headingText) return "";
+
+    // 1. Strip out markdown inline elements first (bold, italics, code blocks)
+    let cleanText = headingText;
+    cleanText = cleanText.replace(/\*\*|__/g, "");  // Strip bold syntax
+    cleanText = cleanText.replace(/\*|_/g, "");     // Strip italic syntax
+    cleanText = cleanText.replace(/`/g, "");        // Strip inline backtick code syntax
+    cleanText = cleanText.replace(/<[^>]*>/g, "");  // Strip inline HTML tags (like <kbd>)
+
+    // 2. Convert to lowercase
+    cleanText = cleanText.toLowerCase();
+
+    // 3. Strip all characters that are NOT letters, numbers, spaces, hyphens, or underscores
+    // The 'u' flag enables Unicode property escapes (\p) for global language support
+    cleanText = cleanText.replace(/[^\p{L}\p{M}\p{N}\s\-_]/gu, "");
+
+    // 4. Replace spaces with single hyphens
+    cleanText = cleanText.replace(/\s+/g, "-");
+
+    return cleanText;
 }
 
 function clearSessionLineNumber() {
@@ -5519,9 +5651,6 @@ function markdownJump() {
 	let markdownLineNumber = Number(markdownLineNumberStr);
 	++markdownLineNumber;
 
-	// TEST ONLY
-	//console.log("markdownJump looking for " + markdownLineNumberStr);
-
 	// Note sure why I was deleting the remembered line number,
 	// leaving it in for now.
 	//localStorage.removeItem(markdownLineNumberKey);
@@ -5553,9 +5682,6 @@ function markdownJump() {
 	for (let i = 0; i < kids.length; ++i)
 		{
 		let kidsName = kids[i].nodeName;
-
-		// TEST ONLY
-		//console.log("NODENAME: " + kidsName + " at i " + i);
 
 		if ( kidsName === 'P' || kidsName === 'DIV' || kidsName === 'H1'
 				|| kidsName === 'H2' || kidsName === 'H3' || kidsName === 'H4'
@@ -5621,9 +5747,6 @@ function markdownJump() {
 			}
 		else if (kidsName === 'UL' || kidsName === 'OL')
 			{
-			// TEST ONLY
-			//console.log("IN LIST");
-
 			const listItems = kids[i].children;
 			if (listItems.length === 0)
 				{
@@ -5640,9 +5763,6 @@ function markdownJump() {
 					el = listItems[j];
 					isSubElement = true;
 					parentElementOffset = kids[i].offsetTop - textDivOffset;
-					// TEST ONLY
-					//console.log("j " + j);
-
 					elementOffset = j * el.offsetHeight; // odd hack, but it works
 					//el = kids[i];
 					done = true;
@@ -5656,14 +5776,10 @@ function markdownJump() {
 						let subkidsName = subkids[k].nodeName;
 						if (subkidsName === 'UL' || subkidsName === 'OL')
 							{
-							// TEST ONLY
-							//console.log("In sublist");
 							const sublistItems = subkids[k].children;
 							for (let n = 0; n < sublistItems.length; ++n)
 								{
 								++lineNumber;
-								// TEST ONLY
-								//console.log("Checking " + subkidsName + " item " + n + ", line " + lineNumber);
 								if (lineNumber >= markdownLineNumber)
 									{
 									el = listItems[j];
@@ -5774,7 +5890,6 @@ function preLineHeight() {
 		}
 	}
 
-	//console.log("PRE height: " + lineHeightInPixels); // Typ. around 17
 	return (lineHeightInPixels);
 }
 
@@ -5817,8 +5932,6 @@ function getElementForHash(h) {
 				{
 				if (!isNaN(hCopy))
 					{
-					// TEST ONLY
-					//console.log("viewerStart.js#449");
 					reJumpToLineNumber(hCopy);
 					break;
 					}
@@ -5866,9 +5979,6 @@ async function reJumpToLineNumber(h, delayMsec) {
 		lineNum = rows.length - 1;
 		}
 
-	// TEST ONLY
-	//console.log("Looking for line number |" + lineNum + "|");
-	
 	if (lineNum >= 0)
 		{
 		let el = rows[lineNum];
@@ -5905,9 +6015,6 @@ async function reJumpToLineNumber(h, delayMsec) {
 				let rowLineStr = rowID.substring(1);
 				let rowLineNumber = parseInt(rowLineStr, 10);
 
-				// TEST ONLY
-				//console.log("Line number for that row is |" + rowLineNumber + "|");
-
 				while (rowLineNumber > lineNum && rowNum > 0)
 					{
 					--rowNum;
@@ -5917,8 +6024,6 @@ async function reJumpToLineNumber(h, delayMsec) {
 						rowID = el.id;
 						rowLineStr = rowID.substring(1);
 						rowLineNumber = parseInt(rowLineStr, 10);
-						// TEST ONLY
-						//console.log("rowline " + rowLineNumber + " seen on row " + rowNum);
 						}
 					else
 						{
@@ -6047,8 +6152,6 @@ function finishStartup(reloading = false) {
 		showMainContent();
 		}, 500);
 
-	// TEST ONLY
-	//console.log("STARTED");
 }
 
 // Call back to Viewer service with req=reloadnoncmfile and 'FULLPATH'.
@@ -6082,17 +6185,35 @@ async function reloadNonCM(shortServerName, port, useEditorCache) {
 				// Redo MathJax since content has changed.
 				if (typeof MathJax !== 'undefined')
 					{
-					MathJax.typesetPromise([contentDiv]).then(() => {
-						;//console.log('Typesetting complete');
-					}).catch((err) => console.log(err.message));
-
-					setTimeout(doPopupMath, 100);
+					if (typeof MathJax.typesetPromise !== 'undefined')
+						{
+						MathJax.typesetPromise([contentDiv]).then(() => {
+							;//console.log('Typesetting complete');
+						}).catch((err) => console.log(err.message));
+	
+						setTimeout(doPopupMath, 100);
+						}
 					}
 
 				// Needed for reload, but not for initial load. Arg.
 				if (typeof lolight === 'function') {
 					lolight();
 					}
+
+				// A first attempt at Mermaid refresh
+				if (typeof window.mermaid === 'object')
+					{
+					window.delayedCallMermaid();
+					// Older way:
+					//await window.mermaid.run();
+					//checkAndRunMathJaxAndMermaidForPopups();
+					}
+				else
+					{
+					//console.log("mermaid is not defined")
+					}
+
+				initializeIndicatorHandling();
 
 				//finishReload(); too late
 				startReloadCheck();
@@ -6217,7 +6338,7 @@ function putInLolightElements() {
 function putInLolightPreAndClass(el) {
 	let text = el.innerHTML;
 
-	let codeMarkerPosition = text.indexOf('_STARTCB_');
+	let codeMarkerPosition = text.indexOf('X_STARTCB_X');
 	if (codeMarkerPosition >= 0)
 		{
 		// FL = First/Last line of a code block. These are
@@ -6227,7 +6348,7 @@ function putInLolightPreAndClass(el) {
 		// them up when the document is ready.
 
 		let it = el.textContent;
-		if (it.indexOf('_STARTCB_FL_') == 0)
+		if (it.indexOf('XX_STARTCB_XFL_X') == 0)
 			{
 			el.innerHTML = '';
 
@@ -6236,16 +6357,16 @@ function putInLolightPreAndClass(el) {
 
 			el.parentNode.firstElementChild.removeAttribute("n");
 			}
-		else if (it.indexOf('_STARTCB_') == 0)
+		else if (it.indexOf('X_STARTCB_X') == 0)
 			{
 			//text = text.substring(9);
-			text = text.replace("_STARTCB_", "");
-			if (it.indexOf('_STARTCB_ENDCODE') == 0)
+			text = text.replace("X_STARTCB_X", "");
+			if (it.indexOf('X_STARTCB_XENDCODE') == 0)
 				{
 				text = text.replace("ENDCODE", "");
 				}
 
-			text = text.replace("_ENDCB_", "");
+			text = text.replace("X_ENDCB_X", "");
 			
 			el.innerHTML = '<pre class="lolight">' + text + '</pre>';
 			el.style.backgroundColor = "#f3f3f3";
@@ -6257,9 +6378,9 @@ function putInLolightPreAndClass(el) {
 function putInLolightPreAndClassForFootnoteRefsSIMPLE(el) {
 	let text = el.innerHTML;
 
-	text = text.replaceAll("_STARTCB_FL_", "");
-	text = text.replaceAll("_STARTCB_", "<pre class=&quot;lolight&quot; style=&quot;color: DarkRed; background-color: #f3f3f3;&quot;>");
-	text = text.replaceAll("_ENDCB_", "</pre>");
+	text = text.replaceAll("XX_STARTCB_XFL_X", "");
+	text = text.replaceAll("X_STARTCB_X", "<pre class=&quot;lolight&quot; style=&quot;color: DarkRed; background-color: #f3f3f3;&quot;>");
+	text = text.replaceAll("X_ENDCB_X", "</pre>");
 	el.innerHTML = text;
 }
 
@@ -6278,12 +6399,12 @@ function putInLolightPreAndClassForFootnoteRefsSTARTEND(el) {
 	
 	let text = el.innerHTML;
 
-	text = text.replaceAll("_STARTCB_FL_", "");
+	text = text.replaceAll("XX_STARTCB_XFL_X", "");
 
 	el.innerHTML = text;	
 }
 
-// repeatedly extract _STARTCB_..._ENDCB_ chunks,
+// repeatedly extract X_STARTCB_X...X_ENDCB_X chunks,
 // "decode",
 // tokenize with lolight.tok(), get the innerHTML,
 // "encode",
@@ -6305,15 +6426,15 @@ function putInLolightPreAndClassForFootnoteRefs(el) {
 	let text = el.innerHTML;
 
 	// Fancy approach: decodeURIComponent, apply lolight, encodeURIComponent
-	text = text.replace(/_STARTCB_(.*?)_ENDCB_/g, (match) => {return lolightit(match)});
+	text = text.replace(/X_STARTCB_X(.*?)X_ENDCB_X/g, (match) => {return lolightit(match)});
 
 	el.innerHTML = text;
 }
 
 // Man, this one was fun.
 function lolightit(text) {
-	text = text.replace("_STARTCB_", "");
-	text = text.replace("_ENDCB_", "");
+	text = text.replace("X_STARTCB_X", "");
+	text = text.replace("X_ENDCB_X", "");
 	
 	text = decodeURIComponent(text);
 	text = horribleUnescape(text);
@@ -6344,8 +6465,12 @@ function lolightTokWrapped(kv) {
 }
 
 let mathJaxPollingTimer = 0;
-function checkAndRunMathJaxForPopups() {
-	mathJaxPollingTimer = setInterval(waitAndRunMathJaxForPopups, 200);
+let mermaidPollingTimer = 0;
+function checkAndRunMathJaxAndMermaidForPopups() {
+	if ((typeof usingMathJax !== 'undefined') && usingMathJax)
+		{
+		mathJaxPollingTimer = setInterval(waitAndRunMathJaxForPopups, 200);
+		}
 }
 
 function waitAndRunMathJaxForPopups() {
@@ -6392,25 +6517,15 @@ function putInMathForPopups(el) {
 	let text = el.innerHTML;
 
 	// Now MathJax.
-	if (text.indexOf('_START_MATH_') >= 0)
-		{
-		//console.log("INITIAL Math start seen.");
-		// if (typeof MathJax === 'undefined')
-		// 	{
-		// 	console.log("BUT MathJax is NOT DEFINED!");
-		// 	}
-		}
 	if (typeof MathJax !== 'undefined')
 		{
 		text = text.replace(/_START_MATH_(.*?)_END_MATH_/g, (match) => {return mathit(match)});
 		}
+	
 	el.innerHTML = text;
 }
+
 function mathit(text) {
-	// if (text.indexOf('_START_MATH_') >= 0)
-	// 	{
-	// 	console.log("Math start seen.");
-	// 	}
 	text = text.replace("_START_MATH_", "");
 	text = text.replace("_END_MATH_", "");
 	text = decodeURIComponent(text);
@@ -6421,12 +6536,122 @@ function mathit(text) {
 		let rawText = String.raw({ raw: [text] });
 		const mathNode = MathJax.tex2chtml(rawText);
 		const htmlString = mathNode.outerHTML;
-
-		//text = horribleEscape(text);
-
 		text = htmlString;
 		}
 	text = encodeURIComponent(text);
+
+	return(text);
+}
+
+
+
+function doFootnoteMermaidDiagrams() {
+	if (thePath.match(/\.(txt|log|bat)$/))
+		{
+		putInMermaidForPopups();
+		//document.querySelectorAll('.footenoteref').forEach(xputInMermaidForPopups);
+		document.querySelectorAll('.rawHTML').forEach(putInMermaidForFootnoteBodies);
+		}
+}
+
+async function putInMermaidForPopups() {
+	const elements = document.querySelectorAll(".footenoteref");
+	const renderPromises = Array.from(elements).map(async (el, index) => {
+		let text = el.innerHTML //textContent
+			.replace(/&gt;/g, ">")
+			.replace(/&lt;/g, "<");
+
+		if (text.indexOf('__START_MERMAID__') >= 0)
+			{
+			const matches = [...text.matchAll(/__START_MERMAID__(.*?)__END_MERMAID__/gs)];
+			for (const match of matches)
+				{
+				const fullMatchText = match[0];
+				try {
+				const renderedSvgText = await mermaidit(fullMatchText);
+				
+				text = text.replace(fullMatchText, renderedSvgText);
+				} catch (error) {
+					if (window.mermaid.parseError) {
+						try { window.mermaid.parseError(); } catch (_) { }
+				}
+				}
+			}
+		el.innerHTML = text;
+		}
+	});
+	await Promise.all(renderPromises);
+}
+
+async function putInMermaidForFootnoteBodies(el) {
+	if (typeof el.innerHTML === 'undefined') {
+		return;
+	}
+	let text = el.innerHTML;
+
+
+	if (text.indexOf('__START_MERMAID__') >= 0) {
+		// 1. Convert matchAll into a true array
+		const matches = [...text.matchAll(/__START_MERMAID__(.*?)__END_MERMAID__/gs)];
+		
+		for (const match of matches) {
+			// FIX: Extract index 0 to get the actual text string, not the match array object!
+			const fullMatchText = match[0]; 
+			
+			// Await the rendered SVG text from your async function
+			const renderedSvgText = await mermaiditForFootnoteBodies(fullMatchText);
+			
+			// Replace the text in the master string
+			text = text.replace(fullMatchText, renderedSvgText);
+		}
+	}
+	
+	el.innerHTML = text;
+}
+
+async function mermaidit(text) {
+	text = text.replace("__START_MERMAID__", "");
+	text = text.replace("__END_MERMAID__", "");
+	text = decodeURIComponent(text);
+	if (typeof text !== 'undefined' && text !== null)
+		{
+		text = horribleUnescape(text);
+
+		// Apply Mermaid
+		text = text.replace('<div class="mermaid">', '');
+		text = text.replace('</div>', '');
+		let uniqueID = 'merm' + String(mermInt++);
+		try {
+			const { svg } = await window.mermaid.render(uniqueID, text);
+			text = '<div class="mermaid">' + svg + '</div>';
+		} catch(error) {
+			console.log("Mermaid error, text |" + text + "|");
+		}
+		}
+	text = encodeURIComponent(text);
+	
+	return(text);
+}
+
+async function mermaiditForFootnoteBodies(text) {
+	text = text.replace("__START_MERMAID__", "");
+	text = text.replace("__END_MERMAID__", "");
+	text = decodeURIComponent(text);
+	if (typeof text !== 'undefined' && text !== null)
+		{
+		// Apply Mermaid
+		text = text.replace('<div class="mermaid">', '');
+		text = text.replace('</div>', '');
+		text = text.replaceAll("&gt;", ">"); 
+		let uniqueID = 'merm' + String(mermInt++);
+		try {
+		const { svg } = await window.mermaid.render(uniqueID, text);
+		text = '<div class="mermaid">' + svg + '</div>';
+		} catch(error) {
+			console.log("Mermaid error, text |" + text + "|");
+		}
+		}
+	// Footnote bodies don't want this: text = encodeURIComponent(text);
 
 	return(text);
 }
@@ -6936,6 +7161,9 @@ function markHitsInScrollbar(textClassName, scrollHitClassName) {
 			}
 		}
 	
+	// arrowHeight is no  more in modern browser.
+	arrowHeight = 0;
+
 	let usableTextHeight = textViewableHeight - arrowMultiplier * arrowHeight;
 	
 	let elements = document.getElementsByClassName(textClassName);
@@ -6957,9 +7185,6 @@ function markHitsInScrollbar(textClassName, scrollHitClassName) {
 }
 
 function markDiffsInScrollbar(scrollHitClassName) {
-	// TEST ONLY
-	//console.log("markDiffsInScrollbar called.");
-
 	// Remove any current scroll markers (for when we are reloading).
 	removeElementsByClass(scrollHitClassName);
 
@@ -6969,7 +7194,6 @@ function markDiffsInScrollbar(scrollHitClassName) {
 		maintainShowHideDiffs();
 		return;
 		}
-	//console.log("still here numdiffs is |" + numDiffArrayEntries + "|");
 
 	// Light themes want a slightly whiter thumb for diff markers to show up.
 	// Revision, this is done unconditionally in non_cm_text.css.
@@ -7020,6 +7244,9 @@ function markDiffsInScrollbar(scrollHitClassName) {
 			}
 		}
 	
+	// arrowHeight is no more in modern browsers.
+	arrowHeight = 0;
+
 	let usableTextHeight = textViewableHeight - arrowMultiplier * arrowHeight;
 
 	for (let i = 0; i < numDiffArrayEntries; ++i)
@@ -7036,7 +7263,7 @@ function markDiffsInScrollbar(scrollHitClassName) {
 			{
 			continue;
 			}
-		//console.log("Line |" + lineNum + "|");
+		
 		let rowElem = document.getElementById("R" + lineNum);
 		if (rowElem !== null)
 			{
@@ -7058,7 +7285,6 @@ function markDiffsInScrollbar(scrollHitClassName) {
 }
 
 async function reloadDiffs(scrollHitClassName) {
-	//console.log("reloadDiffs");
 	let theAction = 'http://' + mainIP + ':' + ourServerPort + '/?req=reloadDiffs' + '&FULLPATH=' + encodeURIComponent(thePath);
 
 	textDiffChangedLines.length = 0;
@@ -7122,8 +7348,6 @@ async function reloadDiffs(scrollHitClassName) {
 							}
 
 						textDiffChangedLines.push(diffs[i]);
-						// TEST ONLY
-						//console.log("PUSHED |" + diffs[i] + "|");
 						}
 					}
 
@@ -7497,8 +7721,6 @@ function matchBraces() {
 						if (braceClassMatches !== null)
 							{
 							let braceClass = braceClassMatches[1];
-							// TEST ONLY
-							//console.log("Brace class: " + braceClass);
 							doOtherBrace(tdElem, dir, braceClass);
 							}
 						break;
@@ -7698,12 +7920,11 @@ if (thePath.match(/\.(pl|pm|cgi|t)$/i))
 	}
 
 ready(finishStartup);
-if (typeof usingMathJax !== 'undefined')
+
+
+if (((typeof usingMathJax !== 'undefined') && usingMathJax) || ((typeof usingMermaid !== 'undefined') && usingMermaid))
 	{
-	if (usingMathJax)
-		{
-		ready(checkAndRunMathJaxForPopups);
-		}
+	ready(checkAndRunMathJaxAndMermaidForPopups);
 	}
 
 </script>
@@ -7727,8 +7948,8 @@ let lazyScroll = JD.debounce(scrollIndicator, 1); // was 500
 
 otherIndicatorElem.style.display = 'none';
 
-
-if (onMobile) // iPad only supported for now....
+function initializeIndicatorHandling() {
+	if (onMobile) // iPad only supported for now....
 	{
 	//console.log("WE ARE MOBILE.");
 	window.addEventListener("load", lazySetUpMobileIndicator);
@@ -7756,6 +7977,9 @@ else
 	hideIt("undo-button");
 	hideIt("redo-button");
 	}
+}
+
+initializeIndicatorHandling();
 
 // Mobile, mainly set indicatorM. "M" as in y = Mx + b.
 function setUpMobileIndicator() {
@@ -7884,8 +8108,116 @@ function recalculateIndicatorM() {
 			}
 		}
 
+	// TEST ONLY
+	//if (!usingCM)
+	//	{
+		arrowHeight = 0;
+	//	}
+
+
 	let usableTextHeight = textViewableHeight - arrowMultiplier * arrowHeight;
 	
+	if (mainScrolllHeight > usableTextHeight)
+		{
+		let indicatorHeight = usableTextHeight * (textViewableHeight/(mainScrolllHeight));
+
+		// Show the indicator only if thumb is too small to reflect actual page size.
+		if (indicatorHeight <= 20)
+			{
+			indicatorM =
+					(usableTextHeight - indicatorHeight) / (mainScrolllHeight - textViewableHeight);
+	
+			if (indicatorHeight < 2.0)
+				{
+				indicatorHeight = 2.0;
+				}
+
+			if (indicatorElem !== null)
+				{
+				indicatorElem.style.height = indicatorHeight + "px";
+				indicatorElem.style.right = "0.74%";
+				}
+			}
+		else
+			{
+			indicatorM = 0;
+			}
+		}
+	else
+		{
+		indicatorM = 0;
+		}
+}
+
+function xrecalculateIndicatorM() {
+	if (onMobile)
+		{
+		return;
+		}
+	
+	let rect = markerMainElement.getBoundingClientRect();
+	let yTop = rect.top;
+	let yBottom = rect.bottom;
+	let textViewableHeight = yBottom - yTop;
+	let viewWidth = rect.right - rect.left;
+	let mainScrolllHeight = 0;
+	let widthDifference = 0;
+	let heightDifference = 0;
+	let haveVerticalScroll = false;
+	let haveHorizontalScroll = false;
+	if (usingCM)
+		{
+		let scrollEl = myCodeMirror.getWrapperElement().querySelector('.CodeMirror-scroll');
+		mainScrolllHeight = scrollEl.scrollHeight;
+		widthDifference = myCodeMirror.getScrollerElement().offsetWidth - myCodeMirror.getScrollerElement().clientWidth;
+		//widthDifference = myCodeMirror.getWrapperElement().offsetWidth - myCodeMirror.getScrollerElement().clientWidth;
+		heightDifference = myCodeMirror.getWrapperElement().offsetHeight - myCodeMirror.getScrollerElement().clientHeight;
+		if (scrollEl.scrollHeight > scrollEl.clientHeight)
+			{
+			haveVerticalScroll = true;
+			}
+		if (scrollEl.scrollWidth > scrollEl.clientWidth)
+			{
+			haveHorizontalScroll = true;
+			}
+		}
+	else
+		{
+		mainScrolllHeight = markerMainElement.scrollHeight;
+		//widthDifference = viewWidth - markerMainElement.clientWidth;
+		heightDifference = textViewableHeight - markerMainElement.clientHeight;
+		//haveVerticalScroll = (widthDifference > 2) ? true : false;
+		haveVerticalScroll = mainScrolllHeight > markerMainElement.clientHeight;
+		widthDifference = haveVerticalScroll ? 18 : 0;
+		haveHorizontalScroll = (heightDifference > 2) ? true : false;
+		}
+	
+	let arrowMultiplier = 2;
+	if (typeof window.ontouchstart !== 'undefined')
+		{
+		arrowHeight = 2;
+		}
+	else
+		{
+		if (haveVerticalScroll)
+			{
+			if (widthDifference > 6.0 && widthDifference < 30.0)
+				{
+				arrowHeight = widthDifference;
+				}
+			if (haveHorizontalScroll)
+				{
+				arrowMultiplier = 3;
+				}
+			}
+		else
+			{
+			arrowHeight = 0;
+			}
+		}
+
+	let usableTextHeight = textViewableHeight - arrowMultiplier * arrowHeight;
+
 	if (mainScrolllHeight > usableTextHeight)
 		{
 		let indicatorHeight = usableTextHeight * (textViewableHeight/(mainScrolllHeight));
@@ -7976,7 +8308,13 @@ function scrollIndicator() {
 
 		let rect = markerMainElement.getBoundingClientRect();
 		let yTop = rect.top;
-		let newThumbTop = indicatorM * mainScrollY + yTop + arrowHeight;
+		// arrowHeight is no more in modern browser ffs.
+		let newThumbTop = indicatorM * mainScrollY + yTop;
+		// if (usingCM)
+		// 	{
+		// 	newThumbTop += 18;
+		// 	}
+		//let newThumbTop = indicatorM * mainScrollY + yTop + arrowHeight;
 		if (indicatorElem !== null)
 			{
 			indicatorElem.style.top = newThumbTop + "px";
@@ -8654,7 +8992,7 @@ function addDragger(reloading=false) {
     
     let right = (100-cur-separatorPercent);
     rightPane.style.width = right + '%';
-
+   
     paneSep.addEventListener('mousedown', startDraggingSeparator);
 
     //TEST ONLY

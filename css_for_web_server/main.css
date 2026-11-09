@@ -59,6 +59,15 @@ color: #333;
 border-bottom: 1px solid #333;
 }
 
+a[href^="#"] {
+	border-bottom: 1px dashed #0066cc;
+	text-decoration: none;
+}
+
+a[href^="#"]:hover {
+	border-bottom-style: solid;
+}
+
 #scrollContentsList a:link {
 	border-bottom: 0;
 }
@@ -344,7 +353,7 @@ html[xmlns] #nav {
 #scrollTextRightOfContents {
 	flex: auto;
 	padding-left: 0; /* was 1em */
-	overflow: auto;
+	/*overflow: auto;*/
 	-moz-tab-size: 4;
 	tab-size: 4;
 }
@@ -355,6 +364,34 @@ html[xmlns] #nav {
 	-moz-tab-size: 4;
 	tab-size: 4;
 }
+
+#scrollTextRightOfContents, #scrollText {
+	/* Forces the scrollbar tracking space to always be active */
+	overflow-y: auto;
+
+	scrollbar-gutter: stable; /* Reserves the visual space permanently */
+	
+	/* Prevents Chrome/Safari from hiding the scrollbar as an overlay */
+	&::-webkit-scrollbar {
+	  -webkit-appearance: none;
+	  width: 8px; /* Width of the vertical scrollbar */
+	  height: 8px; /* Height of the horizontal scrollbar */
+	}
+  
+	&::-webkit-scrollbar-track {
+	  background: #f1f1f1; /* Color of the scrollbar track */
+	  border-radius: 4px;
+	}
+  
+	&::-webkit-scrollbar-thumb {
+	  background: #888; /* Color of the draggable scrollbar handle */
+	  border-radius: 4px;
+	}
+  
+	&::-webkit-scrollbar-thumb:hover {
+	  background: #555; /* Color when hovering over the scrollbar handle */
+	}
+  }
 
 #scrollTextRightOfContents h1, #scrollTextRightOfContents h2, #scrollTextRightOfContents h3, #scrollTextRightOfContents h4, #scrollTextRightOfContents h5, #scrollTextRightOfContents h6 {
 	display: inline;
@@ -602,13 +639,40 @@ html[xmlns] #nav {
 	min-width: 3em;
 }
 
+/* Force scrollbar to show in CodeMirror. But it doesn't.
+.CodeMirror-scroll {
+	overflow-y: scroll !important;
+	overflow-x: auto !important;
+}
+*/
+
 a.embedded_image {
 	text-decoration: none;
 }
 
 .notabene {
-	color: Crimson;
-	font-size: 0.9em;
+    color: blue;
+    font-size: 0.9em;
+}
+
+.tipabene {
+    color: green;
+    font-size: 0.9em;
+}
+
+.importantabene {
+    color: #7658b2;
+    font-size: 0.9em;
+}
+
+.warningabene {
+    color: Crimson;
+    font-size: 0.9em;
+}
+
+.cautionabene {
+    color: darkorange;
+    font-size: 0.9em;
 }
 
 .textSymbol {

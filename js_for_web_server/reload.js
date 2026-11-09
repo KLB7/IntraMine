@@ -150,122 +150,6 @@ async function pollForReload() {
 	}
 }
 
-async function xpollForReload() {
-	//const theWatcherPort = await getWatcherPort();
-	const port = await fetchPort(theHost, theMainPort, WatcherShortName, errorID);
-	//console.log("watcher port: |" + port + "|");
-
-	try {
-		let theAction = 'http://' + theHost + ':' + port + '/?req=hasFileChanged&path=' + encodeURIComponent(thePath) + '&id=' + uniqueBrowserID + '&caller=' + shortServerName;
-		const response = await fetch(theAction);
-		if (response.ok)
-			{
-			let text = await response.text();
-			// if (text !== '')
-			// 	{
-			// 	console.log(text);
-			// 	}
-			let currentResult = {};
-			if ((currentResult = fileChangedTimeLineRE.exec(text)) !== null)
-				{
-				//console.log("text has line number");
-				// If there's a line number, the report is from the Editor,
-				// always reload.
-				let lineNumberStr = currentResult[2];
-				if (typeof isMarkdown !== "undefined")
-					{
-					if (isMarkdown)
-						{
-						// Put line number in local storage so it
-						// survives as reload. See 
-						// viewerStart.js#markdownJump().
-						let markdownLineNumberKey = thePath + '?' + "markdownline";
-						localStorage.setItem(markdownLineNumberKey, lineNumberStr);
-						location.hash = ''; // otherwise hash takes precedence
-						}
-					else
-						{
-						;//location.hash = lineNumberStr;
-						sessionStorage.setItem('lineNumberStr', lineNumberStr);
-						}
-					}
-				else
-					{
-					;//location.hash = lineNumberStr;
-					sessionStorage.setItem('lineNumberStr', lineNumberStr);
-					}
-
-				// Revision, set href with an 'id' param instead of reload.
-				if (typeof uniqueBrowserID !== "undefined")
-					{
-					reloadJustTheContents(thePath, shortServerName, true);
-					// Previously, a full reload, didn't work well.
-					// const params = new URLSearchParams(window.location.search);
-					// params.set('id', uniqueBrowserID);
-					// window.location.href = `${window.location.pathname}?${params.toString()}`;
-					}
-				else
-					{
-					// Previously, a full reload, didn't work well.
-					reloadJustTheContents(thePath, shortServerName, true);
-					// window.location.reload();
-					}
-				}
-			else if ((currentResult = fileChangedTimeRE.exec(text)) !== null)
-				{
-				//console.log("NO LINE NUMBER");
-				// No line number: reload unless we just did so.
-				let changedTimeStr = currentResult[1];
-				let changedTime = parseInt(changedTimeStr, 10);
-				let loadTime = parseInt(previousChangeTimeMsecs, 10);
-				let deltaTime = changedTime - loadTime;
-				if (previousChangeTimeMsecs > 0 && deltaTime > 6000) // 6 seconds
-					{
-					// Revision, set href with an 'id' param instead of reload.
-					if (typeof uniqueBrowserID !== "undefined")
-						{
-						reloadJustTheContents(thePath, shortServerName, false);
-						// Previously, a full reload, didn't work well.
-						// const params = new URLSearchParams(window.location.search);
-						// params.set('id', uniqueBrowserID);
-						// window.location.href = `${window.location.pathname}?${params.toString()}`;
-						}
-					else
-						{
-						reloadJustTheContents(thePath, shortServerName, false);
-						// Previously, a full reload, didn't work well.
-						// window.location.reload();
-						}
-					}
-				else
-					{
-					previousChangeTimeMsecs = changedTimeStr;
-					}
-				}
-			// else file is unchanged
-			// Clear any error message. Except "NOTE" which is
-			// reporting unsaved changes.
-			let e1 = document.getElementById(errorID);
-			let currentErrorMessage = e1.innerHTML;
-			if (currentErrorMessage.indexOf("NOTE") < 0)
-				{
-				e1.innerHTML = ' ';
-				}
-			}
-		else
-			{
-			// We reached our target server, but it returned an error
-			let e1 = document.getElementById(errorID);
-			e1.innerHTML = '<p>Error, File changed request failed!</p>';
-			}
-	}
-	catch(error) {
-		// There was a connection error of some sort
-		let e1 = document.getElementById(errorID);
-		e1.innerHTML = '<p>File changed request connection error!</p>';
-	}
-}
-
 async function getWatcherPort() {
 	let doRetry = true;
 	let numTries = 5;
@@ -363,9 +247,6 @@ async function reloadJustTheContents(thePath, shortServerName, useEditorCache) {
 // Viewer: separate callbacks for CodeMirror (CM) and nonCM.
 // For a non-CM display: req=reloadnoncmfile
 async function reloadJustTheContentsWithPort(thePath, shortServerName, port, useEditorCache) {
-	// TEST ONLY
-	//console.log("reloadJustTheContentsWithPort");
-
 	let usingCodeMirror = true;
 	if (shortServerName === 'Viewer')
 		{		
@@ -382,6 +263,9 @@ async function reloadJustTheContentsWithPort(thePath, shortServerName, port, use
 			reloadCM(shortServerName, port, uniqueBrowserID, useEditorCache); // cmViewerStart.js#reloadCM()
 			previousChangeTimeMsecs = 0; // meaning change just happened
 			}
+
+		// Check more often if a change has been detected.
+		setReloadCheckInterval(1000);
 		}
 	else if (shortServerName === 'Editor')
 		{
@@ -415,13 +299,43 @@ function extensionIsForCM() {
 
 // Ask Watcher service if file on disk has changed, once a second.
 let reloadPollingID = 0;
+let currentCheckIntervalMS = 0;
 
-startReloadCheck();
+// Interval for checks now starts at 3 seconds for the Viewer, reduces
+// to 1 second if pollForReload detects a file change.
+function startReloadCheck() {
+	if (shortServerName === 'Editor')
+		{
+		if (currentCheckIntervalMS == 0)
+			{
+			currentCheckIntervalMS = 1000;
+			}
+		}
+	else
+		{
+		if (currentCheckIntervalMS == 0)
+			{
+			currentCheckIntervalMS = 3000;
+			}
+		}
+	
+	setReloadCheck(currentCheckIntervalMS);
+}
 
 function stopReloadCheck() {
 	clearInterval(reloadPollingID);
 }
 
-function startReloadCheck() {
-	reloadPollingID = setInterval(pollForReload, 1000);
+// Just setting the interval, setReloadCheck() will be called by ready() below.
+function setReloadCheckInterval(newInterval) {
+	currentCheckIntervalMS = newInterval;
 }
+
+// Allow interval to decrease, but not increase.
+function setReloadCheck(timeInteralMS) {
+	stopReloadCheck();
+	currentCheckIntervalMS = timeInteralMS;
+	reloadPollingID = setInterval(pollForReload, timeInteralMS);
+}
+
+ready(startReloadCheck);

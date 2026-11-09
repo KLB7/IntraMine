@@ -403,6 +403,8 @@ sub GetTextTOC {
 			}
 		}
 
+	InitSectionLinksSeen();
+
 	for (my $i = 0 ; $i < $numLines ; ++$i)
 		{
 		$lineBeforeIsBlank = $lineIsBlank;
@@ -415,14 +417,38 @@ sub GetTextTOC {
 			$lineIsBlank = 0;
 			}
 
-		if ($lines[$i] eq 'CODE')
+		if (
+			   $lines[$i] eq 'CODE'
+			|| (!$insideCodeBlock && $lines[$i] =~ m!^ {0,3}````*\s*[^`]*$!)
+			|| (!$insideCodeBlock && $lines[$i] =~ m!^ {0,3}~~~~?\s*[^~]*$!)
+			|| (  !$insideCodeBlock
+				&& $lines[$i] =~ m!^ {0,3}~~~~~~*\s*[^~]*$!
+				&& $lines[$i - 1] eq '')
+			)
 			{
-			$insideCodeBlock    = 1;
-			$justDidHeadingOrHr = 0;
+			# Kill the line to avoid confusion with heading.
+			$lines[$i] = '';
+			$insideCodeBlock = 1;
 			}
-		elsif ($lines[$i] eq 'ENDCODE')
+		elsif ($lines[$i] eq 'ENDCODE'
+			|| ($insideCodeBlock == 1 && $lines[$i] =~ m!^ {0,3}````*\s*$!)
+			|| ($insideCodeBlock == 1 && $lines[$i] =~ m!^ {0,3}~~~~*\s*$!))
 			{
+			# Kill the line to avoid confusion with heading.
+			$lines[$i] = '';
 			$insideCodeBlock = 0;
+			}
+
+		if ($insideCodeBlock != 1)
+			{
+			if (index($lines[$i], '    ') == 0)
+				{
+				$insideCodeBlock = 2;
+				}
+			else
+				{
+				$insideCodeBlock = 0;
+				}
 			}
 
 		if (!$insideCodeBlock)
@@ -430,14 +456,16 @@ sub GetTextTOC {
 			# Hashed heading eg ## Heading. Require blank line before # heading
 			# (or first line).
 			if (   $allowOctothorpeHeadings
-				&& $lines[$i] =~ m!^#+\s+!
+				&& $lines[$i] =~ m!^ {0,3}#+\s+!
 				&& ($lineBeforeIsBlank || !$HashHeadingRequireBlankBefore))
 				{
 				NoteTextHeading(\$lines[$i], undef, undef, \@jumpList, $i, \%sectionIdExists);
 				$justDidHeadingOrHr = 1;
 				}
 			# Underlines -> hr or heading. Heading requires altering line before underline.
-			elsif ($i > 0 && $lines[$i] =~ m!^[=~-][=~-][=~-]([=~-]+)$!)
+			elsif ($i > 0
+				&& $lines[$i] =~ m!^ {0,3}[_\*=~-][_\*=~-][_\*=~-][_\*=~-]([_\*=~-]+)$!
+				&& !$lineBeforeIsBlank)
 				{
 				my $underline = $1;
 				if ($justDidHeadingOrHr == 0)   # a heading - put in anchor and add to jump list too
@@ -473,7 +501,7 @@ sub NoteTextHeading {
 	my $afterHeader    = '';
 	my $headerLevel    = 0;
 	# ### style heading, heading is on $lineR.
-	if ($$lineR =~ m!^(#.+)$!)
+	if ($$lineR =~ m!^ {0,3}(#.+)$!)
 		{
 		$isHashedHeader = 1;
 		$beforeHeader   = '';
@@ -486,7 +514,7 @@ sub NoteTextHeading {
 			{
 			$headerLevel = 1;
 			}
-		$rawHeader =~ s!^#+\s+!!;
+		$rawHeader =~ s!^ {0,3}#+\s+!!;
 		$rawHeader =~ s!\s*\#+$!!;
 
 		$rawHeader =~ s!\%!%25!g;
@@ -494,7 +522,7 @@ sub NoteTextHeading {
 		$headerProper = $rawHeader;
 		}
 	# Underlined heading, heading is on $lineBeforeR.
-	elsif ($$lineBeforeR ne '')
+	elsif (defined($underline) && $$lineBeforeR ne '')
 		#elsif ($$lineBeforeR =~ m!^(<tr id='R\d+'><td[^>]+></td><td>)(.*?)(</td></tr>)$!)
 		{
 		#$beforeHeader = $1;
@@ -560,27 +588,90 @@ sub GetTextJumperHeaderAndId {
 	$id =~ s!\s+$!!;
 	$id =~ s!\t+! !g;
 	my $jumperHeader = $id;
-	$id =~ s!\s+!_!g;
-	# File links can have &nbsp; Strip any leading ones, and convert the rest to _.
-	$id =~ s!^&nbsp;!!;
-	$id =~ s!&nbsp;!_!g;
-	$id =~ s!_+$!!;
-	# Quotes don't help either.
-	$id =~ s!['"]!!g;
-	# Remove unicode symbols from $id, especially the ones inserted by markdown above, to make
-	# it easier to type the headers in links.
-	# Eg 'server swarm.txt#TODO_List' for header '&#127895;TODO List'.
-	$id =~ s!\&#\d+;!!g;    # eg &#9755;
 
-	if ($id eq '' || defined($sectionIdExistsH->{$id}))
-		{
-		my $anchorNumber = @$jumpListA;
-		$id = "hdr_$anchorNumber";
-		}
-	$sectionIdExistsH->{$id} = 1;
-
+	$id = GFMSectionLink($id, 0);
 	return ($jumperHeader, $id);
+
+	# $id =~ s!\s+!_!g;
+	# # File links can have &nbsp; Strip any leading ones, and convert the rest to _.
+	# $id =~ s!^&nbsp;!!;
+	# $id =~ s!&nbsp;!_!g;
+	# $id =~ s!_+$!!;
+	# # Quotes don't help either.
+	# $id =~ s!['"]!!g;
+	# # Remove unicode symbols from $id, especially the ones inserted by markdown above, to make
+	# # it easier to type the headers in links.
+	# # Eg 'server swarm.txt#TODO_List' for header '&#127895;TODO List'.
+	# $id =~ s!\&#\d+;!!g;    # eg &#9755;
+
+	# if ($id eq '' || defined($sectionIdExistsH->{$id}))
+	# 	{
+	# 	my $anchorNumber = @$jumpListA;
+	# 	$id = "hdr_$anchorNumber";
+	# 	}
+	# $sectionIdExistsH->{$id} = 1;
 }
+
+{ ##### Section links
+my %Seen_slugs;
+
+sub InitSectionLinksSeen {
+	%Seen_slugs = ();
+}
+
+# Generate a GFM style unique id for heading text in a txt document.
+# If $mustExistAlready == 0, we are generating the id's.
+# If $mustExistAlready == 1, we are checking if arbitrary text is an id,
+# return the id if seen or '' otherwise.
+sub GFMSectionLink {
+	my ($heading_text, $mustExistAlready) = @_;
+
+	# 1. Strip out markdown inline elements first (bold, italics, code blocks)
+	my $clean_text = $heading_text;
+	$clean_text =~ s/\*\*|__//g;    # Strip bold syntax
+	$clean_text =~ s/\*|_//g;       # Strip italic syntax
+	$clean_text =~ s/`//g;          # Strip inline backtick code syntax
+	$clean_text =~ s/<[^>]*>//g;    # Strip inline HTML tags (like <kbd>)
+
+	# 2. Convert to lowercase
+	$clean_text = lc($clean_text);
+
+	# Remove &amp;.
+	$clean_text =~ s!\&amp;!!g;
+
+	# 3. Strip all characters that are NOT letters, numbers, spaces, hyphens, or underscores
+	# [^\p{L}\p{M}\p{N}\s\-_] handles alphanumeric global characters safely
+	$clean_text =~ s/[^\p{L}\p{M}\p{N}\s\-_]//g;
+
+	# 4. Replace spaces with single hyphens
+	$clean_text =~ s/\s+/-/g;
+
+	my $final_slug = $clean_text;
+	if (!$mustExistAlready)
+		{
+		# 5. Handle deduplication if the exact same slug already exists in this document
+		if (exists $Seen_slugs{$clean_text})
+			{
+			$Seen_slugs{$clean_text}++;
+			$final_slug = "$clean_text-" . ($Seen_slugs{$clean_text} - 1);
+			}
+		else
+			{
+			$Seen_slugs{$clean_text} = 1;
+			}
+		}
+	else
+		{
+		if (!(exists $Seen_slugs{$clean_text}))
+			{
+			$final_slug = '';
+			}
+		}
+
+	# Return the rendered section link.
+	return ($final_slug);
+}
+}    ##### Section links
 
 sub GetPerlTOC {
 	my ($filePath, $toc_R) = @_;

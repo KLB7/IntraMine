@@ -35,7 +35,7 @@ sub new {
 	$self->{ES_INDEXNAME}     = $esIndexName;
 	$self->{ES_TEXTINDEXTYPE} = $esTextIndexType;
 	# $maxFileSizeKB <= 0 means no limit. See data/intramine_config.txt ELASTICSEARCH_MAXFILESIZE_KB
-	# (Limiting to at most the default 800 is strongly recommended.)
+	# (Limiting to at most the default 700 is strongly recommended.)
 	$self->{MAXFILESIZE_KB} = defined($maxFileSizeKB) ? $maxFileSizeKB : 0;
 
 	# Connect to cluster on this PC port 9200.
@@ -111,7 +111,8 @@ sub AddDocumentToIndex {
 
 	# Skip file if it's larger than max wanted size.
 	my $filesizeKB = $size / 1000;
-	if ($self->{MAXFILESIZE_KB} > 0 && $filesizeKB > $self->{MAXFILESIZE_KB})
+	if (   $self->{MAXFILESIZE_KB} > 0
+		&& $filesizeKB > $self->{MAXFILESIZE_KB})
 		{
 		# Early return, skip file because it's too big and would slow down searching.
 		return ($result);

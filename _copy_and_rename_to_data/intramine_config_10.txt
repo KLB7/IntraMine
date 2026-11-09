@@ -1,0 +1,7 @@
+# "Raw" HTML by default in IntraMine's Viewer and Glosser requires a '!' at the
+# beginning of a line that starts a raw HTML block. The setting for that is
+# REQUIRE_BANG_TO_START_HTML. Setting it to 0 will make IntraMine's
+# raw HTML handling compliant with GFM, and
+# raw HTML tags such as <div> will be recognized when placed flush left.
+
+REQUIRE_BANG_TO_START_HTML	1

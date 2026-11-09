@@ -48,7 +48,7 @@ sub LoadConfigValues {
 	# $ScriptFullDirTS to compensate for the calling program being down
 	# an extra level. Or maybe two levels in '.../mine/test/unicode test/, so we just keep
 	# popping and checking until we find '.../mine/data/intramine_config.txt'.
-	while (!(-f $configFilePath))
+	while (FileOrDirExistsWide($configFilePath) != 1)
 		{
 		if ($ScriptFullDirTS !~ m![^/]/$!)
 			{
@@ -58,7 +58,7 @@ sub LoadConfigValues {
 		$configFilePath = $ScriptFullDirTS . "data/$configFileName";
 		}
 
-	if (-f $configFilePath)
+	if (FileOrDirExistsWide($configFilePath) == 1)
 		{
 		my $numConfigEntries =
 			LoadKeyMultiTabValueHashFromFile(\%ConfigValues, $configFilePath, "", 1);
@@ -82,7 +82,7 @@ sub LoadConfigValues {
 	if ($extraConfigName ne '')
 		{
 		my $serverConfigPath = $ScriptFullDirTS . "data/$extraConfigName" . '_config.txt';
-		if (-f $serverConfigPath)
+		if (FileOrDirExistsWide($serverConfigPath) == 1)
 			{
 			my $numConfigEntries =
 				LoadKeyMultiTabValueHashFromFile(\%ConfigValues, $serverConfigPath, "", 1);
@@ -94,7 +94,7 @@ sub LoadConfigValues {
 	if ($extraConfigName2 ne '')
 		{
 		my $serverConfigPath = $ScriptFullDirTS . "data/$extraConfigName2" . '_config.txt';
-		if (-f $serverConfigPath)
+		if (FileOrDirExistsWide($serverConfigPath) == 1)
 			{
 			my $numConfigEntries =
 				LoadKeyMultiTabValueHashFromFile(\%ConfigValues, $serverConfigPath, "", 1);

@@ -30,16 +30,16 @@ my %LastDirForFullDirPath;    # $LastDirForFullDirPath{'c:/proj1/docs'} = 'docs'
 
 sub InitLiteFullPathList {
 	my ($filePath) = @_;
-	%FullPathsForFileName = ();
+	%FullPathsForFileName         = ();
 	%FullDirectoryPathsForDirName = ();
-	%LastDirForFullDirPath = ();
-	
+	%LastDirForFullDirPath        = ();
+
 	my %fileNameForFullPath;
-	my $pathCount  = InitFullPathList($filePath, \%fileNameForFullPath);
+	my $pathCount = InitFullPathList($filePath, \%fileNameForFullPath);
 	BuildFullPathsForFileName(\%fileNameForFullPath);
 	LoadIncrementalDirectoryFinderLists($filePath, \%fileNameForFullPath);
-	
-	return($pathCount);
+
+	return ($pathCount);
 }
 
 sub FullPathInContext {
@@ -66,7 +66,7 @@ sub FullDirectoryPathLite {
 		$linkSpecifier =~ s!^/!!;
 		}
 	$linkSpecifier =~ s!/$!!;
-	
+
 	# Pull last dir from a $linkSpecifier:
 	my $bottomDir    = '';
 	my $lastSlashPos = rindex($linkSpecifier, "/");
@@ -99,8 +99,7 @@ sub FullDirectoryPathLite {
 		# 2., 3.
 		# First check for a full path that matches $linkSpecifier fully, preferring
 		# some match on the left between full path and context directory.
-		if (($bestPath = ExactDirectoryPathInContext($linkSpecifier, $contextDir, \@paths)) ne
-			""
+		if (   ($bestPath = ExactDirectoryPathInContext($linkSpecifier, $contextDir, \@paths)) ne ""
 			|| ($bestPath = ExactDirectoryPathNoContext($linkSpecifier, \@paths)) ne "")
 			{
 			$result = $bestPath;
@@ -131,22 +130,22 @@ sub FullDirectoryPathLite {
 						$linkSpecifier, $contextDir, \@paths, \@partialPathParts
 					)
 				) ne ""
-				|| ($bestPath = RelaxedDirectoryPathNoContext(\@paths, \@partialPathParts)) ne
-				""
+				|| ($bestPath = RelaxedDirectoryPathNoContext(\@paths, \@partialPathParts)) ne ""
 				)
 				{
 				$result = $bestPath;
 				}
 			}
 		}    # directory name is associated with at least one known full path
-	
-	return($result);
+
+	return ($result);
 }
 
 # Load %FileNameForFullPath.
 # Eg $FileNameForFullPath{C:/dir1/dir2/dir3/file.txt} = 'file.txt';
 sub InitFullPathList {
-	my ($filePath, $fileNameForFullPathH) = @_;    # typ. CVal('FILEWATCHERDIRECTORY') . CVal('FULL_PATH_LIST_NAME')
+	my ($filePath, $fileNameForFullPathH) =
+		@_;    # typ. CVal('FILEWATCHERDIRECTORY') . CVal('FULL_PATH_LIST_NAME')
 
 	my $pathCount = LC_LoadKeyTabValueHashFromFile($fileNameForFullPathH, $filePath,
 		"file names for full paths");
@@ -211,13 +210,14 @@ sub AddToDirectoryPaths {
 
 # Load additional fullpaths2.out etc to %FileNameForFullPath, create new partial path entries too.
 sub LoadIncrementalDirectoryFinderLists {
-	my ($filePath, $fileNameForFullPathH) = @_;    # typ. CVal('FILEWATCHERDIRECTORY') . CVal('FULL_PATH_LIST_NAME')
+	my ($filePath, $fileNameForFullPathH) =
+		@_;    # typ. CVal('FILEWATCHERDIRECTORY') . CVal('FULL_PATH_LIST_NAME')
 	$filePath =~ m!^(.+?)(\.\w+)$!;
 	my $base     = $1;
 	my $ext      = $2;
 	my $num      = 2;
 	my $fragPath = $base . $num . $ext;
-	while (-f $fragPath)
+	while (FileOrDirExistsWide($fragPath) == 1)
 		{
 		my %rawFileNameForFullPath;
 		my $pathCount = LC_LoadKeyTabValueHashFromFile(\%rawFileNameForFullPath, $fragPath,
@@ -231,7 +231,7 @@ sub LoadIncrementalDirectoryFinderLists {
 			while (my ($path, $fileName) = each %rawFileNameForFullPath)
 				{
 				if (!defined($fileNameForFullPathH->{$path}))
-				#if (!FullPathIsKnown($path))
+					#if (!FullPathIsKnown($path))
 					{
 					$newFileNameForFullPath{$path} = $rawFileNameForFullPath{$path};
 					}
@@ -257,7 +257,7 @@ sub LoadIncrementalDirectoryFinderLists {
 sub BestMatchingFullPath {
 	my ($linkSpecifier, $contextDir) = @_;
 	my $result = '';
-	
+
 	$linkSpecifier = lc($linkSpecifier);
 	$linkSpecifier =~ s!\\!/!g;
 
@@ -265,9 +265,9 @@ sub BestMatchingFullPath {
 		{
 		$linkSpecifier =~ s!^/!!;
 		}
-	
+
 	my $fileName = basename($linkSpecifier);
-	
+
 	if (defined($FullPathsForFileName{$fileName}))
 		{
 		my $allpaths = $FullPathsForFileName{$fileName};
@@ -314,9 +314,8 @@ sub BestMatchingFullPath {
 
 			if (
 				(
-					$bestPath = RelaxedPathInContext(
-						$linkSpecifier, $contextDir, \@paths, \@partialPathParts
-					)
+					$bestPath =
+					RelaxedPathInContext($linkSpecifier, $contextDir, \@paths, \@partialPathParts)
 				) ne ""
 				|| ($bestPath = RelaxedPathNoContext(\@paths, \@partialPathParts)) ne ""
 				)
@@ -325,7 +324,7 @@ sub BestMatchingFullPath {
 				}
 			}
 		}    # file name is associated with at least one known full path
-		
+
 	return ($result);
 }
 

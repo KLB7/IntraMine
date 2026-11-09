@@ -17,8 +17,8 @@ let lazyScroll = JD.debounce(scrollIndicator, 1); // was 500
 
 otherIndicatorElem.style.display = 'none';
 
-
-if (onMobile) // iPad only supported for now....
+function initializeIndicatorHandling() {
+	if (onMobile) // iPad only supported for now....
 	{
 	//console.log("WE ARE MOBILE.");
 	window.addEventListener("load", lazySetUpMobileIndicator);
@@ -46,6 +46,9 @@ else
 	hideIt("undo-button");
 	hideIt("redo-button");
 	}
+}
+
+initializeIndicatorHandling();
 
 // Mobile, mainly set indicatorM. "M" as in y = Mx + b.
 function setUpMobileIndicator() {
@@ -174,8 +177,116 @@ function recalculateIndicatorM() {
 			}
 		}
 
+	// TEST ONLY
+	//if (!usingCM)
+	//	{
+		arrowHeight = 0;
+	//	}
+
+
 	let usableTextHeight = textViewableHeight - arrowMultiplier * arrowHeight;
 	
+	if (mainScrolllHeight > usableTextHeight)
+		{
+		let indicatorHeight = usableTextHeight * (textViewableHeight/(mainScrolllHeight));
+
+		// Show the indicator only if thumb is too small to reflect actual page size.
+		if (indicatorHeight <= 20)
+			{
+			indicatorM =
+					(usableTextHeight - indicatorHeight) / (mainScrolllHeight - textViewableHeight);
+	
+			if (indicatorHeight < 2.0)
+				{
+				indicatorHeight = 2.0;
+				}
+
+			if (indicatorElem !== null)
+				{
+				indicatorElem.style.height = indicatorHeight + "px";
+				indicatorElem.style.right = "0.74%";
+				}
+			}
+		else
+			{
+			indicatorM = 0;
+			}
+		}
+	else
+		{
+		indicatorM = 0;
+		}
+}
+
+function xrecalculateIndicatorM() {
+	if (onMobile)
+		{
+		return;
+		}
+	
+	let rect = markerMainElement.getBoundingClientRect();
+	let yTop = rect.top;
+	let yBottom = rect.bottom;
+	let textViewableHeight = yBottom - yTop;
+	let viewWidth = rect.right - rect.left;
+	let mainScrolllHeight = 0;
+	let widthDifference = 0;
+	let heightDifference = 0;
+	let haveVerticalScroll = false;
+	let haveHorizontalScroll = false;
+	if (usingCM)
+		{
+		let scrollEl = myCodeMirror.getWrapperElement().querySelector('.CodeMirror-scroll');
+		mainScrolllHeight = scrollEl.scrollHeight;
+		widthDifference = myCodeMirror.getScrollerElement().offsetWidth - myCodeMirror.getScrollerElement().clientWidth;
+		//widthDifference = myCodeMirror.getWrapperElement().offsetWidth - myCodeMirror.getScrollerElement().clientWidth;
+		heightDifference = myCodeMirror.getWrapperElement().offsetHeight - myCodeMirror.getScrollerElement().clientHeight;
+		if (scrollEl.scrollHeight > scrollEl.clientHeight)
+			{
+			haveVerticalScroll = true;
+			}
+		if (scrollEl.scrollWidth > scrollEl.clientWidth)
+			{
+			haveHorizontalScroll = true;
+			}
+		}
+	else
+		{
+		mainScrolllHeight = markerMainElement.scrollHeight;
+		//widthDifference = viewWidth - markerMainElement.clientWidth;
+		heightDifference = textViewableHeight - markerMainElement.clientHeight;
+		//haveVerticalScroll = (widthDifference > 2) ? true : false;
+		haveVerticalScroll = mainScrolllHeight > markerMainElement.clientHeight;
+		widthDifference = haveVerticalScroll ? 18 : 0;
+		haveHorizontalScroll = (heightDifference > 2) ? true : false;
+		}
+	
+	let arrowMultiplier = 2;
+	if (typeof window.ontouchstart !== 'undefined')
+		{
+		arrowHeight = 2;
+		}
+	else
+		{
+		if (haveVerticalScroll)
+			{
+			if (widthDifference > 6.0 && widthDifference < 30.0)
+				{
+				arrowHeight = widthDifference;
+				}
+			if (haveHorizontalScroll)
+				{
+				arrowMultiplier = 3;
+				}
+			}
+		else
+			{
+			arrowHeight = 0;
+			}
+		}
+
+	let usableTextHeight = textViewableHeight - arrowMultiplier * arrowHeight;
+
 	if (mainScrolllHeight > usableTextHeight)
 		{
 		let indicatorHeight = usableTextHeight * (textViewableHeight/(mainScrolllHeight));
@@ -266,7 +377,13 @@ function scrollIndicator() {
 
 		let rect = markerMainElement.getBoundingClientRect();
 		let yTop = rect.top;
-		let newThumbTop = indicatorM * mainScrollY + yTop + arrowHeight;
+		// arrowHeight is no more in modern browser ffs.
+		let newThumbTop = indicatorM * mainScrollY + yTop;
+		// if (usingCM)
+		// 	{
+		// 	newThumbTop += 18;
+		// 	}
+		//let newThumbTop = indicatorM * mainScrollY + yTop + arrowHeight;
 		if (indicatorElem !== null)
 			{
 			indicatorElem.style.top = newThumbTop + "px";

@@ -9,6 +9,12 @@ Searching with IntraMine's Search page is I hope easy enough without long-winded
 **Language / Extension** is a dropdown allowing you to limit searches to one or more languages or extensions (though you can't mix the two).
 And finally, the **Sort by:** dropdown will affect all searches done on your particular Search page until you refresh it. You can change the sort after a search or before.
 
+Large files are not indexed
+===============================
+Files larger than 700 KB are not indexed for searching, that's the largest size Elasticsearch can handle without using up excessive time or memory.
+
+NOTE in particular standalone HTML files will typically not be indexed because of their large size. Thirty-seven of IntraMine's Documentation html files are larger than 700 KB for example, and can't be indexed. What's that mean in practice? If you have the orginal .txt source files of the standalone HTML selected for indexing then Search will show results from those files, and opening links to those .txt files from the Search page will show essentially the same view as opening the corresponding html file. So in practice nothing is lost.
+
 For more on Search see "Search.txt".
 
 ---

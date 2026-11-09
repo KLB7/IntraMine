@@ -63,7 +63,7 @@ function addAutoLinks() {
 			{
 			// Remove <sub> elements (they are put back below).
 			subReplacer = new StringReplacer();
-			visibleText = subReplacer.preserveMatches(visibleText, subRegex);
+			//visibleText = subReplacer.preserveMatches(visibleText, subRegex);
 
 			requestLinkMarkup(visibleText, firstVisibleLineNum, lastVisibleLineNum, rowIds);
 			}
@@ -128,8 +128,14 @@ async function requestLinkMarkupWithPort(visibleText, firstVisibleLineNum, lastV
 			if (text != 'nope')
 				{
 				// Restore <sub> elements.
-				text = subReplacer.restoreMatches(text);
+				//text = subReplacer.restoreMatches(text);
 				subReplacer = new StringReplacer(); // just to free memory
+
+				// // TEST ONLY
+				// if (text.indexOf('/__TOKEN_0__') > 0)
+				// 	{
+				// 	console.log("TOKZERO: |" + text + "|");
+				// 	}
 				let lines = text.split("\n");
 				let len = rowIds.length;
 				if (len > lines.length)
@@ -515,25 +521,37 @@ function trimToLineNumbersNotSeenYet(firstVisibleLineNum, lastVisibleLineNum) {
 // Diff markup handlers.
 function diffMarkerClicked(event) {
 	//console.log("Diff marker clicked.");
-	let tdElem = event.target;
-	showNonCMDiffDetails(tdElem); // showDiffDetails,js
+	if (typeof event.target !== 'undefined')
+		{
+		let tdElem = event.target;
+		showNonCMDiffDetails(tdElem); // showDiffDetails,js
+		}
 }
 
 function diffMarkerClickedShrunkRow(event) {
-	let tdElem = event.target;
-	showNonCMDiffDetailsShrunkRow(tdElem); // showDiffDetails,js
+	if (typeof event.target !== 'undefined')
+		{
+		let tdElem = event.target;
+		showNonCMDiffDetailsShrunkRow(tdElem); // showDiffDetails,js
+		}
 }
 
 function overDiffMarker(event) {
 	//console.log("Mouse over diff marker.");
-	let tdElem = event.target;
-	tdElem.style.backgroundColor = '#E0E0FF';
+	if (typeof event.target !== 'undefined')
+		{
+		let tdElem = event.target;
+		tdElem.style.backgroundColor = '#E0E0FF';
+		}
 }
 
 function outOfDiffMarker(event) {
 	//console.log("Mouse OUT of diff marker.");
-	let tdElem = event.target;
-	tdElem.style.backgroundColor = '#F7F7F7';
+	if (typeof event.target !== 'undefined')
+		{
+		let tdElem = event.target;
+		tdElem.style.backgroundColor = '#F7F7F7';
+		}
 }
 
 window.addEventListener("load", addScrollListenerAndSetMarkdown);

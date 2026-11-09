@@ -684,12 +684,24 @@ sub FormatHitResults {
 
 						my $pathWithSearchItems = $path . $searchItems . $hash;
 
-						# An innocent question, if you're reading this: why does the
-						# next line work, but the commented out line after it not work?
-						my $anchor =
+						my $anchor = '';
+						if ($path =~ m!\.html?$!i)
+							{
+							# We're asking the default browser to open the file without
+							# IntraMine, so search items won't be recognized.
+							my $pathWithoutSearch = $path . $hash;
+							$anchor =
+"<a href='' onclick = \"showHTML('$pathWithoutSearch'); return false;\" class='canopen' target='_blank'>$title</a>";
+							}
+						else
+							{
+							# An innocent question, if you're reading this: why does the
+							# next line work, but the commented out line after it not work?
+							$anchor =
 "<a href='' onclick = \"viewerOpenAnchor('$pathWithSearchItems'); return false;\" class='canopen' target='_blank'>$title</a>";
-						# 						my $anchor =
-						# "<a href='$pathWithSearchItems' onclick = \"viewerOpenAnchor(this.href); return false;\" class='canopen' target='_blank'>$title</a>";
+							# 						my $anchor =
+							# "<a href='$pathWithSearchItems' onclick = \"viewerOpenAnchor(this.href); return false;\" class='canopen' target='_blank'>$title</a>";
+							}
 
 
 						my $editAnchor = '';

@@ -27,10 +27,12 @@ Editing and Viewing documents.txt
 FLASH links.txt
 Go2.txt
 Gloss.txt
+GFM support in Gloss.txt
 Glossary popups.txt
 gloss2html.pl for standalone Gloss files.txt
 Math.txt
 Markdown enhancements.txt
+Mermaid diagrams.txt
 Themes.txt
 Indexing additional files.txt
 Installing new Perl modules.txt

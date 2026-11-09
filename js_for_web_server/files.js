@@ -68,7 +68,7 @@ function startFileTreeUp() {
 			}
 		}
 
-	initNewFileDialog();
+	//No longer needed: initNewFileDialog();
 }
 
 // Link clicked, respond by opening the file in IntraMine's Viewer or an editor, depending
@@ -116,7 +116,14 @@ function openTheFile(el, file) {
 			}
 		else
 			{
-			window.open(url, "_blank");
+			if (url.indexOf('.html') > 0)
+				{
+				showHTML(trimmedFile)
+				}
+			else
+				{
+				window.open(url, "_blank");
+				}
 			}
 		}
 }
@@ -565,6 +572,31 @@ function scrollFolderIntoView(leftList, ank) {
 		{
 		leftList.scrollTop = topPos;
 		}
+}
+
+// Call back to intramine_filetree.pl#ShowHTML(), which will ask Windows to open
+// the file path in "url" using the default browser via Win32::Process::Create.
+async function showHTML(url) {
+	try {
+		let theAction = 'http://' + theHost + ':' + ourSSListeningPort + '/?req=showhtml&path=' + url;
+		const response = await fetch(theAction);
+		if (response.ok)
+			{
+			let text = await response.text();
+			// Should be 'OK', bad news if it isn't but what can you do?
+			}
+		else
+			{
+			// We reached our target server, but it returned an error
+			//let e1 = document.getElementById(errorID);
+			//e1.innerHTML = '<p>Error, server status request failed!</p>';
+			}
+	}
+	catch {
+		// There was a connection error of some sort
+		//let e1 = document.getElementById(errorID);
+		//e1.innerHTML = '<p>Connection error while contacting main server!</p>';
+	}
 }
 
 // Not used.

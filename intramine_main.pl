@@ -736,7 +736,7 @@ sub LoadServerList {
 	my $count            = 0;
 	my $zombieCount      = 0;
 
-	if (-f $configFilePath)
+	if (FileOrDirExistsWide($configFilePath) == 1)
 		{
 		my $fileH = FileHandle->new("$configFilePath")
 			or die("No config file found at |$configFilePath|!\n");
@@ -3418,10 +3418,17 @@ sub GetResultFromFile {
 		my $ext = lc($1);
 		Output("for image: |$obj|\n");
 		my $filePath = $obj;
-		$filePath =~ s!^/!!;    # vs substr($obj, 1);
-								#Monitor("Image file path: |$filePath|\n");
+		$filePath =~ s!^/!!;           # vs substr($obj, 1);
+									   #Monitor("Image file path: |$filePath|\n");
+									   #$filePath =~ s!%25!%!g;
+		$filePath =~ s!__SPCE__! !g;
+		$filePath =~ s!%2B!+!gi;
+		my $raw_bytes = uri_unescape($filePath);
+		$filePath = decode('UTF-8', $raw_bytes);
 		my $gotIt = 0;
-		if (-f $filePath)
+
+		if (FileOrDirExistsWide($filePath) == 1)
+			#if (-f $filePath)
 			{
 			#Monitor("Got it!\n");
 			$gotIt     = 1;

@@ -254,6 +254,7 @@ if (XT === "COB" || XT === "CPY" || XT === "CBL")
 	}
 let cfg = new Object();
 cfg.lineNumbers = true;
+cfg.scrollbarStyle = "simple";
 cfg.viewportMargin = Infinity;
 cfg.lineWrapping = true;
 cfg.extraKeys = {

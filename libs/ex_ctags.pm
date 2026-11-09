@@ -39,7 +39,7 @@ sub InitExCtags {
 	$CTAGS_DIR =~ s!/$!!g;
 	$CTAGS_EXE = $CTAGS_DIR . '/ctags.exe';
 
-	if (!(-f $CTAGS_EXE))
+	if (FileOrDirExistsWide($CTAGS_EXE) != 1)
 		{
 		die(
 "ex_ctags.pm InitCtags error, terminating, could not find universal ctags.exe in |$CTAGS_DIR|! Did you set CTAGS_DIR in /data/intramine_config.txt?"

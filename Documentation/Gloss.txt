@@ -14,6 +14,8 @@ NOTE: "tricks" such as zero width spaces, fat asterisks ✱, and images are used
 
 Overview
 ========
+**Gloss supports almost all of Github Flavored Markdown**, certainly all the important features. For the details please see "GFM support in Gloss.txt".
+
 Gloss is a markdown variant that concentrates on: minimal, memorable markdown that looks good in the source text; automatic linking to files on your local and intranet storage (these are called FLASH links below); and glossary popups.
 
 **IntraMine applies Gloss automatically to .txt files. At present, there is no special extension for Gloss files.**
@@ -248,7 +250,7 @@ http://fletcher.github.io/MultiMarkdown-5/tables.html
 ---
 |             |          Grouping           ||
 First Header  | Second Header | Third Header |
- ------------ | :-----------: | -----------: |
+​ ------------ | :-----------: | -----------: |
 Content       |          ✱Long Cell✱        ||
 Content       |   ✱✱Cell✱✱    |         Cell |
 
@@ -256,7 +258,7 @@ New section   |     More      |         Data |
 And more      | With an escaped '\|'         ||  
 [Prototype table]
 ---
-(2019-03-23 20_28_28-Tables.png)
+2019-03-23 20_28_28-Tables.png
 
 Here's the same table in Gloss, as closely as possible:
 ​TABLE Prototype table
@@ -343,6 +345,21 @@ This could use a small example. So I'm going to cheat in the original text and u
 Gloss does ✱italic emphasis✱ and ✱✱bold emphasis✱✱ like this, and code as ✱!✱let x = 10;✱!✱.
 Gloss does *italic emphasis* and **bold emphasis** like this, and code as *!*let x = 10;*!*.
 
+To do strikethrough, surround the text with two tildes (two of ~) on each side. In words, do tildetildeThis is struck outtildetilde. And it looks like this with real tildes: ~~This is struck out~~.
+
+And for some fun, you can do a "progress" bar, although you can't update it dynamically. Use it to show per cent covered or progress towards a long-term goal, you'll think of something. It can be used just about anywhere, including table cells, and doesn't have to be at the start of a line. Here's an example:
+H​BAR(90, 100, 200px, 24px, green)
+The syntax is
+---
+H​BAR(value, maximum, length, height, bar color)
+Where value and maximum should be numbers with value <= maximum and maximum not zero, length and height should be valid CSS values for width and height of an HTML element, and bar color should be a CSS compatible color such as red or #808080. Note no quotes are wanted.
+---
+(I have used zero-width spaces just above to defeat processing.)
+
+And here's how it looks:
+HBAR(90, 100, 200px, 24px, green)
+
+
 Code blocks
 ------------
 Code blocks are supported only in .txt files. To see a code block rendered in HTML open the .txt file using IntraMine's Viewer, or convert a .txt file to HTML using the Glosser service (or gloss2html.pl) and open the result in your browser.
@@ -400,6 +417,11 @@ The first '>' can be preceded by any number of spaces or tabs, to allow you to m
 
 Block quotes will be displayed indented with a light background color extending to the right margin.
 
+**Tip**: to enter '>' at the start of several lines at once using IntraMine's Editor:
+1. Hold down the Alt key and drag straight down the very beginning of the lines you want to change
+2. Flashing cursors appear at the start of every line
+3. Type > and it's entered on all lines.
+
 Here's the source for a block quote, with nesting. A zero-width space at the start of each line defeats rendering, followed by a real space which is ignored, and a few extra inter-'>' spaces are sprinkled in:
 ​ >Strange spots in my eye,
 ​ >as I look up at the sky,
@@ -440,21 +462,44 @@ Here's an example (see the .txt for source) with other Gloss elements:
 
 Special characters
 ------------------
-Gloss makes certain words and strings stand out a bit. With slight exceptions for "=>", and "NOTE" they are emphasized wherever they occur. Here's the list:
-special.png
+Gloss makes certain words and strings stand out a bit. With slight exceptions for "=>", and "NOTE" they are converted wherever they occur. Here's the list:
+!<div>
+TODO<br>
+REMINDER<br>
+REMINDERS<br>
+NOTE (if followed by a non-word character such as a space)<br>
+BUG<br>
+BUGS<br>
+=> (either at the start of a line or preceded by space)<br>
+IDEA!<br>
+FIXED<br>
+DONE<br>
+WTF<br>
+:) (type a colon ":" followed by a right parenthesis ")", as you already guessed)<br>
+TIP<br>
+IMPORTANT<br>
+WARNING<br>
+CAUTION<br>
+</div>
+
 and here's how the Viewer displays them:
 TODO
 REMINDER
 REMINDERS
-NOTE (if followed by a non-word character such as a space)
+NOTE 
 BUG
 BUGS
-=> (that's "=>", either at the start of a line or preceded by space)
+=>
 IDEA!
 FIXED
 DONE
 WTF
-:) (type a colon ":" followed by a right parenthesis ")", as you already guessed)
+:)
+NOTE
+TIP
+IMPORTANT
+WARNING
+CAUTION
 
 And as a special bonus, if you put three or more of @ on a line by themselves you will get a "flourish" image that can serve as a section break. Like so:
 @@@@
@@ -466,6 +511,10 @@ For most .txt files, links will be put in for any file specifier that matches an
 Math typesetting
 ----------------
 IntraMine supports math typesetting of LaTeX notation by MathJax in the Viewer display of .txt and Markdown files, and standalone HTML generated by the Glosser service or the gloss2html.pl program. For the details see "Math.txt".
+
+Mermaid diagrams
+---------------------
+And IntraMine supports Mermaid diagrams, both the "<div>" and backticks approach. See "Mermaid diagrams.txt".
 
 Inline HTML
 ----------------
@@ -480,22 +529,26 @@ To put inline (raw) HTML in your .txt document and have IntraMine's Viewer (and 
 4. Put the final end tag flush left on a line by itself.
 
 Here's a contrived example:
-​!<div>
-<div>
-<hr>
-    </div>
-</div>
+​ <div>
+ <div>
+ <p>A bit of text.</p>
+ <hr>
+ <p>More text after the horizontal rule</p>
+     </div>
+ </div>
 which renders in the HTML version as
 !<div>
 <div>
+<p>A bit of text.</p>
 <hr>
+<p>More text after the horizontal rule</p>
     </div>
 </div>
 where you'll notice the first </div> end tag has been indented, that's important.
 
 As an incorrect example,
-​!<p><em>HELLO!</em></p>
-<p>WORLD!</p>
+​ !<p><em>HELLO!</em></p>
+ <p>WORLD!</p>
 will not display properly because the second, final </p> is not at the start of a line.
 
 Recognized block-level start tags:
@@ -614,23 +667,6 @@ A big example of a footnote
 ~~~~~~~~~~~~~
 Let's end with a more elaborate footnote that very briefly summarizes this document[^elGloss].
 
-
-What Gloss doesn't do
-========================
-Gloss is intended mainly for in-house documentation, and developer logs. So there are some things you might expect (by comparison with Markdown for example) that you won't find in Gloss.
-
-TABLE Gloss doesn't do these
-Item                 				Why
-~~strikethrough~~	I have never needed that, have you?
-Definition list		Gloss provides glossary popups instead. A definition is available wherever a term is used, by stopping the cursor over the term. If you do need one, use !<dl>...</dl> with those tags on lines by themselves (see "Inline HTML" above).
-Heading ID			Gloss links headings automatically: put the heading mentions in double quotes, for example "Overview".
-Alt text for images	Gloss pops up a view of the image when you put your cursor over the image name. If alt text is needed, you can type it before or after the image name.
-Task list			Task lists are everywhere. For example, IntraMine's ToDo page:)
----
-Gloss does do hashed headings, such as #### This is an h4 heading, but underlining with five or more of = or - or ~ just looks better in the original. Adding more and more characters to a line shouldn't make the resulting text smaller and smaller.
-
-And one last important thing omitted is the line as a unit of comprehension. In a formatted text document there are words and sentences and paragraphs as units of comprehension, but arguably not lines. In Gloss when you press Enter you end a paragraph, not a line, and line wrap keeps all the text visible. As a nice side effect of this approach, Gloss requires absolutely no extra blank lines anywhere (except to separate footnote bodies).
-
 Gloss feature summary
 ======================
 Here's a table summarizing where various Gloss features can used. It's not complete, but it's a decent rough guide. As an example of a question not answered by the following table: can you put a block-quoted CODE block in a glossary entry? (Yes.)
@@ -669,13 +705,14 @@ emphasis			y	y	y	y	y	y	y	y	-	-	-	y	y
 special characters	y	y	y	y	y	y	y	y	-	-	-	y	y
 inline HTML			y	y	n	n	n	n	n	n	-	n	n	n	y
 MathJax				y	y	y	y	y	y	y	y	-	-	-	n	y
+Mermaid diagrams	y	y	y	y	y	y	n	n	-	-	-	n	y?
 
 † FLASH links in 3..8 and 12 must be in quotes and are limited to the containing folder or adjacent folder, unless a full path in quotes is used. See "FLASH links.txt#Limited links in standalone HTML, glossary popups, footnotes, and ToDo items".
 †† Go2 is not supported in standalone HTML, mainly because those files are independent of IntraMine.
 ('-' means not applicable, although sometimes that's a judgement call)
+"y?" for Mermaid diagrams in Markdown means it will probably work, but I haven't tested it.
 
-
-contents.html
+"contents.html"
 
 [^1]: A citation example. Note it's followed by a blank line to end the note.
 

@@ -416,6 +416,10 @@ async function addDiffScrollMarkers() {
 			arrowHeight = 0;
 			}
 		}
+
+	// arrowHeight is no more in modern browsers.
+	arrowHeight = 0;
+	
 	let usableTextHeight = textViewableHeight - arrowMultiplier * arrowHeight;
 	
 	for (let i = 0; i < diffLineNumbers.length; ++i)

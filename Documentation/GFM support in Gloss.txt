@@ -1,0 +1,367 @@
+GFM support in Gloss
+====================
+
+Github Flavored Markdown (GFM) is a Markdown variant that uses the **.md** extension. It's described in an exhaustive (10,601 lines) scholarly manner in https://github.github.com/gfm/, and in a more readable way at https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax.
+
+Gloss is IntraMine's Markdown variant that uses the **.txt** extension instead of .md. It supports almost all of GFM and adds features that allow you to produce documents that are easier to write and read, with a special focus on in-house documentation. There's an overview below, with more in "Gloss.txt".
+
+**Try an experiment**: take one of your .md files, save it as .txt, and then use IntraMine's Files page to find and open it. See for yourself if you can switch painlessly from GFM to Gloss.
+
+
+GFM feature support in Gloss
+===============================
+Entries in the left column link to sections below.
+TABLE GFM support in Gloss
+"GFM feature"							Gloss support (0..10)
+"Toothpick tables"						HBAR(100, 100, 200px, 12px, #30cc7e) 10
+"Reference links"						HBAR(90, 100, 200px, 12px, green) 9
+"Autolinks"								HBAR(80, 100, 200px, 12px, green) 8
+"Relative links"						HBAR(100, 100, 200px, 12px, green) 10
+"Emphasis" (including strikethrough)	HBAR(100, 100, 200px, 12px, green) 8
+"Alerts"								HBAR(100, 100, 200px, 12px, green) 10
+"MathJax" (block and inline)			HBAR(100, 100, 200px, 12px, green) 10
+"Mermaid diagrams"						HBAR(100, 100, 200px, 12px, green) 10
+"HTML blocks" 							HBAR(90, 100, 200px, 12px, green) 9
+"Table of contents"						HBAR(100, 100, 200px, 12px, green) 10 (auto generated)
+"Footnotes"								HBAR(100, 100, 200px, 12px, green) 10
+"Headings, ATX and Setext"				HBAR(100, 100, 200px, 12px, green) 10
+"Code blocks" (indented)				HBAR(100, 100, 200px, 12px, green) 10
+"Code fences"							HBAR(80, 100, 200px, 12px, green) 8
+"Block quotes"							HBAR(100, 100, 200px, 12px, green) 10
+"Lists"									HBAR(90, 100, 200px, 12px, green) 9
+"Thematic breaks" (hr, underlines)		HBAR(100, 100, 200px, 12px, green)10
+"Paragraphs"							HBAR(100, 100, 200px, 12px, green) 10 (different definition)
+"Section links"							HBAR(100, 100, 200px, 12px, green) 10 (and better approach)
+"Custom anchors"						HBAR(90, 100, 200px, 12px, green) 9
+"Character references"					HBAR(0, 100, 200px, 12px, green) 0 (shown verbatim)
+"Character escapes"						HBAR(10, 100, 200px, 12px, green) 1
+"Task lists"							HBAR(0, 100, 200px, 12px, green) 0 (really wanted?)
+(That's a simple Gloss table, and the "progress bars" are done with HBAR as described in "Gloss.txt#Emphasis".)
+
+
+NOTE zero-width spaces have been snuck in below to show source before rendering.
+
+Toothpick tables
+--------------------
+Also known as pipe tables or GFM tables.
+Escaping '|' is not supported. A table can include one blank line. For the details on the syntax, see "https://github.github.com/gfm/" under "Tables (extension)" (sorry but there is no direct link due to duplicated id's in the source). Writing a GFM toothpick table involves many toothpicks ('|'). For a simpler approach with Gloss that uses tabs to separate cells (as for example in the table just above), see "Gloss.txt#Tables".
+
+Source for a pipe table:
+​| Tables        | Are           | Cool  |
+| ------------- |:-------------:| -----:|
+| col 3 is      | right-aligned | $1600 |
+| col 2 is      | centered      |   $12 |
+| zebra stripes | are neat      |    $1 |
+
+Rendered:
+| Tables        | Are           | Cool  |
+| ------------- |:-------------:| -----:|
+| col 3 is      | right-aligned | $1600 |
+| col 2 is      | centered      |   $12 |
+| zebra stripes | are neat      |    $1 |
+
+Reference links
+----------------
+Definitions cannot extend over multiple lines. Only http(s) links are supported. For the details see "https://github.github.com/gfm/#link-reference-definitions".
+
+A couple of examples:
+---
+The source:
+!<div>
+[The Google][googlref] is a link to you guessed it.
+</div>
+rendered as:
+[The Google][googlref] is a link to you guessed it.
+
+And here's the reference definition:
+[googlref]: https://www.google.com "Google"
+---
+
+A more elaborate example with a link and a picture:
+---
+The source:
+!<div>
+A line with a link ref [Google Again] and an image ref ![9 line].
+</div>
+rendered as:
+A line with a link ref [Google Again] and an image ref ![9 line].
+
+The reference definitions for those:
+ [google again]: https://www.google.com "Google"
+   [9 linE]: https://picsum.photos/200 "Image title"
+---
+
+Autolinks
+-------------
+Angle brackets <> are optional, and ignored. Only http(s) links are supported. See "https://github.github.com/gfm/#autolinks".
+
+Inline link:
+Source:
+!<div>
+[I'm an inline-style link with title](https://www.google.com "Google's Homepage")
+</div>
+Rendered:
+[I'm an inline-style link with title](https://www.google.com "Google's Homepage")
+
+Reference-style image link:
+Source:
+!<div>
+![alt text][logo]<br>
+[logo]: https://github.com/adam-p/markdown-here/raw/master/src/common/images/icon48.png "Logo Title Text 2"
+</div>
+Rendered:
+![alt text][logo]
+with the definition for logo being
+[logo]: https://github.com/adam-p/markdown-here/raw/master/src/common/images/icon48.png "Logo Title Text 2"
+
+Relative links
+----------------
+In IntraMine's Viewer and Editor, relative links such as
+!<div>
+[Common subs](libs/common.pm),
+</div>
+rendering in IntraMine's Viewer as
+[Common subs](libs/common.pm),
+are supported for source and text files.
+
+In standalone HTML generated from .txt by the the Glosser service, you can link only three types of files in standalone:
+ - .html files in the same or adjacent folder
+ - local images in the same folder or a "Common" folder if you have one
+ - http(s) files.
+This is mainly because standalone HTML files are meant to be viewed without IntraMine, so display support must come entirely from your browser. And your browser doesn't render source or Markdown files very well all by itself.
+
+As an example of linking to a file in an adjacent folder,
+---
+!<div>
+[Install instructions](__START_HERE_INTRAMINE_INSTALLER/1 READ ME FIRST how to install IntraMine.html)
+</div>
+renders as
+[Install instructions](__START_HERE_INTRAMINE_INSTALLER/1 READ ME FIRST how to install IntraMine.html)
+---
+
+Gloss also provides FLASH links such as "Glossary popups.txt": with those, the mention of a file name gives you a link to your local copy. If you convert your .txt source to standalone HTML with the Glosser service, the link will be relative, working like the GFM link when you're in your master repository and taking you to the local copy if you're there.
+
+And Gloss also supports absolute links to Github such as [Searching](https://htmlpreview.github.io/?https://github.com/KLB7/IntraMine/blob/master/Documentation/Searching.html) which work anywhere, on Github or in your local copy, taking you to the Github master.
+
+
+Emphasis
+-----------------
+All simple cases work, but there's no subscript or superscript or underline. However you do get HBAR as seen in the table above. Details are at "Gloss.txt#Emphasis".
+
+Alerts
+---------
+Full support, and a bit more. You can actually use NOTE, TIP, IMPORTANT, WARNING, and CAUTION anywhere in your text and they will turn color (type just the capitals). Add block quote markers (>) at the beginnings of lines to more closely capture the appearance of GFM alerts, for example
+source:
+!<div>
+> [!IMPORTANT]<br>
+> Brush your teeth at least once a day.<br>
+
+> CAUTION<br>
+> But not more than ten times a day.<br>
+</div>
+rendered:
+> [!IMPORTANT]
+> Brush your teeth at least once a day.
+
+> CAUTION
+> But not more than ten times a day.
+
+You can also use IDEA!, FIXED, and a few others (see "Gloss.txt#Special characters").
+Wrapping the alert term in [!...] is optional, use ALERTWORD or [!ALERTWORD] as you prefer. Note the alert words are case sensitive and need to be in all caps.
+
+MathJax
+---------
+You must include at least one MathJax block in the main body text in order for MathJax to work in footnotes. Otherwise compliant, and inclusion of the MathJax library is automatic. For MathJax support in IntraMine and some examples, see "Math.txt" (and there's a trick there for including an invisible MathJax block in the main body).
+
+Mermaid diagrams
+------------------
+As with MathJax, you must include at least one Mermaid diagram in the main body in order for Mermaid diagrams to show in footnotes. Otherwise compliance is full and inclusion of the library is automatic. Mermaid diagrams are not currently available in glossary popups, if you want something close you'll need to use a footnote. To get started with Mermaid diagrams with examples, see "Mermaid diagrams.txt".
+
+HTML blocks
+-------------
+By default, Gloss requires an exclamation point ! at the beginning of the first line of an HTML block. This is optional, if you don't want to require the ! then open data/intramine_config10.txt and set REQUIRE_BANG_TO_START_HTML to 0. Otherwise near-full compliance. Note starting and ending tags for the block must be flush left, with no intervening matching end tag flush left. There's an example HTML block just above under "Autolinks". For GFM details, see "https://github.github.com/gfm/#html-blocks". For Gloss, see "Gloss.txt#Inline HTML".
+
+Table of contents
+---------------------
+The usual mechanism for table of contents is ignored. Instead, a table of contents is built automatically based on the headers in your document, and presented down the left side. This document has a table of contents.
+
+Footnotes
+---------
+Full support[^1]. And if you pause your cursor over a footnote reference you will see the full footnote come up in a "tooltip" window, without needing to click on the reference to visit the footnote body at bottom. See [GFM footnotes](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#footnotes) for the GFM version, and "Gloss.html#Footnotes and citations" for the Gloss version.
+
+Headings, ATX and Setext
+------------------------
+Fully supported, although if you put in a naked quote of some source code that has a hashtag # flush left you might confuse the parser into thinking it's a heading (put a space on the line before to fix that). If you want *all* flush left hashtags to start a heading, change HASH_HEADING_NEEDS_BLANK_BEFORE to 0 in data/intramine_config_6.txt and restart IntraMine. IntraMine's documentation uses the Setext (underline) approach, mainly because adding more and more hashtags shouldn't produce a heading that's smaller and smaller.
+
+Code blocks
+-----------------
+Full support.
+Source:
+​    let x = 42;
+​    console.log("x is currently |" + 42 + "|");
+Rendered:
+    let x = 42;
+    console.log("x is currently |" + 42 + "|");
+
+Code fences
+----------------
+Highlighting is generic, language specifiers (except for Mermaid) are ignored.
+Source:
+​```JavaScript (ignored)
+​let x = 42;
+​console.log("x is currently |" + 42 + "|");
+​```
+Rendered:
+```JavaScript (ignored)
+let x = 42;
+console.log("x is currently |" + 42 + "|");
+```
+
+Block quotes
+-------------
+Full support, from one indent (>) to six (>>>>>>).. The background is light green, to distinguish from code.
+Source:
+​>Press any key to continue.
+​>> Hello? Press a key please.
+Rendered:
+>Press any key to continue.
+>>Hello? Press a key please.
+
+Lists
+------
+Pretty much full support, ordered and bullet (although they can't be mixed - krikey, give your reader a break).
+
+Thematic breaks
+---------------
+Full support.
+
+Paragraphs
+-------------
+In GFM "You can create a new paragraph by leaving a blank line between lines of text." Gloss uses the modern standard definition of a paragraph: a paragraph ends with a single press of the Enter key, not two. Text in a paragraph is wrapped to fit the window. All modern text editors do that.
+
+Section links
+------------------
+If you want, you can use the GFM approach to section linking
+"To create a section link in GitHub Flavored Markdown (GFM), add a hash sign (#) followed by the lowercase title of your header, with spaces replaced by hyphens and special punctuation removed." - Google's AI Overview.
+
+I can't support the GFM approach, sorry, I starting programming for the Mac and rule one was don't make the user do it if the computer can do it. In Gloss you type the heading you want to go to and put it in quotes, verbatim (no hash tag either). All the needed rules for producing a working link are applied behind the scenes, as they should be. As an example, "Toothpick tables" will bounce you back up to that section. And you can link to headings in other files, such as "FLASH links.txt#Linking to other files".
+
+Custom anchors
+-----------------
+Near full support. For how to make them see "https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#custom-anchors".
+However in IntraMine you'll need to wrap your anchor in a <p> or <div> element with start and end of those flush left, like so:
+<p>
+<a name="my-custom-anchor-point"></a>
+</p>
+That's not turned into an anchor here because as mentioned above, by default Gloss requires an exclamation point ! at the beginning of the first line of an HTML block. Here's the same anchor entry with a ! and you'll notice it's gone invisible, it's just an anchor
+!<p>
+<a name="my-custom-anchor-point"></a>
+</p>
+but you'll find a working link to it at the bottom of this document.
+
+Character references
+--------------------
+Character references such as &nbsp; are shown just like that, verbatim. If you want an actual non-breaking space you'll need to paste in a real one or use one of the various approaches for typing them under Windows. For some, you can use "standard alt codes" such as Alt 0160 for a non-breaking space, as described in "https://geekboards.de/blogs/news/complete-alt-code-table-the-ultimate-2025-guide-to-special-characters". In general search for "type non-ASCII Unicode under Windows" and several approaches will come up.
+
+Character escapes
+-----------------
+Except in limited circumstances, using a backslash '\' to escape characters is not supported. As an example exception, you can use \: in a glossary definition, where a plain : indicates the separation between a term and its definition.
+
+Task lists
+----------
+Not supported. My feeling is that we all have a ToDo list app of some sort that we prefer. And IntraMine supplies a ToDo service ("ToDo.txt", enabled by default) if you want a simple Kanban-style approach.
+
+
+What you gain when you switch to Gloss
+=================================
+
+**Gloss** ("Gloss.html") is IntraMine's minimal memorable Markdown variant for your intranet which is tuned for creating in-house documentation, including development logs and the source for fully standalone HTML when you want wider distribution that's completely independent of IntraMine. Use Gloss in your .txt files, then view the HTML output with IntraMine's Viewer or after conversion to standalone HTML using the Glosser service. IntraMine's Editor supports some limited Gloss features (mainly auto table of contents, FLASH links, and glossary popups).
+
+If you're using some variant of Markdown to write in-house documentation, ranging from your own development log to onboarding and summaries for management, you can boost your own writing speed and reduce the complexity associated with actually reading your documents with Gloss. Save your files as .txt instead of .md to make use of the following.
+
+Glossary popups
+-----------------
+Glossary popups ("Glossary popups.html") mean you don't have to worry about using a term before it's defined, or interrupt the flow with an intrusive paragraph or long comment: hovering over a defined term shows the definition, complete with rich text, tables, images, and clickable links. They're available in all text and source files when using the Viewer or Editor, and in standalone HTML files generated by the Glosser service. Defined terms within a popup can themselves have secondary popups, allowing you to define a technical term in terms of other technical terms without having to repeat explanations. Glossary popups help your readers, and can also help you avoid writer's block by eliminating repetition.
+
+If you pause your cursor over glossary popups (note the dotted underline) you'll see an example popup. And if you drift your mouse into the resulting popup and pause over "FLASH links" you'll see a secondary popup. Popups can be moderately elaborate, for example the one supplied for Gloss.
+
+FLASH links
+----------------
+FLASH links ("FLASH Links.html") in IntraMine's Viewer and Editor are typically as simple as typing a file name such as main.go and it becomes the link you want: from a list of all full paths of interest to you, it's the main.go that's nearest to the file where you're typing. You can even link directly to a function, class, or heading, such as main.go#worker() or "IntraMine May 4 2024.txt#Installer stage tracking". Available for all indexed files when using the Viewer or Editor.
+
+In standalone HTML, FLASH links need to be in quotes and are limited to html files in the same folder, or an adjacent folder. If you supply a link to a txt file it will end up being a link to the html version. You'll spot many such links in this document (there's one at the start of the paragraph just above).
+
+Go2
+-----
+Go2 ("Go2.html") is simple enough that I'll explain it all here. In a file displayed with IntraMine's Viewer or Editor select a word or short phrase, and keep your cursor fairly still: a popup will appear in a second or so listing links to files that contain the word or phrase, defining instances listed first. The less common the word or phrase, the more useful the links will probably be. Only indexed files will be searched - those are the files contained in folders that are listed in data/search_directories.txt, which you will be asked to set when you install IntraMine. Use Go2 to visit a CSS selector mentioned in a JavaScript file, go to a function definition from a source or text file, basically go to just about anything from anywhere.
+
+Glosser
+-------
+The Glosser service ("Glosser.html") provides a quick way to convert .txt files that have been marked up with Gloss into standalone HTML documents. The results are self-contained HTML documents with extension .html, not MTH, and no support folder is needed. Almost all Gloss features (including glossary popups) are supported. The Glosser service will convert a single folder or file in each run.
+
+If you need to convert multiple folders or files all at once you can use the **gloss2html.pl** Perl program ("gloss2html.pl for standalone Gloss files.html"), a script that generates the same results as Glosser but can be called multiple times in a .bat script to convert your multiple files or folders. For example here's the contents of a batch file I use called intramine_docs_convert.bat that converts the documentation for IntraMine into html:
+===
+!<div>
+REM Convert Documentation and __START_HERE_INTRAMINE_INSTALLER instructions.<br>
+perl C:\perlprogs\IntraMine\gloss2html.pl "C:\perlprogs\IntraMine\Documentation" -i -h && perl C:\perlprogs\IntraMine\gloss2html.pl "C:\perlprogs\IntraMine\__START_HERE_INTRAMINE_INSTALLER\1 READ ME FIRST how to install IntraMine.txt" -i -h
+</div>
+===
+
+Image hovers
+------------
+Image hovers present images as links, and pausing your cursor over the link shows the image. Gloss offers the option of image hovers or inline images (where the image is fully shown in the body). In the Viewer, you can switch between "Hover Images" and "Inline Images" by clicking a button. In the Glosser service, a check box lets you pick which approach to use in the resulting HTML. (This documentation is generated using inline images rather than hover.)
+
+Automatic table of contents
+---------------------------
+The table of contents for most files is automatically generated from headers or function or class definitions. For .txt documents displayed with IntraMine's Viewer or Editor, or for standalone HTML generated from .txt by the Glosser service, you don't have to lift a finger to get a synchronized clickable table of contents that runs down the left side of your document. You're seeing an example over on the left.
+
+Line numbers
+-----------------
+Line numbers are present in .txt and source file displays when using the Viewer or Editor or converting .txt to HTML. Less of "third paragraph in the section on DB access", and more of "line 1137" when someone has a question or you want to leave yourself a quick breadcrumb. Line numbers work with links too, so you can have a direct link to line in a document such as "Glossary popups.txt#43". And in your development log or a document that isn't changing you can link to a line by putting it in quotes, such as "36". (Standalone HTML doesn't support line number links, because they're too risky. But if you use IntraMine's Viewer to take a look at the .txt version of this document you'll see "36" as a link.)
+
+Search hit highlights
+----------------------
+IntraMine has a Full Text Search service page that can search all of your local files of interest in a second. When you click on a link in the search results, the resulting display in IntraMine's Viewer shows your search hits highlighted in the text and down the scroll bar.
+
+Selection highlights
+-----------------------
+Select a word or short phrase, see it highlighted throughout the text and down the scroll bar. Works in the Viewer, Editor, and standalone HTML.
+
+Spell checking
+-----------------
+Available in IntraMine's Editor, you'll see the standard wavy red line under misspelled words. To add a word to the dictionary, hold down the Shift key and left-click on it.
+
+Simple tables
+----------------
+As an alternative to a "toothpick" table, here's the Gloss approach:
+ - type TABLE at the beginning of a line, optionally followed by a space and a caption
+ - put your column headings on the next line, separated by one or more tabs
+ - put your data on following lines separating columns with one or more tabs
+ - and the table ends when there's a line with no tabs.
+For examples see "Gloss.html#Tables". Or see the table above near the top.
+
+Better footnote support
+------------------------
+Footnotes are not only fully supported, the footnote pops up if you pause your cursor over a footnote reference link such as[^1]. Here's a citation [^2] for comparison. ("Gloss.txt#Footnotes and citations")
+
+Git diff markers
+------------------
+Git diff markers showing lines where a file differs from the last commit will be shown in all files under Git control, in IntraMine's Viewer and Editor. The markers appear down the left gutter and in the scroll bar. Clicking one in the gutter shows details. The "Hide diffs" button at top removes diff markers from the scroll bar for times when you want to focus on search hit or selection highlights.
+
+Custom CSS and JavaScript
+----------------------------
+You can add Custom CSS and JavaScript as well. They will apply to all .txt files displayed in IntraMine's Viewer and to standalone HTML created from .txt files by the Glosser service. See "Gloss.txt#Custom CSS and JavaScript".
+
+
+If you don't switch to Gloss for some documents
+===========================================
+
+If you prefer to stick to regular MultiMarkdown (.md) for some documents instead of switching to Gloss (.txt), IntraMine adds an automatically generated and synchronized table of contents, FLASH links, and glossary popups in both the source editor and HTML view, without touching your source. However, you might find that some minor GFM features are missing.
+
+As promised above in "Custom anchors", here's a link to the custom anchor named "my-custom-anchor-point" there: [Custom anchor](#my-custom-anchor-point).
+
+"contents.html"
+
+[^1]: this is a footnote. No need to click on a reference to it, you can just hover your mouse over the reference link.
+
+[^2]: citation references are not shown raised up but otherwise are the same as footnotes.

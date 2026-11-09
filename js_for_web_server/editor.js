@@ -366,6 +366,7 @@ setTextViewPosition("rule_above_editor", cmTextHolderName);
 
 let cfg = new Object();
 cfg.lineNumbers = true;
+cfg.scrollbarStyle = "simple";
 cfg.viewportMargin = Infinity;
 cfg.lineWrapping = true;
 //cfg.keyMap = "vim";
@@ -417,6 +418,9 @@ if (info)
 	CodeMirror.autoLoadMode(myCodeMirror, info.mode);
 	}
 	
+// To help with showing scroll bars.
+//myCodeMirror.refresh();
+
 window.addEventListener("load", function() {loadFileIntoCodeMirror(myCodeMirror, theEncodedPath, false);});
 
 
@@ -1348,6 +1352,9 @@ function scrollbarPxForLine(lineNumber) {
 			}
 		}
 
+	// arrowHeight is no more in modern browsers.
+	arrowHeight = 0;
+	
 	let usableTextHeight = textViewableHeight - arrowMultiplier * arrowHeight;
 	
 	let textHitY = myCodeMirror.heightAtLine(lineNumber);

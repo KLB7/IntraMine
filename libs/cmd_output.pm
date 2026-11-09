@@ -24,6 +24,7 @@ sub InitCmdOutput {
 	$CmdOutputPath = $cmdOutputPath;
 	MakeDirWide($CmdOutputPath);
 	DeleteFileWide($CmdOutputPath);
+	WriteTextFileWide($CmdOutputPath, " ");
 }
 
 sub WriteToOutput {

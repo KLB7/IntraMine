@@ -125,6 +125,7 @@ sub FullFile {
 <link rel="stylesheet" type="text/css" href="lib/codemirror.css" />
 <link rel="stylesheet" type="text/css" href="addon/dialog/dialog.css" />
 <link rel="stylesheet" type="text/css" href="addon/search/matchesonscrollbar.css" />
+<link rel="stylesheet" type="text/css" href="addon/scroll/simplescrollbars.css" />
 <link rel="stylesheet" type="text/css" media="screen" href="cm_edit.css" />
 <link rel="stylesheet" type="text/css" href="tooltip.css" />
 
@@ -277,6 +278,7 @@ _DIFF_SPECIFICS_POPUP_
 <script src="addon/dialog/dialog.js"></script>
 <script src="addon/search/searchcursor.js"></script>
 <script src="addon/search/search.js"></script>
+<script src="addon/scroll/simplescrollbars.js"></script>
 <script src="addon/scroll/annotatescrollbar.js"></script>
 <script src="addon/search/matchesonscrollbar.js"></script>
 <script src="addon/search/match-highlighter.js"></script>
@@ -302,7 +304,16 @@ _DIFF_SPECIFICS_POPUP_
 <script src="cmToggle.js" ></script>
 <script src="indicator.js" ></script>
 <script src="cmMobile.js" ></script>
-
+<script>
+	// Call fn when ready.
+	function ready(fn) {
+	  if (document.readyState != 'loading'){
+	    fn();
+	  } else {
+	    document.addEventListener('DOMContentLoaded', fn);
+	  }
+	}
+</script>
 <script src="diff_match_patch_uncompressed.js" ></script>
 <script src="restore_edits.js" ></script>
 <script src="cmScrollTOC.js" ></script>
@@ -851,6 +862,12 @@ m!^(CON|PRN|AUX|NUL|COM0|COM1|COM2|COM3|COM4|COM5|COM6|COM7|COM8|COM9|LPT0|LPT1|
 
 sub SaveAs {
 	my ($obj, $formH, $peeraddress) = @_;
+
+	if (defined($formH->{'doNewFile'}))
+		{
+		return (NewFile($obj, $formH, $peeraddress));
+		}
+
 	my $status = 'OK';
 
 	ReportActivity($SHORTNAME);
@@ -960,7 +977,12 @@ sub SaveAsFilePicker {
 	<div id='dirpicker'>
 		<div id="scrollAdjustedHeightDirPicker">
 			<div id="fileTreeNew">
-				<select id="driveselector_3" name="drive selector" onchange="driveChangedNew('scrollDriveListNew', this.value);">
+				<!-- TEST ONLY -->
+				<div id="newFolderHolder">
+				<input type="button" value="New folder..." id="newFolderButton" onclick="alert('hello'); return(false);" />
+				</div>
+				
+				<select id="driveselector_3" name="drive selector" onchange="saveAsDriveChangedNew('scrollDriveListNew', this.value);">
 				  _DRIVESELECTOROPTIONS_
 				</select>
 				<div id='scrollDriveListNew'>placeholder for drive list
@@ -971,8 +993,8 @@ sub SaveAsFilePicker {
 		<div id="newFileDiv">File name: <input type="text" id="newFileName" name="newFileName" required minlength="3"></div>
 	</div>
 	<div id="okCancelHolder">
-		<input type="button" id="dirOkButton" value="OK" onclick="setFullPathFromPicker(); return false;" />
-		<input type="button" id="dirCancelButton" value="Cancel" onclick="hideNewFilePicker(); return false;" />
+		<input type="button" id="dirOkButton" value="OK" onclick="setSaveAsFullPathFromPicker(); return false;" />
+		<input type="button" id="dirCancelButton" value="Cancel" onclick="saveAsHideNewFilePicker(); return false;" />
 	</div>
 	<input type="hidden" id="newFullPathField" name="newFullPathField" />
 </div>
@@ -1481,6 +1503,11 @@ sub NewFile {
 	my $path = (defined($formH->{'path'})) ? $formH->{'path'} : '';
 	if ($path eq '')
 		{
+		$path = (defined($formH->{'file'})) ? $formH->{'file'} : '';
+		}
+
+	if ($path eq '')
+		{
 		return ('nopath');
 		}
 	my $fileName   = FileNameFromPath($path);
@@ -1507,5 +1534,5 @@ sub NewFile {
 		return ('error');
 		}
 
-	return ('ok');
+	return ('OK');
 }

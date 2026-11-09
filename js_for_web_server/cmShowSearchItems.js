@@ -135,6 +135,10 @@ function addInitialCmScrollMarkers(scrollHitClassName) {
 			arrowHeight = 0;
 			}
 		}
+
+	// Arrows are gone.
+	arrowHeight = 0;
+	
 	let usableTextHeight = textViewableHeight - arrowMultiplier * arrowHeight;
 
 	for (let i = 0; i < markerArray.length; ++i)

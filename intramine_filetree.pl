@@ -28,6 +28,7 @@ use common;
 use swarmserver;
 use win_wide_filepaths;
 use ext;    # for ext.pm#IsTextOrImageExtensionNoPeriod() and ext.pm#IsImageExtensionNoPeriod()
+use open_using_default_handler;
 
 binmode(STDOUT, ":encoding(UTF-8)");
 Win32::SetConsoleCP(65001);
@@ -69,9 +70,10 @@ StartNewLog($kLOGMESSAGES, $kDISPLAYMESSAGES);
 Output("Starting $SHORTNAME on port $port_listen\n\n");
 
 my %RequestAction;
-$RequestAction{'req|main'} = \&FileTreePage;       # req=main
-$RequestAction{'dir'}      = \&GetDirsAndFiles;    # $formH->{'dir'} is directory path
-$RequestAction{'req|new'}  = \&NewFile;            # req=new, $formH->{'path'} holds new path
+$RequestAction{'req|main'}     = \&FileTreePage;       # req=main
+$RequestAction{'dir'}          = \&GetDirsAndFiles;    # $formH->{'dir'} is directory path
+$RequestAction{'req|new'}      = \&NewFile;            # req=new, $formH->{'path'} holds new path
+$RequestAction{'req|showhtml'} = \&ShowHTML;           # Ask a browser to open HTML files
 
 # Over to swarmserver.pm.
 MainLoop(\%RequestAction);
@@ -172,6 +174,7 @@ let initialDirectoryPath = '_INITIALDIR_';
 <script src="newFileButton.js"></script>
 <script src="files.js"></script>
 <script src="reportActivity.js" ></script>
+<script src="horrible.js" ></script>
 <script>
 window.addEventListener("load", reportActivity);
 </script>
@@ -649,7 +652,6 @@ sub TextDocxPdfLine {
 	my $fileName = &HTML::Entities::encode($file);
 
 	my $result = '';
-	# No editing if config says no, or it's pdf or docx on a remote PC.
 	if (!$allowEditing || ($clientIsRemote && $ext =~ m!^(docx|pdf)!i))
 		{
 		$result .=
@@ -724,6 +726,17 @@ FINIS
 	my $driveSelectorOptions = DriveSelectorOptions();
 	$theSource =~ s!_DRIVESELECTOROPTIONS_!$driveSelectorOptions!g;
 	return $theSource;
+}
+
+sub ShowHTML {
+	my ($obj, $formH, $peeraddress) = @_;
+	my $path = (defined($formH->{'path'})) ? $formH->{'path'} : '';
+	if ($path eq '')
+		{
+		return ('nopath');
+		}
+
+	return (OpenUsingDefaultHandler($path));
 }
 
 # Returns ok, noname, badname, badchar, exists, error (latter if system trouble).

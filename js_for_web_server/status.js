@@ -10,6 +10,8 @@ window.addEventListener("load", doResize);
 window.addEventListener("resize", doResize);
 
 let normalStatusRefreshMsecs = statusRefreshMilliseconds;
+let doingFastCheck = false;
+
 
 // Sort order for page and background tables. Port is column 2.
 let pageSortColumn = 2;
@@ -170,9 +172,13 @@ async function refreshServerStatus() {
 			e1.innerHTML = text;
 			// Check more often if any server status is 'STARTING UP'
 			// (This rarely happens, most services start very quickly.)
-			if (text.indexOf('STARTING UP') > 0)
+			if (text.indexOf('STARTING UP') > 0 || text.indexOf('NOT RESPONDING') > 0)
 				{
-				statusRefreshMilliseconds = 1000;
+				if (!doingFastCheck)
+					{
+					doingFastCheck = true;
+					refreshServerStatusQuicklyAFewTimes();
+					}
 				}
 			// Re-sort page and background server tables after refresh.
 			sortTable(pageServerTableId, pageSortColumn);
@@ -196,6 +202,30 @@ async function refreshServerStatus() {
 		let e1 = document.getElementById(errorID);
 		e1.innerHTML = '<p>Connection error while contacting main server! Please restart IntraMine.</p>';
 	}
+}
+
+async function refreshServerStatusQuicklyAFewTimes() {
+	if (!doingFastCheck)
+		{
+		return;
+		}
+	let fastCountLimit = 5;
+	let fastCountMilliseconds = 500;
+	let fastCounter = 0;
+
+	while (++fastCounter <= fastCountLimit)
+		{
+		try {
+			await refreshServerStatus();
+			await sleepForMs(fastCountMilliseconds);
+			}
+		catch(error) {
+			doingFastCheck = false;
+			return;
+			}
+		}
+	
+	doingFastCheck = false;
 }
 
 // Add Start/Stop/Restart buttons, to "Page" (non-background) servers.
@@ -572,4 +602,7 @@ async function restartIntraMine() {
 }
 
 ready(loadAddServerForm);
-ready(refreshStatus);
+function delayedRefreshStatus() {
+	setTimeout(refreshStatus, 500);
+}
+ready(delayedRefreshStatus);

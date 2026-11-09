@@ -1,0 +1,194 @@
+Mermaid diagrams
+================
+
+IntraMine uses Mermaid for diagrams
+===================================
+Intramine uses mermaid.js, specifically
+---
+'<script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs";mermaid.initialize({ startOnLoad: true });</script>'
+---
+for the display of Mermaid diagrams.
+
+You can find out more about Mermaid diagrams at
+https://mermaid.ai/
+
+Where you can display them
+==========================
+Mermaid diagrams are displayed by IntraMine's Viewer service when viewing .txt files, and in standalone HTML files as created by the Glosser service from .txt files. They can be used in both main body text and footnote text (and they show up in the popups that appear when you pause your cursor over a footnote reference). Alas, they are not supported in glossary entries. Maybe some day.
+
+Syntax
+===============
+To put in a Mermaid diagram you can use raw HTML or backticks with the same results.
+
+The raw HTML approach
+----------------------
+By default IntraMine requires an exclamation point ! at the beginning of a raw HTML chunk. If you would prefer not to need that, open data/intramine_config10.txt and change the value of REQUIRE_BANG_TO_START_HTML from 1 to 0, and restart IntraMine.
+
+Open with <div class="mermaid"> flush left on a line by itself, follow on subsequent lines with the source for your diagram, and finish with </div> on a line by itself.
+
+Examples:
+(NOTE there's a **zero-width space** before !<div or <div on the first lines below to disable processing here, your opening !<div or <div should be flush left)
+
+If REQUIRE_BANG_TO_START_HTML is 1 (the default)
+===
+​!<div class="mermaid">
+Your diagram here
+</div>
+===
+
+If you have set REQUIRE_BANG_TO_START_HTML to 0:
+===
+​<div class="mermaid">
+Your diagram here
+</div>
+===
+
+The backticks approach
+----------------------
+!<div>
+<p>Open with ```mermaid on a line by itself (exactly three backticks followed immediately by mermaid). Then follow on subsequent lines with your diagram source, and finish with three backticks ``` on a line by themselves.</p>
+<hr>
+<p>```mermaid</p>
+<p>Your diagram here</p>
+<p>```</p>
+<hr>
+</div>
+
+
+Not quite standalone HTML
+===========================
+If a Mermaid diagram is included in the HTML version of a file created with the Glosser service or the gloss2html.pl Perl program from a .txt file, the resulting .html document *won't* be quite "standalone" because web access will be needed to load the Mermaid library.
+
+Some Mermaid diagram examples
+=============================
+Open this file with an editor to view the Mermaid diagram source for the following examples.
+
+Here's a footnote[^1] with a mermaid diagram. Stop your cursor over the [1] to view the footnote, with Gloss there's no need to click it, be dragged down to the bottom of the document, and click again to come back up (but you can if you want).
+
+And another footnote[^2] here.
+
+Main text examples follow.
+
+```mermaid
+flowchart TD
+    A[Start] --> B{Decision}
+    B -->|Yes| C[Do it]
+    B -->|No| D[Skip]
+    C --> E[Done]
+    D --> E
+```
+
+```mermaid
+graph LR
+    A[Start] --> B{Is it raining?}
+    B -- Yes --> C[Take an umbrella]
+    B -- No --> D[Enjoy your walk]
+    C --> E[End]
+    D --> E
+```
+
+!<div class="mermaid">
+sequenceDiagram
+    autonumber
+    actor User as Web User
+    participant App as Web Application
+    participant DB as Core Database
+
+    User->>App: POST /login (username, password)
+    activate App
+    App->>DB: Query user credentials
+    activate DB
+    DB-->>App: Return user record / hash
+    deactivate DB
+
+    alt Credentials are valid
+        App-->>User: 200 OK (JWT Token)
+    else Invalid credentials
+        App-->>User: 401 Unauthorized
+    end
+    deactivate App
+</div>
+
+```mermaid
+erDiagram
+    CUSTOMER ||--o{ ORDER : places
+    ORDER ||--|{ LINE-ITEM : contains
+    CUSTOMER {
+        string name
+        string email
+        string phone
+    }
+    ORDER {
+        int orderNumber
+        string deliveryAddress
+    }
+```
+
+```mermaid
+stateDiagram-v2
+    [*] --> Idle
+    Idle --> Processing : User submits form
+    Processing --> Success : Request succeeds
+    Processing --> Error : Request fails
+    Error --> Idle : Retry
+    Success --> [*]
+```
+
+```mermaid
+mindmap
+  root((Project Launch))
+    Marketing
+      Social Media
+      Email Campaign
+      Press Release
+    Development
+      Frontend UI
+      Backend API
+      Database Setup
+    Design
+      Logo & Branding
+      Wireframes
+```
+
+
+[^1]: a couple of Mermaid diagrams in a footnote.
+```mermaid
+flowchart LR
+    A[Start] --> B{Decision}
+    B -->|Yes| C[Do it]
+    B -->|No| D[Skip]
+    C --> E[Done]
+    D --> E
+```
+ 
+!<div class="mermaid">
+flowchart TD
+    A[Start] --> B{Decision}
+    B -->|Yes| C[Do it]
+    B -->|No| D[Skip]
+    C --> E[Done]
+    D --> E
+</div>
+
+[^2]: A sequence diagram in a footnote.
+!<div class="mermaid">
+sequenceDiagram
+    autonumber
+    actor User as Web User
+    participant App as Web Application
+    participant DB as Core Database
+
+    User->>App: POST /login (username, password)
+    activate App
+    App->>DB: Query user credentials
+    activate DB
+    DB-->>App: Return user record / hash
+    deactivate DB
+
+    alt Credentials are valid
+        App-->>User: 200 OK (JWT Token)
+    else Invalid credentials
+        App-->>User: 401 Unauthorized
+    end
+    deactivate App
+</div>

@@ -82,6 +82,7 @@ async function checkAndHandleRestart()
 		// There was a connection error of some sort
 		console.clear();
 		showOurServiceIsDown();
+		console.log("checkAndHandleRestart error, action |" + isRunningAction + "|, error |" + error + "|");
 		}
 
 	}

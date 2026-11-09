@@ -113,7 +113,12 @@ sub WideString {
 # This is used commonly in IntraMine, as a replacement for "if (-f $path)".
 # See eg intramine_filewatcher.pl#FileShouldBeIndexed().
 sub FileOrDirExistsWide {
-	my ($filePathOrDir)  = @_;
+	my ($filePathOrDir) = @_;
+	if (!defined($filePathOrDir))
+		{
+		carp("file path is not defined!\n");
+		}
+
 	my $filePathOrDirWin = encode("UTF-16LE", "$filePathOrDir\0");
 	my $uAttrs           = Win32API::File::GetFileAttributesW($filePathOrDirWin);
 	my $result           = 0;
@@ -372,6 +377,10 @@ sub WriteTextFileWide {
 # NOTE "use utf8;" should be used in your program.
 sub WriteUTF8FileWide {
 	my ($filePath, $contents) = @_;
+	if (!defined($filePath))
+		{
+		carp("file path is not defined!\n");
+		}
 	my $filePathWin = encode("UTF-16LE", "$filePath\0");
 
 	my $F = Win32API::File::CreateFileW($filePathWin, Win32API::File::GENERIC_WRITE, 0, [],
@@ -418,7 +427,6 @@ sub WriteUTF8FileWide {
 # 1 == OK
 # 0 == failure
 # See eg intramine_todolist.pl#PutData().
-# NOTE "use utf8;" should NOT be used in your program.
 sub WriteBinFileWide {
 	my ($filePath, $contents) = @_;
 	my $filePathWin = encode("UTF-16LE", "$filePath\0");
@@ -1034,7 +1042,7 @@ sub ReadTextFileWide {
 	my $fh;
 	if (!open($fh, '<', $filePath))
 		{
-		print("READ ERROR, could not open |$filePath| for reading!\n");
+		print("ReadTextFileWide READ ERROR, could not open |$filePath| for reading!\n");
 		return (undef);
 		}
 

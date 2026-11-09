@@ -28,9 +28,11 @@
 	max-width: 100%;
 }
 
+/*  temp out
 #scrollTextRightOfContents, #scrollText {
 	scrollbar-color: #C0C0C0 white;
 }
+	*/
 
 /* Footnotes */
 .footDiv {

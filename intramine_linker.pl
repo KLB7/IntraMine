@@ -65,6 +65,7 @@ use ext;    # for ext.pm#IsTextExtensionNoPeriod() etc.
 use intramine_glossary;
 use intramine_spellcheck;
 use elasticsearch_find_def;
+use preserve_sups;
 
 Encode::Guess->add_suspects(qw/iso-8859-1/);
 
@@ -675,7 +676,7 @@ sub EvaluateLinkCandidates {
 	# \.(\w\w?\w?\w?\w?\w?\w?)([#:][\w:~-]+)? : unquoted file specifier, must have ext
 	# ((https?://([^\s)<\"](?\!ttp:))+)) : web link
 	while ($strippedLine =~
-m!((\[([^\]]+)]\((https?://[^)]+)\))|(_LB_.+?_RB__LP_.+?_RP_)|(\"([^"]+)\.\w+([#:][^"]+)?\")|(\'([^']+)\.\w+([#:][^']+)?\')|(\"[^"]+\")|(\'[^']+\')|\.(\w\w?\w?\w?\w?\w?\w?)([#:][\w:~-]+)?|((https?://([^\s)<\"](?\!ttp:))+)))!g
+m!((\[([^\]]+)]\(([^)]+)\))|(_LB_.+?_RB__LP_.+?_RP_)|(\"([^"]+)\.\w+([#:][^"]+)?\")|(\'([^']+)\.\w+([#:][^']+)?\')|(\"[^"]+\")|(\'[^']+\')|\.(\w\w?\w?\w?\w?\w?\w?)([#:][\w:~-]+)?|((https?://([^\s)<\"](?\!ttp:))+)))!g
 		)
 		{
 		my $startPos = $-[0];    # this does include the '.', beginning of entire match
@@ -684,9 +685,10 @@ m!((\[([^\]]+)]\((https?://[^)]+)\))|(_LB_.+?_RB__LP_.+?_RP_)|(\"([^"]+)\.\w+([#
 			$1;    # double-quoted chunk, or extension (plus any anchor), or url or [text](href)
 		my $haveTextHref     = (index($captured, '_LB_') == 0);
 		my $textHref         = ($haveTextHref) ? $captured : '';
-		my $haveMarkdownLink = (defined($3))   ? 1         : 0;    # [...](http...)
-		my $doMarkdownLink =
-			($haveMarkdownLink && $haveRefToText);    # otherwise do just the http link part
+		my $haveMarkdownLink = (defined($3))   ? 1         : 0;    # [...](link...)
+		my $doMarkdownLink   = $haveMarkdownLink;
+		#my $doMarkdownLink =
+		#	($haveMarkdownLink && $haveRefToText);    # otherwise do just the http link part
 		my $markdownDisplayText = ($doMarkdownLink) ? $3                                      : '';
 		my $markdownLink        = ($doMarkdownLink) ? $4                                      : '';
 		my $charBefore          = ($startPos > 0)   ? substr($strippedLine, $startPos - 1, 1) : '';
@@ -915,7 +917,10 @@ m!((\[([^\]]+)]\((https?://[^)]+)\))|(_LB_.+?_RB__LP_.+?_RP_)|(\"([^"]+)\.\w+([#
 				{
 				if ($doMarkdownLink)
 					{
-					RememberMarkdownLink($startPos, $captured, $markdownDisplayText, $markdownLink);
+					# A '!' before means it's an image.
+					my $isAnImage = ($charBefore eq '!') ? 1 : 0;
+					RememberMarkdownLink($startPos, $captured, $markdownDisplayText, $markdownLink,
+						$isAnImage);
 					$haveGoodMatch = 1;
 					}
 				else    # Handle like $haveURL using $4
@@ -1488,6 +1493,10 @@ sub GetImageFileRep {
 		{
 		$bestVerifiedPath =~ s!%!%25!g;
 		$bestVerifiedPath =~ s!\+!\%2B!g;
+		if ($shouldInlineImages)
+			{
+			$bestVerifiedPath =~ s! !__SPCE__!g;
+			}
 		}
 	else
 		{
@@ -1602,14 +1611,193 @@ sub RememberUrl {
 }
 
 sub RememberMarkdownLink {
-	my ($startPos, $captured, $markdownDisplayText, $markdownLink) = @_;
+	my ($startPos, $captured, $markdownDisplayText, $markdownLink, $isAnImage) = @_;
+	$markdownDisplayText =~ s!'!&#39!g;
+	$markdownDisplayText =~ s!"!&quot;!g;
 
-	my $repString = "<a href='$markdownLink' target='_blank'>$markdownDisplayText</a>";
+	my $linkProper = $markdownLink;
+	my $title      = '';
+	if ((index($markdownLink, ' ') > 0)
+		&& index($markdownLink, 'http') >= 0)
+		# if ((index($markdownLink, ' ') > 0 || index($markdownLink, '%20') > 0)
+		# 	&& index($markdownLink, 'http') >= 0)
+		{
+		my $spacePos = index($markdownLink, ' ');
+		# This doesn't work, literal "%20" can be in a file path.
+		# if ($spacePos < 0)
+		# 	{
+		# 	$spacePos = index($markdownLink, '%20');
+		# 	}
+		$linkProper = substr($markdownLink, 0, $spacePos);
+		$title      = substr($markdownLink, $spacePos + 1);
+		$title =~ s!'!&#39!g;
+		$title =~ s!"!&quot;!g;
+		}
+
+	my $repString = '';
 	my $repLength = length($captured);
+
+	# Relative link, eg [Contribution guidelines for this project](docs/CONTRIBUTING.md).
+	# We turn it into an absolute link and do an EARLY RETURN because I'm lazy today.
+	if ($linkProper !~ m!^http!i)
+		{
+		my $rawTrailer  = '';
+		my $rawPosition = -1;
+		if (($rawPosition = index($linkProper, '?raw=true')) > 0)
+			{
+			$rawTrailer = '?raw=true';
+			$linkProper = substr($linkProper, 0, $rawPosition);
+			}
+
+		# Trim off leading ./ or ../ before looking for the full path.
+		my $linkProperNoDotSlash = $linkProper;
+		if ($linkProper =~ m!(\.\.?/)(.+)$!)
+			{
+			$linkProperNoDotSlash = $2;
+			}
+
+		my $anchorWithNum = '';
+		my $anchorPos     = -1;
+		if (!$isAnImage && ($anchorPos = index($linkProperNoDotSlash, '#')) > 0)
+			{
+			$anchorWithNum        = substr($linkProperNoDotSlash, $anchorPos);
+			$linkProperNoDotSlash = substr($linkProperNoDotSlash, 0, $anchorPos);
+			}
+
+		$bestVerifiedPath = FullPathInContextNS($linkProperNoDotSlash, $contextDir);
+
+		if ($bestVerifiedPath ne '')
+			{
+			my $extProper = '';
+			if ($bestVerifiedPath =~ m!\.(\w+)$!)
+				{
+				$extProper = $1;
+				}
+
+			if (!$isAnImage)    # note this is based on '!' before []().
+				{
+				$longestSourcePath = $bestVerifiedPath;
+				my $displayTextForAnchor = $markdownDisplayText;
+				GetTextFileRep(0, '', $extProper, $longestSourcePath, $anchorWithNum,
+					$displayTextForAnchor, \$repString);
+				push @repStr,                   $repString;
+				push @repLen,                   $repLength;
+				push @repStartPos,              $startPos;
+				push @linkIsPotentiallyTooLong, 0;
+				if (!$haveRefToText)    # CodeMirror
+					{
+					push @repLinkType, 'file';
+					}
+				}
+			else                        # an image
+				{
+				GetImageFileRep(0, '', 1, $bestVerifiedPath . $rawTrailer,
+					$markdownDisplayText, 0, \$repString);
+				push @repStr,                   $repString;
+				push @repLen,                   $repLength;
+				push @repStartPos,              $startPos;
+				push @linkIsPotentiallyTooLong, 0;
+				if (!$haveRefToText)
+					{
+					push @repLinkType, 'image';
+					}
+				}
+			}
+		# Return regardless, no path means no link.
+		return;
+		}
+
+	if ($title ne '')
+		{
+		if ($isAnImage)
+			{
+			if ($shouldInlineImages)
+				{
+				$repString = "<img src='$linkProper' title='$title' alt='$markdownDisplayText' />";
+				}
+			else
+				{
+				my $displayedLinkName = $linkProper;
+				if ($linkProper =~ m!([^/]+)$!)
+					{
+					$displayedLinkName = $1;
+					if (index($displayedLinkName, '?') > 0)
+						{
+						my $qpos = index($displayedLinkName, '?');
+						$displayedLinkName = substr($displayedLinkName, 0, $qpos);
+						}
+					}
+
+				# actual width='32' height='23'>";
+				my $leftHoverImg =
+					"<img src='http://$host:$port/hoverleft.png' width='17' height='12'>";
+				my $rightHoverImg =
+					"<img src='http://$host:$port/hoverright.png' width='17' height='12'>";
+
+				$repString =
+"<a href=\"$linkProper\"  target=\"_blank\" onmouseover=\"showhint('<img src=&quot;$linkProper&quot;>', this, event, '500px', true);\">$leftHoverImg$displayedLinkName$rightHoverImg</a>";
+				}
+			}
+		else
+			{
+			$repString =
+				"<a href='$linkProper' target='_blank' title='$title'>$markdownDisplayText</a>";
+			}
+		}
+	else
+		{
+		if ($isAnImage)
+			{
+			if ($shouldInlineImages)
+				{
+				if ($markdownDisplayText ne '')
+					{
+					$repString =
+"<img src='$linkProper' title='$markdownDisplayText' alt='$markdownDisplayText' />";
+					}
+				else
+					{
+					$repString = "<img src='$linkProper' alt='$markdownDisplayText' />";
+					}
+				}
+			else
+				{
+				my $displayedLinkName = $linkProper;
+				if ($linkProper =~ m!([^/]+)$!)
+					{
+					$displayedLinkName = $1;
+					if (index($displayedLinkName, '?') > 0)
+						{
+						my $qpos = index($displayedLinkName, '?');
+						$displayedLinkName = substr($displayedLinkName, 0, $qpos);
+						}
+					}
+
+				# actual width='32' height='23'>";
+				my $leftHoverImg =
+					"<img src='http://$host:$port/hoverleft.png' width='17' height='12'>";
+				my $rightHoverImg =
+					"<img src='http://$host:$port/hoverright.png' width='17' height='12'>";
+
+				$repString =
+"<a href=\"$linkProper\"  target=\"_blank\" onmouseover=\"showhint('<img src=&quot;$linkProper&quot;>', this, event, '500px', true);\">$leftHoverImg$displayedLinkName$rightHoverImg</a>";
+				}
+			}
+		else
+			{
+			$repString = "<a href='$linkProper' target='_blank'>$markdownDisplayText</a>";
+			}
+		}
+
 	push @repStr,                   $repString;
 	push @repLen,                   $repLength;
 	push @repStartPos,              $startPos;
 	push @linkIsPotentiallyTooLong, 0;
+	if (!$haveRefToText)    # CodeMirror
+		{
+		push @repLinkType, 'web';
+		}
+
 }
 
 # For [text](href) links, present in POD text only.
@@ -2246,11 +2434,23 @@ sub AddWebAndFileLinksToVisibleLines {
 
 	for (my $counter = 0 ; $counter < @lines ; ++$counter)
 		{
+		# TEST ONLY
+		#print("$counter A\n");
 		AddWebAndFileLinksToLine(\${lines [$counter]},
 			$dir, $serverAddr, $server_port,
 			$clientIsRemote, $allowEditing, $shouldInline, $restrictLinks);
+		# TEST ONLY
+		#print("$counter G\n");
+
+		my $didSups = PreserveSups(\${lines [$counter]});
 		AddGlossaryHints(\${lines [$counter]},
 			$path, $serverAddr, $server_port, $VIEWERNAME, $inPopup);
+		if ($didSups)
+			{
+			RestoreSups(\${lines [$counter]});
+			}
+		# TEST ONLY
+		#print("$counter d.\n");
 		}
 
 	#$$resultR = join("\n", @lines);

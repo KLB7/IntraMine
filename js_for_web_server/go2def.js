@@ -108,7 +108,6 @@ async function showDefinitionHintWithPort(term, event, linkerPort) {
 			let text = await response.text();
 			if (text !== '')
 				{
-
 				if (text !== '<p>nope</p>')
 					{
 					text = text.replace(/%2B/g, "+");
@@ -130,7 +129,7 @@ async function showDefinitionHintWithPort(term, event, linkerPort) {
 			{
 			// We reached our target server, but it returned an error
 			// TEST ONLY
-			////console.log("We reached our target server, but it returned an error");
+			//console.log("We reached our target server, but it returned an error");
 			removeWaitCursor();
 			return;
 			}

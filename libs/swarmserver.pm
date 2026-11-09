@@ -163,7 +163,7 @@ sub LoadServerList {
 	my $configFilePath = FullDirectoryPath('SERVERLISTPATH');
 	my $count          = 0;
 
-	if (-f $configFilePath)
+	if (FileOrDirExistsWide($configFilePath) == 1)
 		{
 		my $contents = ReadTextFileDecodedWide($configFilePath, 1);
 		my @lines    = split(/\n/, $contents);
@@ -1517,10 +1517,18 @@ sub GetResultFromFile {
 
 	my $trimmedObj = RightmostWantedPartialPath($obj);
 
+	$trimmedObj =~ s!__SPCE__! !g;
+	$trimmedObj =~ s!%2B!+!gi;
+	#$trimmedObj =~ s!%25!%!g;
+	#my $raw_bytes = uri_unescape($trimmedObj);
+	#$trimmedObj = decode('UTF-8', $raw_bytes);
+
 	# Image: try supplied path first, else look in our web server images folder
 	# eg |/C:/perlprogs/mine/images_for_web_server/110.gif|
 	if ($trimmedObj =~ m!\.(gif|jpe?g|png|ico|webp)$!i)
 		{
+		# TEST ONLY
+		#print("IMG: |$trimmedObj|\n");
 		GetImageResult($trimmedObj, $formH, $mimeTypeR, $resultR);
 		}
 	elsif ($trimmedObj =~ m!\.css$!i)
@@ -1649,6 +1657,11 @@ sub GetImageResult {
 	Output("for image: |$obj|\n");
 	my $filePath = $obj;
 	$filePath =~ s!^/!!;    # vs substr($obj, 1);
+							#$filePath =~ s!%25!%!g;
+							# $filePath =~ s!__SPCE__! !g;
+							# $filePath =~ s!%2B!+!gi;
+							# my $raw_bytes = uri_unescape($filePath);
+							# $filePath = decode('UTF-8', $raw_bytes);
 	my $gotIt = 0;
 
 	if (FileOrDirExistsWide($filePath) == 1)
