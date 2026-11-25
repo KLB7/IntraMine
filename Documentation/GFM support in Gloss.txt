@@ -17,7 +17,7 @@ TABLE GFM support in Gloss
 "Reference links"						HBAR(90, 100, 200px, 12px, green) 9
 "Autolinks"								HBAR(80, 100, 200px, 12px, green) 8
 "Relative links"						HBAR(100, 100, 200px, 12px, green) 10
-"Emphasis" (including strikethrough)	HBAR(100, 100, 200px, 12px, green) 8
+"Emphasis" (including strikethrough)	HBAR(80, 100, 200px, 12px, green) 8
 "Alerts"								HBAR(100, 100, 200px, 12px, green) 10
 "MathJax" (block and inline)			HBAR(100, 100, 200px, 12px, green) 10
 "Mermaid diagrams"						HBAR(100, 100, 200px, 12px, green) 10
@@ -28,7 +28,7 @@ TABLE GFM support in Gloss
 "Code blocks" (indented)				HBAR(100, 100, 200px, 12px, green) 10
 "Code fences"							HBAR(80, 100, 200px, 12px, green) 8
 "Block quotes"							HBAR(100, 100, 200px, 12px, green) 10
-"Lists"									HBAR(90, 100, 200px, 12px, green) 9
+"Lists"									HBAR(100, 100, 200px, 12px, green) 10
 "Thematic breaks" (hr, underlines)		HBAR(100, 100, 200px, 12px, green)10
 "Paragraphs"							HBAR(100, 100, 200px, 12px, green) 10 (different definition)
 "Section links"							HBAR(100, 100, 200px, 12px, green) 10 (and better approach)
@@ -88,7 +88,7 @@ A line with a link ref [Google Again] and an image ref ![9 line].
 
 The reference definitions for those:
  [google again]: https://www.google.com "Google"
-   [9 linE]: https://picsum.photos/200 "Image title"
+   [9 linE]: https://placehold.co/100x100/png "Image title"
 ---
 
 Autolinks
@@ -167,7 +167,7 @@ rendered:
 > But not more than ten times a day.
 
 You can also use IDEA!, FIXED, and a few others (see "Gloss.txt#Special characters").
-Wrapping the alert term in [!...] is optional, use ALERTWORD or [!ALERTWORD] as you prefer. Note the alert words are case sensitive and need to be in all caps.
+Wrapping the alert term in [!...] is optional, use ALERTWORD or [!ALERTWORD] as you prefer. Note the alert words are case sensitive and need to be in ALL CAPS.
 
 MathJax
 ---------
@@ -179,7 +179,7 @@ As with MathJax, you must include at least one Mermaid diagram in the main body 
 
 HTML blocks
 -------------
-By default, Gloss requires an exclamation point ! at the beginning of the first line of an HTML block. This is optional, if you don't want to require the ! then open data/intramine_config10.txt and set REQUIRE_BANG_TO_START_HTML to 0. Otherwise near-full compliance. Note starting and ending tags for the block must be flush left, with no intervening matching end tag flush left. There's an example HTML block just above under "Autolinks". For GFM details, see "https://github.github.com/gfm/#html-blocks". For Gloss, see "Gloss.txt#Inline HTML".
+By default, Gloss requires an exclamation point ! at the beginning of the first line of an HTML block. This is optional, if you don't want to require the ! then open data/intramine_config_10.txt and set REQUIRE_BANG_TO_START_HTML to 0. Otherwise near-full compliance. Note starting and ending tags for the block must be flush left, with no intervening matching end tag flush left. There's an example HTML block just above under "Autolinks". For GFM details, see "https://github.github.com/gfm/#html-blocks". For Gloss, see "Gloss.txt#Inline HTML".
 
 Table of contents
 ---------------------
@@ -202,6 +202,7 @@ Source:
 Rendered:
     let x = 42;
     console.log("x is currently |" + 42 + "|");
+In IntraMine a tab counts as four spaces, so you can indent your code with a single tab if you want. Use either one tab or four spaces at the beginning of the line (optionally followed by more spaces or tabs).
 
 Code fences
 ----------------
@@ -229,7 +230,7 @@ Rendered:
 
 Lists
 ------
-Pretty much full support, ordered and bullet (although they can't be mixed - krikey, give your reader a break).
+Full support, ordered and bullet (including putting a bulleted list in an ordered list item). Gloss also supports second-level subitems in an ordered list (see "Gloss.txt#Ordered lists").
 
 Thematic breaks
 ---------------

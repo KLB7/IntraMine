@@ -39,9 +39,42 @@
 	font: normal 10pt Consolas, Lucida Console, Lucida Sans Unicode, Lucida Grande, monospace;
 }
 
+/*Git diff marker for raw HTML. */
+.diffGutterMarker::before {
+	content: "";
+	 position: absolute;
+	 left: 40px;
+	 top: 4px;
+	 width: 2px;
+	 height: 12px;
+	 background-color: #007bff;
+	 /*border-radius: 50%;  Makes a small circle */
+	 opacity: 0.5;
+ }
+
+ /*Git diff marker for footnote bodies. */
+ .diffGutterMarkerForFootnotes::before {
+	content: "";
+	 position: absolute;
+	 left: 1px;
+	 top: 4px;
+	 width: 2px;
+	 height: 12px;
+	 background-color: #007bff;
+	 /*border-radius: 50%;  Makes a small circle */
+	 opacity: 0.5;
+
+ }
+ 
 .gloss_div {
 	margin-bottom: 6px;
 }
+
+/* For footnotes with git diff markers (which are absolute). */
+.gloss_div {
+	position: relative;
+}
+
 
 /* footnote tables proper: */
 
@@ -54,7 +87,7 @@
 	padding-left: 26px !important;
 }
 
-.gloss_div table:not(:first-child) tbody tr:first-child._FOOTNOTE_ {
+.gloss_div table:not(:first-child) tbody tr:first-child.XFOOTNOTEX {
 	padding-left: 4px !important;
 }
 
@@ -325,7 +358,12 @@ code {
 	padding-left: 60px;
 }
 
-/* Footnoe inline HTML, less indent because there are no line numbers. */
+/* For git diff marker display for raw HTML. */
+.rawHTML {
+	position: relative;
+}
+
+/* Footnote inline HTML, less indent because there are no line numbers. */
 .gloss_div .rawHTML {
 	padding-left: 26px;
 }
@@ -342,7 +380,7 @@ p {
 }
 
 /*  Horizontal rule */
-tr._FOOTNOTE_ td .divhr {
+tr.XFOOTNOTEX td .divhr {
 	/*border-top: 1px solid #ccc; */
 	border: none;
 	margin: 0;
@@ -351,7 +389,7 @@ tr._FOOTNOTE_ td .divhr {
 	/*width: 600px;*/
 }
 
-tr._FOOTNOTE_ td .divhrThick {
+tr.XFOOTNOTEX td .divhrThick {
 	/*border-top: 2px solid #ccc; */
 	border: none;
 	margin: 0;

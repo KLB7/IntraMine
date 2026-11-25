@@ -618,7 +618,7 @@ sub AddWebAndFileLinksToLine {
 	$shouldInlineImages = $shouldInline;
 
 	# Look for all of: single or double quoted text, a potential file extension, or a url.
-	# Or (added later), a [text](href) with _LB_ for '[', _RP_ for ')' etc as found in POD files.
+	# Or (added later), a [text](href) with XLBX for '[', XRPX for ')' etc as found in POD files.
 	EvaluateLinkCandidates($restrictLinks);
 
 	my $numReps = @repStr;
@@ -636,7 +636,7 @@ sub AddWebAndFileLinksToLine {
 }
 
 # Look for all of: single or double quoted text, a potential file extension, or a url.
-# Or (added later), a [text](href) with _LB_ for '[', _RP_ for ')' etc as found in POD files.
+# Or (added later), a [text](href) with XLBX for '[', XRPX for ')' etc as found in POD files.
 sub EvaluateLinkCandidates {
 	my ($restrictLinks) = @_;
 
@@ -666,24 +666,24 @@ sub EvaluateLinkCandidates {
 		}
 
 	# while see quotes or a potential file .extension, or http(s)://
-	# or [text](href) with _LB_ for '[', _RP_ for ')' etc. Those are from POD files only.
+	# or [text](href) with XLBX for '[', XRPX for ')' etc. Those are from POD files only.
 	# So ok, this is a bit of a beast. Breaking it down:
 	# ((\[([^\]]+)]\((https?://[^)]+)\) : [displayed name](URL)
-	# (_LB_.+?_RB__LP_.+?_RP_ : ditto, but encoded, _LB_ == Left Bracket etc, POD files only
+	# (XLBX.+?XRBXXLPX.+?XRPX : ditto, but encoded, XLBX == Left Bracket etc, POD files only
 	# (\"([^"]+)\.\w+([#:][^"]+)?\") : "quoted file specifier", must have file extension
 	# (\'([^']+)\.\w+([#:][^']+)?\') : 'quoted file specifier', must have file extension
 	# (\"[^"]+\")|(\'[^']+\')		 : "directory" | 'directory'
 	# \.(\w\w?\w?\w?\w?\w?\w?)([#:][\w:~-]+)? : unquoted file specifier, must have ext
 	# ((https?://([^\s)<\"](?\!ttp:))+)) : web link
 	while ($strippedLine =~
-m!((\[([^\]]+)]\(([^)]+)\))|(_LB_.+?_RB__LP_.+?_RP_)|(\"([^"]+)\.\w+([#:][^"]+)?\")|(\'([^']+)\.\w+([#:][^']+)?\')|(\"[^"]+\")|(\'[^']+\')|\.(\w\w?\w?\w?\w?\w?\w?)([#:][\w:~-]+)?|((https?://([^\s)<\"](?\!ttp:))+)))!g
+m!((\[([^\]]+)]\(([^)]+)\))|(XLBX.+?XRBXXLPX.+?XRPX)|(\"([^"]+)\.\w+([#:][^"]+)?\")|(\'([^']+)\.\w+([#:][^']+)?\')|(\"[^"]+\")|(\'[^']+\')|\.(\w\w?\w?\w?\w?\w?\w?)([#:][\w:~-]+)?|((https?://([^\s)<\"](?\!ttp:))+)))!g
 		)
 		{
 		my $startPos = $-[0];    # this does include the '.', beginning of entire match
 		my $endPos   = $+[0];    # pos of char after end of entire match
 		my $captured =
 			$1;    # double-quoted chunk, or extension (plus any anchor), or url or [text](href)
-		my $haveTextHref     = (index($captured, '_LB_') == 0);
+		my $haveTextHref     = (index($captured, 'XLBX') == 0);
 		my $textHref         = ($haveTextHref) ? $captured : '';
 		my $haveMarkdownLink = (defined($3))   ? 1         : 0;    # [...](link...)
 		my $doMarkdownLink   = $haveMarkdownLink;
@@ -1495,7 +1495,7 @@ sub GetImageFileRep {
 		$bestVerifiedPath =~ s!\+!\%2B!g;
 		if ($shouldInlineImages)
 			{
-			$bestVerifiedPath =~ s! !__SPCE__!g;
+			;    #$bestVerifiedPath =~ s! !XXSPCEXX!g;
 			}
 		}
 	else
@@ -1803,16 +1803,16 @@ sub RememberMarkdownLink {
 # For [text](href) links, present in POD text only.
 # We want the href from the (stripped) $textHref as passed in,
 # and the display text from the corrected version of $textHref.
-# Text comes in here as _LB_ text proper _RB_,
-# href as _LP_ href proper _RP_.
+# Text comes in here as XLBX text proper XRBX,
+# href as XLPX href proper XRPX.
 sub RememberTextHref {
 	my ($startPos, $textHref) = @_;
 	my $repLength = length($textHref);
 
 	# First extract a good href.
-	my $leftIdx = index($textHref, '_LP_');
-	$leftIdx += length('_LP_');
-	my $rightIdx = index($textHref, '_RP_');
+	my $leftIdx = index($textHref, 'XLPX');
+	$leftIdx += length('XLPX');
+	my $rightIdx = index($textHref, 'XRPX');
 	my $href     = substr($textHref, $leftIdx, $rightIdx - $leftIdx);
 
 	# "$href" can in fact be an href or an id, and starts with "href="
@@ -1834,9 +1834,9 @@ sub RememberTextHref {
 
 	# Get display text from the corrected version of $textHref.
 	my $correctTextHref = substr($line, $startPos, $repLength);
-	$leftIdx = index($correctTextHref, '_LB_');
-	$leftIdx += length('_LB_');
-	$rightIdx = index($correctTextHref, '_RB_');
+	$leftIdx = index($correctTextHref, 'XLBX');
+	$leftIdx += length('XLBX');
+	$rightIdx = index($correctTextHref, 'XRBX');
 	my $displayedText = substr($correctTextHref, $leftIdx, $rightIdx - $leftIdx);
 
 	# Leave out target='_blank' if it's an internal link (href starts with '#')
@@ -2814,8 +2814,9 @@ sub AddToDictionary {
 	return ($result);
 }
 
-# Currently $lastLineNum is ignored, and $$resultR is set to
-# changed lines for any "hunk" from git containing $firstLineNum.
+# $$resultR is set to changed lines for any "hunk" from git
+# containing $firstLineNum if $lastLineNum is 0, otherwise
+# any hunk overlapping the range $firstLineNum .. $lastLineNum.
 sub CmGetChangedLineListForText {
 	my ($path, $firstLineNum, $lastLineNum, $resultR) = @_;
 
@@ -2830,34 +2831,17 @@ sub CmGetChangedLineListForText {
 	if ($gitDir eq "")
 		{
 		$$resultR = " ";
-		# TEST ONLY
-		#print("NO GIT DIR for |$path|\n");
 		return;
 		}
 
 	my $relativePath = substr($path, length($gitDir) + 1);
 	chdir($gitDir);
-	# TEST ONLY
-	#print("\$gitDir: |$gitDir|\n");
-	#print("\$relativePath: |$relativePath|\n");
-	#print("First line num: |$firstLineNum|, last line num |$lastLineNum|\n");
 
-	#my $gitCmd = "git diff HEAD --unified=0 -- \"$relativePath\" 2>NUL";
 	my $gitCmd = "git diff HEAD -- \"$relativePath\" 2>NUL";
 
 	# Call git for a list of differences between current saved version
 	# and last committed version. Note git might not even be installed.
 	my $diffs = `$gitCmd`;
-
-	# TEST ONLY
-	# if ($diffs eq '')
-	# 	{
-	# 	print("NO DIFFS.\n");
-	# 	}
-	# else
-	# 	{
-	# 	print("diffs: |$diffs|\n");
-	# 	}
 
 	if ($diffs ne '')
 		{
@@ -3024,6 +3008,10 @@ sub CmGetSpecifChangesForText {
 	# Call git for a list of differences between current saved version
 	# and last committed version. Note git might not even be installed.
 	my $diffs = `$gitCmd`;
+
+	# TEST ONLY
+	#WriteTextFileWide("C:/perlprogs/IntraMine/temp/CmGetSpecifChangesForText.txt", $diffs);
+
 	if ($diffs ne '')
 		{
 		my @changedLineNumbers;
@@ -3082,7 +3070,7 @@ sub xGetLineNumbersForChangedLines {
 	my @lines = split(/\n/, $diffs);
 
 	# TEST ONLY
-	WriteTextFileWide("C:/perlprogs/IntraMine/temp/diffs.txt", $diffs);
+	#WriteTextFileWide("C:/perlprogs/IntraMine/temp/diffs.txt", $diffs);
 	# print("--------------\n");
 	# for (my $i = 0 ; $i < @lines ; ++$i)
 	# 	{
@@ -3172,7 +3160,7 @@ sub GetLineNumbersForChangedLines {
 	my $numLines = @lines;
 
 	# TEST ONLY
-	WriteTextFileWide("C:/perlprogs/IntraMine/temp/diffdump3.txt", $diffs);
+	#WriteTextFileWide("C:/perlprogs/IntraMine/temp/diffdump3.txt", $diffs);
 
 	my $atatLineStart         = -1;
 	my $previousAtatLineStart = -1;
@@ -3389,8 +3377,12 @@ sub GetChangedLinesForRange {
 				{
 				$lastDiffLineNumInChunk = $firstDiffLineNumInChunk;
 				}
-			if (   $firstLineNum >= $firstDiffLineNumInChunk
-				&& $firstLineNum <= $lastDiffLineNumInChunk)
+
+			if (
+				$firstLineNum >= $firstDiffLineNumInChunk
+				&& ($firstLineNum <= $lastDiffLineNumInChunk
+					|| ($lastLineNum > 0 && $lastLineNum <= $lastDiffLineNumInChunk))
+				)
 				{
 				$atatLineStart   = $right;
 				$plusSeen        = 0;

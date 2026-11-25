@@ -301,6 +301,25 @@ code {
 	background-color:#ECF6CE;
 }
 
+.CodeMirror,
+.CodeMirror * {
+  box-sizing: content-box !important;
+}
+
+.CodeMirror pre.CodeMirror-line,
+.CodeMirror pre.CodeMirror-line-like {
+  line-height: 1.4 !important; /* Enforce a single strict line-height across all tokens */
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  margin: 0 !important;
+}
+
+/* Prevent bold/italic JS tokens from expanding line box height */
+.CodeMirror span[class^="cm-"] {
+  line-height: inherit !important;
+  vertical-align: baseline !important;
+}
+
 /* iPad */
 @media screen and (-webkit-min-device-pixel-ratio: 2) {
 	.CodeMirror {font: normal 10pt Consolas, Lucida Console, Lucida Sans Unicode, Lucida Grande, monospace;}

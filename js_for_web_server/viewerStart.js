@@ -962,11 +962,11 @@ function putInLolightElements() {
 		putInLolightPreAndClassForFootnoteRefs(el);
 	});
 
-	document.querySelectorAll('tr._FOOTNOTE_ td').forEach((el) => {
+	document.querySelectorAll('tr.XFOOTNOTEX td').forEach((el) => {
 		putInLolightPreAndClassForFootnoteRefsSTARTEND(el);
 	});
 
-	document.querySelectorAll('tr._FOOTNOTE_ td').forEach((el) => {
+	document.querySelectorAll('tr.XFOOTNOTEX td').forEach((el) => {
 		putInLolightPreAndClassForFootnoteRefs(el);
 	});
 
@@ -986,7 +986,7 @@ function putInLolightElements() {
 function putInLolightPreAndClass(el) {
 	let text = el.innerHTML;
 
-	let codeMarkerPosition = text.indexOf('_STARTCB_');
+	let codeMarkerPosition = text.indexOf('XSTARTCB');
 	if (codeMarkerPosition >= 0)
 		{
 		// FL = First/Last line of a code block. These are
@@ -996,7 +996,7 @@ function putInLolightPreAndClass(el) {
 		// them up when the document is ready.
 
 		let it = el.textContent;
-		if (it.indexOf('_STARTCB_FL_') == 0)
+		if (it.indexOf('XSTARTCB_FLX') == 0)
 			{
 			el.innerHTML = '';
 
@@ -1005,16 +1005,16 @@ function putInLolightPreAndClass(el) {
 
 			el.parentNode.firstElementChild.removeAttribute("n");
 			}
-		else if (it.indexOf('_STARTCB_') == 0)
+		else if (it.indexOf('XSTARTCBX') == 0)
 			{
 			//text = text.substring(9);
-			text = text.replace("_STARTCB_", "");
+			text = text.replace("XSTARTCBX", "");
 			if (it.indexOf('_STARTCB_ENDCODE') == 0)
 				{
 				text = text.replace("ENDCODE", "");
 				}
 
-			text = text.replace("_ENDCB_", "");
+			text = text.replace("XENDCBX", "");
 			
 			el.innerHTML = '<pre class="lolight">' + text + '</pre>';
 			el.style.backgroundColor = "#f3f3f3";
@@ -1026,9 +1026,9 @@ function putInLolightPreAndClass(el) {
 function putInLolightPreAndClassForFootnoteRefsSIMPLE(el) {
 	let text = el.innerHTML;
 
-	text = text.replaceAll("_STARTCB_FL_", "");
-	text = text.replaceAll("_STARTCB_", "<pre class=&quot;lolight&quot; style=&quot;color: DarkRed; background-color: #f3f3f3;&quot;>");
-	text = text.replaceAll("_ENDCB_", "</pre>");
+	text = text.replaceAll("XSTARTCB_FLX", "");
+	text = text.replaceAll("XSTARTCBX", "<pre class=&quot;lolight&quot; style=&quot;color: DarkRed; background-color: #f3f3f3;&quot;>");
+	text = text.replaceAll("XENDCBX", "</pre>");
 	el.innerHTML = text;
 }
 
@@ -1047,12 +1047,12 @@ function putInLolightPreAndClassForFootnoteRefsSTARTEND(el) {
 	
 	let text = el.innerHTML;
 
-	text = text.replaceAll("_STARTCB_FL_", "");
+	text = text.replaceAll("XSTARTCB_FLX", "");
 
 	el.innerHTML = text;	
 }
 
-// repeatedly extract _STARTCB_..._ENDCB_ chunks,
+// repeatedly extract XSTARTCBX...XENDCBX chunks,
 // "decode",
 // tokenize with lolight.tok(), get the innerHTML,
 // "encode",
@@ -1074,15 +1074,15 @@ function putInLolightPreAndClassForFootnoteRefs(el) {
 	let text = el.innerHTML;
 
 	// Fancy approach: decodeURIComponent, apply lolight, encodeURIComponent
-	text = text.replace(/_STARTCB_(.*?)_ENDCB_/g, (match) => {return lolightit(match)});
+	text = text.replace(/XSTARTCBX(.*?)XENDCBX/g, (match) => {return lolightit(match)});
 
 	el.innerHTML = text;
 }
 
 // Man, this one was fun.
 function lolightit(text) {
-	text = text.replace("_STARTCB_", "");
-	text = text.replace("_ENDCB_", "");
+	text = text.replace("XSTARTCBX", "");
+	text = text.replace("XENDCBX", "");
 	
 	text = decodeURIComponent(text);
 	text = horribleUnescape(text);
@@ -1167,15 +1167,15 @@ function putInMathForPopups(el) {
 	// Now MathJax.
 	if (typeof MathJax !== 'undefined')
 		{
-		text = text.replace(/_START_MATH_(.*?)_END_MATH_/g, (match) => {return mathit(match)});
+		text = text.replace(/XSTART_MATHX(.*?)XEND_MATHX/g, (match) => {return mathit(match)});
 		}
 	
 	el.innerHTML = text;
 }
 
 function mathit(text) {
-	text = text.replace("_START_MATH_", "");
-	text = text.replace("_END_MATH_", "");
+	text = text.replace("XSTART_MATHX", "");
+	text = text.replace("XEND_MATHX", "");
 	text = decodeURIComponent(text);
 	if (typeof text !== 'undefined' && text !== null)
 		{
@@ -1209,9 +1209,9 @@ async function putInMermaidForPopups() {
 			.replace(/&gt;/g, ">")
 			.replace(/&lt;/g, "<");
 
-		if (text.indexOf('__START_MERMAID__') >= 0)
+		if (text.indexOf('XXSTART_MERMAIDXX') >= 0)
 			{
-			const matches = [...text.matchAll(/__START_MERMAID__(.*?)__END_MERMAID__/gs)];
+			const matches = [...text.matchAll(/XXSTART_MERMAIDXX(.*?)XXEND_MERMAIDXX/gs)];
 			for (const match of matches)
 				{
 				const fullMatchText = match[0];
@@ -1238,9 +1238,9 @@ async function putInMermaidForFootnoteBodies(el) {
 	let text = el.innerHTML;
 
 
-	if (text.indexOf('__START_MERMAID__') >= 0) {
+	if (text.indexOf('XXSTART_MERMAIDXX') >= 0) {
 		// 1. Convert matchAll into a true array
-		const matches = [...text.matchAll(/__START_MERMAID__(.*?)__END_MERMAID__/gs)];
+		const matches = [...text.matchAll(/XXSTART_MERMAIDXX(.*?)XXEND_MERMAIDXX/gs)];
 		
 		for (const match of matches) {
 			// FIX: Extract index 0 to get the actual text string, not the match array object!
@@ -1258,8 +1258,8 @@ async function putInMermaidForFootnoteBodies(el) {
 }
 
 async function mermaidit(text) {
-	text = text.replace("__START_MERMAID__", "");
-	text = text.replace("__END_MERMAID__", "");
+	text = text.replace("XXSTART_MERMAIDXX", "");
+	text = text.replace("XXEND_MERMAIDXX", "");
 	text = decodeURIComponent(text);
 	if (typeof text !== 'undefined' && text !== null)
 		{
@@ -1282,8 +1282,8 @@ async function mermaidit(text) {
 }
 
 async function mermaiditForFootnoteBodies(text) {
-	text = text.replace("__START_MERMAID__", "");
-	text = text.replace("__END_MERMAID__", "");
+	text = text.replace("XXSTART_MERMAIDXX", "");
+	text = text.replace("XXEND_MERMAIDXX", "");
 	text = decodeURIComponent(text);
 	if (typeof text !== 'undefined' && text !== null)
 		{
@@ -1900,7 +1900,7 @@ function markDiffsInScrollbar(scrollHitClassName) {
 	for (let i = 0; i < numDiffArrayEntries; ++i)
 		{
 		let lineTypeNum = textDiffChangedLines[i];
-		if (lineTypeNum === '0')
+		if (lineTypeNum === '0' || lineTypeNum === '')
 			{
 			continue;
 			}
@@ -1912,10 +1912,14 @@ function markDiffsInScrollbar(scrollHitClassName) {
 			continue;
 			}
 		
-		let rowElem = document.getElementById("R" + lineNum);
-		if (rowElem !== null)
+		let elem = document.getElementById("R" + lineNum);
+		if (elem === null)
 			{
-			let elementBoundRect = rowElem.getBoundingClientRect();
+			elem = getNonBodyElementForLineNum(lineNum);
+			}
+		if (elem !== null)
+			{
+			let elementBoundRect = elem.getBoundingClientRect();
 			let textHitY = elementBoundRect.top;
 			let positionInDoc = mainScrollY + textHitY - yTop;
 			let positionRatio = positionInDoc / mainScrolllHeight;
@@ -1930,6 +1934,32 @@ function markDiffsInScrollbar(scrollHitClassName) {
 		}
 
 	maintainShowHideDiffs();
+}
+
+// For raw HTML chunks and footnote bodies, retrieve elements based on having
+// custom data-first-line and data-last-line attributes.
+// Check if lineNum is in that range, return found element or null.
+function getNonBodyElementForLineNum(lineNum) {
+	let elements = document.querySelectorAll('[data-first-line]');
+	if (elements.length > 0)
+		{
+		for (let element of elements)
+			{
+			let first = element.getAttribute('data-first-line');
+			let last = element.getAttribute('data-last-line');
+			if (first !== null && last !== null)
+				{
+				first = parseInt(first, 10);
+				last = parseInt(last, 10);
+				if (lineNum >= first && lineNum <= last)
+					{
+					return(element);
+					}
+				}
+			}
+		}
+	
+	return(null);
 }
 
 async function reloadDiffs(scrollHitClassName) {
@@ -1996,6 +2026,54 @@ async function reloadDiffs(scrollHitClassName) {
 							}
 
 						textDiffChangedLines.push(diffs[i]);
+						}
+					}
+
+				// Now look for raw HTML and footnote changes.
+				let elements = document.querySelectorAll('[data-first-line]');
+				if (elements.length > 0)
+					{
+					for (let element of elements)
+						{
+						let first = element.getAttribute('data-first-line');
+						let last = element.getAttribute('data-last-line');
+						if (first !== null && last !== null)
+							{
+							first = parseInt(first, 10);
+							last = parseInt(last, 10);
+							for (let i = 0; i < diffsLen; ++i)
+								{
+								let type = diffs[i].substring(0, 1);
+								let lineNum = diffs[i].substring(1);
+								let lnum = parseInt(lineNum, 10);
+								if (lnum >= first && lnum <= last)
+									{
+									let spacer = '';
+									if (lnum < 10)
+										{
+										spacer = '   ';
+										}
+									else if (lnum < 100)
+										{
+										spacer = '  ';
+										}
+									else if (lnum < 1000)
+										{
+										spacer = ' ';
+										}
+									let isFootnote = true;
+									if (hasClass(element, 'rawHTML'))
+										{
+										isFootnote = false;
+										}
+									let gutterClass = isFootnote ? 'diffGutterMarkerForFootnotes': 'diffGutterMarker';
+									addClass(element, gutterClass);
+									element.addEventListener("click", nonBodyMarkerClicked);
+									element.addEventListener("mouseover", overNonBodyMarker);
+									element.addEventListener("mouseout", outOfNonBodyMarker);
+									}
+								}
+							}
 						}
 					}
 

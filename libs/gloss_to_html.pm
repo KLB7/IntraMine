@@ -279,12 +279,12 @@ sub StartHtmlFile {
 <meta name="apple-touch-fullscreen" content="yes" />
 <meta name="google" content="notranslate">
 <meta http-equiv="content-type" content="text/html; charset=utf-8">
-<title>_TITLE_</title>
+<title>XTITLEX</title>
 FINIS
 	my $fileName = FileNameFromPath($filePath);
 	my $title    = $fileName;
 	$title     =~ s!\.\w+$!!;
-	$htmlStart =~ s!_TITLE_!$title!g;
+	$htmlStart =~ s!XTITLEX!$title!g;
 	$$contents_R = $htmlStart;
 
 	# CSS files, inlined.
@@ -442,19 +442,19 @@ sub GetPrettyText {
 			$lines[$i] =~ s!(\!\[[^\]]+]\([^)]+)\)!$1\?raw\=true\)!;
 			}
 
-		if (index($lines[$i], '__HH__') == 0)
+		if (index($lines[$i], 'XXHHXX') == 0)
 			{
 			my $lpos = -1;
-			if (($lpos = index($lines[$i], '_L_')) > 0)
+			if (($lpos = index($lines[$i], 'XLX')) > 0)
 				{
 				# Require $index to be in strict sequence. This
 				# reduces errors caused by user entering a line
-				# that mimics an __HH__ line used for inline HTML
+				# that mimics an XXHHXX line used for inline HTML
 				# removal and subsequent replacement.
 				# REMOVED, $index can be out of sequence due to
 				# mermaid diagrams.
 				my $fullKey = substr($lines[$i], 0, $lpos);
-				my $index   = substr($fullKey,   6);    # 6 == length('__HH__')
+				my $index   = substr($fullKey,   6);    # 6 == length('XXHHXX')
 				if (
 					$index =~ m!^\d+$!
 					#&& $index == $inlineIndex
@@ -470,12 +470,12 @@ sub GetPrettyText {
 			}
 
 		# Blank out footnote markers and adjust line count
-		if (index($lines[$i], '__FN__') == 0)
+		if (index($lines[$i], 'XXFNXX') == 0)
 			{
 			my $lpos = -1;
 			my $rpos = -1;
-			if (   ($lpos = index($lines[$i], '_L_')) > 0
-				&& ($rpos = index($lines[$i], '_IND_')) > $lpos
+			if (   ($lpos = index($lines[$i], 'XLX')) > 0
+				&& ($rpos = index($lines[$i], 'XINDX')) > $lpos
 				&& FootNoteIsDefined($lines[$i]))
 				{
 				$lpos += 3;
@@ -530,8 +530,8 @@ sub GetPrettyText {
 		# See if we're entering or leaving a code block.
 		# A code block starts with 'CODE' on a line by itself,
 		# and ends with 'ENDCODE' on a line by itself.
-		# CODE/ENDCODE is replaced by '_STARTCB_FL_',
-		# and intervening lines have '_STARTCB_' added
+		# CODE/ENDCODE is replaced by 'XSTARTCB_FLX',
+		# and intervening lines have 'XSTARTCBX' added
 		# at the beginning. Later, viewerStart.js#finishStartup()
 		# will delete the markers and wrap lines in <pre> elements,
 		# and lolight will style them when the page is ready.
@@ -547,13 +547,13 @@ sub GetPrettyText {
 				)
 				{
 				$inACodeBlock = 1;
-				$lines[$i] = '_STARTCB_FL_';
+				$lines[$i] = 'XSTARTCB_FLX';
 				}
 			elsif ($lines[$i] eq 'ENDCODE'
 				|| ($inACodeBlock == 1 && $lines[$i] =~ m!^ {0,3}````*\s*$!)
 				|| ($inACodeBlock == 1 && $lines[$i] =~ m!^ {0,3}~~~~*\s*$!))
 				{
-				$lines[$i] = '_STARTCB_FL_';
+				$lines[$i] = 'XSTARTCB_FLX';
 				$inACodeBlock = 0;
 				}
 			}
@@ -562,15 +562,15 @@ sub GetPrettyText {
 		# viewerStart.js#finishStartup().
 		if ($inACodeBlock == 1)
 			{
-			if ($lines[$i] ne '_STARTCB_FL_')
+			if ($lines[$i] ne 'XSTARTCB_FLX')
 				{
 				if ($lines[$i] eq '')
 					{
-					$lines[$i] = '_STARTCB_ ' . $lines[$i];
+					$lines[$i] = 'XSTARTCBX ' . $lines[$i];
 					}
 				else
 					{
-					$lines[$i] = '_STARTCB_' . $lines[$i];
+					$lines[$i] = 'XSTARTCBX' . $lines[$i];
 					}
 				}
 			}
@@ -582,7 +582,13 @@ sub GetPrettyText {
 			if (index($lines[$i], '    ') == 0)
 				{
 				$lines[$i]    = substr($lines[$i], 4);
-				$lines[$i]    = '_STARTCB_ ' . $lines[$i];
+				$lines[$i]    = 'XSTARTCBX ' . $lines[$i];
+				$inACodeBlock = 2;
+				}
+			elsif (index($lines[$i], "\t") == 0)
+				{
+				$lines[$i]    = substr($lines[$i], 1);
+				$lines[$i]    = 'XSTARTCBX ' . $lines[$i] . 'XENDCBX';
 				$inACodeBlock = 2;
 				}
 			else
@@ -1198,7 +1204,7 @@ sub PreserveSubs {
 			@repStartPos = ();
 			%supMap      = ();
 			}
-		my $nextToken = '__TOKENATOR_' . $counter++;
+		my $nextToken = 'X_TOKENATORX' . $counter++;
 		$supMap{$nextToken} = $1;
 		my $repLength        = $+[0] - $-[0];
 		my $repStartPosition = $-[0];
@@ -1238,7 +1244,7 @@ sub RestoreSubs {
 	my $line = $$txtR;
 	@repLen      = ();
 	@repStartPos = ();
-	while ($line =~ m!(__TOKENATOR_\d+)!g)
+	while ($line =~ m!(X_TOKENATORX\d+)!g)
 		{
 		my $repLength        = $+[0] - $-[0];
 		my $repStartPosition = $-[0];
@@ -1486,13 +1492,13 @@ qr/p|div|h[1-6]|blockquote|pre|table|dl|ol|ul|script|noscript|form|fieldset|ifra
 					(?=\n+|\Z)			# followed by a newline or end of document
 				)
 			}{
-				my $key = '__HH__' . $index++;
+				my $key = 'XXHHXX' . $index++;
 				$g_html_blocks{$key} = $1;
 				my $nr_of_lines = $1 =~ tr/\n//;
 				++$nr_of_lines; # num lines == num newlines + 1
 				# Return key with number of lines in original appended
 				# so we can adjust Viewer line count to match Editor.
-				$key . '_L_' . $nr_of_lines;
+				$key . 'XLX' . $nr_of_lines;
 			}egmx;
 		}
 	else
@@ -1510,13 +1516,13 @@ qr/p|div|h[1-6]|blockquote|pre|table|dl|ol|ul|script|noscript|form|fieldset|ifra
 					(?=\n+|\Z)			# followed by a newline or end of document
 				)
 			}{
-				my $key = '__HH__' . $index++;
+				my $key = 'XXHHXX' . $index++;
 				$g_html_blocks{$key} = $1;
 				my $nr_of_lines = $1 =~ tr/\n//;
 				++$nr_of_lines; # num lines == num newlines + 1
 				# Return key with number of lines in original appended
 				# so we can adjust Viewer line count to match Editor.
-				$key . '_L_' . $nr_of_lines;
+				$key . 'XLX' . $nr_of_lines;
 			}egmx;
 		}
 
@@ -1529,11 +1535,11 @@ qr/p|div|h[1-6]|blockquote|pre|table|dl|ol|ul|script|noscript|form|fieldset|ifra
 		(?=\n+|\Z)			# followed by a newline or end of document
 		)
 		}{
-		my $key = '__HH__' . $index++;
+		my $key = 'XXHHXX' . $index++;
 		$g_html_blocks{$key} = $1;
 		my $nr_of_lines = $1 =~ tr/\n//;
 		++$nr_of_lines; # num lines == num newlines + 1
-		$key . '_L_' . $nr_of_lines;
+		$key . 'XLX' . $nr_of_lines;
 		}egmx;
 
 	# Pick up footnote text, put in link to where footnote will be mentioned.
@@ -1553,12 +1559,12 @@ qr/p|div|h[1-6]|blockquote|pre|table|dl|ol|ul|script|noscript|form|fieldset|ifra
 		my $idProper = $2;
 		my $nr_of_lines = $note =~ tr/\n//;
 		++$nr_of_lines;
-		my $key = '__FN__' . $idProper . '_L_' . $nr_of_lines . '_IND_' . $index++;
+		my $key = 'XXFNXX' . $idProper . 'XLX' . $nr_of_lines . 'XINDX' . $index++;
 		
 		my $backLink = "<a href=\"#fnref_BACKREF_\" onclick=\"scrollBackToFootnoteRef(this); return(false);\"" . " class=\"footnote-backref\">↩</a>";
 
 		chomp($note);
-		$popupFootnotes{'__FNP__' . $idProper} = $note;
+		$popupFootnotes{'XXFNPXX' . $idProper} = $note;
 		# Add a blank line if it looks like a toothpick [caption] ends the note.
 		# Otherwise the footnote backref doesn't show.
 		if ($note =~ m!\]\s*$!)
@@ -1590,15 +1596,15 @@ sub ReplaceKeysWithHTMLAndFootnotes {
 		# Inline HTML. Either a key by itself on the line or a key in a <td> cell by itself.
 		my $key = '';
 		if (
-			   (index($linesA->[$i], '__HH__') == 0)
-			|| (index($linesA->[$i], '__HH__') > 0 && $linesA->[$i] =~ m!__HH__\d+_L_\d+</td></tr>!)
+			   (index($linesA->[$i], 'XXHHXX') == 0)
+			|| (index($linesA->[$i], 'XXHHXX') > 0 && $linesA->[$i] =~ m!XXHHXX\d+XLX\d+</td></tr>!)
 			)
 			{
 
 			my $lpos = -1;
-			if (($lpos = index($linesA->[$i], '_L_')) > 0)
+			if (($lpos = index($linesA->[$i], 'XLX')) > 0)
 				{
-				my $hhPos = index($linesA->[$i], '__HH__');
+				my $hhPos = index($linesA->[$i], 'XXHHXX');
 				$key = substr($linesA->[$i], $hhPos, $lpos - $hhPos);
 				}
 			}
@@ -1629,8 +1635,8 @@ sub ReplaceKeysWithHTMLAndFootnotes {
 
 			# Check for a following chunk.
 			if (   $i < $numLines - 1
-				&& index($linesA->[$i + 1], '__HH__') == 0
-				&& index($linesA->[$i + 1], '_L_') > 0)
+				&& index($linesA->[$i + 1], 'XXHHXX') == 0
+				&& index($linesA->[$i + 1], 'XLX') > 0)
 				{
 				$putStartTable = 0;
 				}
@@ -1662,7 +1668,7 @@ sub ReplaceKeysWithHTMLAndFootnotes {
 			$linesA->[$i] =~ s{
 				(\[\^(\w+)](?=[^:]|$))
 				}{
-					if (defined($popupFootnotes{'__FNP__' . $2}))
+					if (defined($popupFootnotes{'XXFNPXX' . $2}))
 						{
 						if (!defined($referenceSeen{$2}))
 							{
@@ -1712,7 +1718,7 @@ sub ReplaceKeysWithHTMLAndFootnotes {
 		foreach my $key (sort {FootnoteIndexComp($a, $b)} keys %footnotes)
 			{
 			my $isReferenced = 0;
-			if ($key =~ m!__FN__(\w+?)_L_!)
+			if ($key =~ m!XXFNXX(\w+?)XLX!)
 				{
 				my $idProper = $1;
 				if (defined($newIdForOld{$idProper}))
@@ -1750,10 +1756,10 @@ sub ReplaceKeysWithHTMLInsideFootnotes {
 		# Inline HTML.
 		my $key  = '';
 		my $hpos = -1;
-		if (($hpos = index($linesA->[$i], '__HH__')) >= 0)
+		if (($hpos = index($linesA->[$i], 'XXHHXX')) >= 0)
 			{
 			my $lpos = -1;
-			if (($lpos = index($linesA->[$i], '_L_')) > $hpos)
+			if (($lpos = index($linesA->[$i], 'XLX')) > $hpos)
 				{
 				$key = substr($linesA->[$i], $hpos, $lpos - $hpos);
 				}
@@ -1773,8 +1779,8 @@ sub ReplaceKeysWithHTMLInsideFootnotes {
 			my $rep = $g_html_blocks{$key};
 			if ($rep =~ m!<div class\="mermaid">!)
 				{
-				$rep =~ s!<div class\="mermaid">!__START_MERMAID__!;
-				$rep =~ s!</div>!__END_MERMAID__!;
+				$rep =~ s!<div class\="mermaid">!XXSTART_MERMAIDXX!;
+				$rep =~ s!</div>!XXEND_MERMAIDXX!;
 				}
 
 			# Check for a preceding chunk.
@@ -1785,8 +1791,8 @@ sub ReplaceKeysWithHTMLInsideFootnotes {
 
 			# Check for a following chunk.
 			if (   $i < $numLines - 1
-				&& index($linesA->[$i + 1], '__HH__') >= 0
-				&& index($linesA->[$i + 1], '_L_') > 0)
+				&& index($linesA->[$i + 1], 'XXHHXX') >= 0
+				&& index($linesA->[$i + 1], 'XLX') > 0)
 				{
 				$putStartTable = 0;
 				}
@@ -1821,7 +1827,7 @@ sub ReplaceKeysWithHTMLInsideFootnotes {
 		}
 }
 
-# Used to skip user-entered instances of __HH__... at a line start.
+# Used to skip user-entered instances of XXHHXX... at a line start.
 sub InlineHTMLKeyIsDefined {
 	my ($key) = @_;
 	my $result = defined($g_html_blocks{$key}) ? 1 : 0;
@@ -1918,7 +1924,7 @@ sub GlossedPopupForFootnote {
 	my ($idProper, $newIndex, $filePath, $includeMermaid) = @_;
 	my $gloss = '';
 
-	my $key = '__FNP__' . $idProper;
+	my $key = 'XXFNPXX' . $idProper;
 	if (defined($popupFootnotes{$key}))
 		{
 		my $footnote = $popupFootnotes{$key};
@@ -1961,7 +1967,7 @@ sub GlossedPopupForFootnote {
 	return ($gloss);
 }
 
-# Key: my $key = '__FN__' . $2 . '_L_' . $nr_of_lines . '_IND_' . $index++;
+# Key: my $key = 'XXFNXX' . $2 . 'XLX' . $nr_of_lines . 'XINDX' . $index++;
 # Compare NEW index values to order by new index.
 sub FootnoteIndexComp {
 	my ($keyA, $keyB) = @_;
@@ -1970,8 +1976,8 @@ sub FootnoteIndexComp {
 	my $pos    = -1;
 	my $rpos   = -1;
 
-	if (   ($pos = index($keyA, '__FN__')) == 0
-		&& ($rpos = index($keyA, '_L_')) > 0)
+	if (   ($pos = index($keyA, 'XXFNXX')) == 0
+		&& ($rpos = index($keyA, 'XLX')) > 0)
 		{
 		my $oldIndex = substr($keyA, $pos + 6, $rpos - $pos - 6);
 		if (defined($newIdForOld{$oldIndex}))
@@ -1980,8 +1986,8 @@ sub FootnoteIndexComp {
 			}
 		}
 
-	if (   ($pos = index($keyB, '__FN__')) == 0
-		&& ($rpos = index($keyB, '_L_')) > 0)
+	if (   ($pos = index($keyB, 'XXFNXX')) == 0
+		&& ($rpos = index($keyB, 'XLX')) > 0)
 		{
 		my $oldIndex = substr($keyB, $pos + 6, $rpos - $pos - 6);
 		if (defined($newIdForOld{$oldIndex}))
@@ -2021,9 +2027,9 @@ sub AddEmphasis {
 	# to prevent bolding "*this, but *this doesn't always" etc.
 	$$lineR =~ s!\*\*(.*?[^\s])\*\*!<strong>$1</strong>!g;
 	$$lineR =~ s!\*(.*?[^\s\*])\*!<em>$1</em>!g;
-	# $$lineR =~ s{(?<!\w)___([^\s_](?:.*?_?[^\s_])?)___(?!\w)}{<strong><em>$1</em></strong>}g;
-	# $$lineR =~ s{(?<!\w)__([^\s_](?:.*?_?[^\s_])?)__(?!\w)}{<strong>$1</strong>}g;
-	# $$lineR =~ s{(?<!\w)_([^\s_](?:.*?[^\s_])?)_(?!\w)}{<em>$1</em>}g;
+	$$lineR =~ s{(?<!\w)___([^\s_](?:.*?_?[^\s_])?)___(?!\w)}{<strong><em>$1</em></strong>}g;
+	$$lineR =~ s{(?<!\w)__([^\s_](?:.*?_?[^\s_])?)__(?!\w)}{<strong>$1</strong>}g;
+	$$lineR =~ s{(?<!\w)_([^\s_](?:.*?[^\s_])?)_(?!\w)}{<em>$1</em>}g;
 
 	# Some "markdown": make TODO etc prominent.
 	# CSS for .textSymbol has font-family: "Segoe UI Symbol", that font has better looking
@@ -2239,8 +2245,8 @@ sub OrderedList {
 		}
 	else
 		{
-		# A blank line or line that doesn't start with a space or tab restarts the auto numbering.
-		if ($$lineR =~ m!^\s*$! || $$lineR !~ m!^\s!)
+		# A blank line or line that doesn't start with a space or tab restarts the auto numbering. Revision, no restart for an immediate unordered list item.
+		if ($$lineR =~ m!^\s*$! || $$lineR !~ m!^\s! || $$lineR !~ m!^\s*([-+*][-+*]*)\s+([^-].+)$!)
 			{
 			$$listNumberR    = 0;
 			$$subListNumberR = 0;
@@ -4852,8 +4858,8 @@ sub EndHtmlFile {
 
 	my $topJS = <<'DONEIT';
 <script>
-let thePath = '_PATH_';
-let theEncodedPath = '_ENCODEDPATH_';
+let thePath = 'XPATHX';
+let theEncodedPath = 'XENCODEDPATHX';
 let usingCM = false;
 let cmTextHolderName = 'scrollTextRightOfContents';
 let specialTextHolderName = 'specialScrollTextRightOfContents';
@@ -4865,13 +4871,13 @@ let weAreRemote = false;
 let errorID = "editor_error";
 let highlightItems = [];
 let b64ToggleImage = '_B64TOGGLEIMAGE';
-let selectedTocId = '_SELECTEDTOCID_';
-let doubleClickTime = _DOUBLECLICKTIME_;
+let selectedTocId = 'XSELECTEDTOCIDX';
+let doubleClickTime = XDOUBLECLICKTIMEX;
 let useLolight = true;
 let weAreStandalone = true;
 const textDiffChangedLines = [];
-let usingMathJax = _USINGMATHJAX_;
-let usingMermaid = _USINGMERMAID_;
+let usingMathJax = XUSINGMATHJAXX;
+let usingMermaid = XUSINGMERMAIDX;
 </script>
 <script>
 	// Call fn when ready.
@@ -4903,29 +4909,29 @@ DONEIT
 	my $b64ToggleImage = '';
 	ImageBase64('707788g4.png', '', \$b64ToggleImage);
 	$b64ToggleImage =~ s!\n!!g;                     # JS doesn't like the \n inside the image string
-	$topJS          =~ s!_PATH_!$filePath!g;
-	$topJS          =~ s!_ENCODEDPATH_!$ctrlSPath!g;
+	$topJS          =~ s!XPATHX!$filePath!g;
+	$topJS          =~ s!XENCODEDPATHX!$ctrlSPath!g;
 	$topJS          =~ s!_B64TOGGLEIMAGE!$b64ToggleImage!g;
 	# Hilight class for table of contents selected element - see also non_cm_test.css
 	# and cm_viewer.css.
-	$topJS =~ s!_SELECTEDTOCID_!tocitup!;
+	$topJS =~ s!XSELECTEDTOCIDX!tocitup!;
 	# Double click time.
 	my $dtime = DoubleClickTime();
-	$topJS =~ s!_DOUBLECLICKTIME_!$dtime!;
+	$topJS =~ s!XDOUBLECLICKTIMEX!$dtime!;
 
 	my $useMathJaxValue = 'false';
 	if ($shouldIncludeMathJax)
 		{
 		$useMathJaxValue = 'true';
 		}
-	$topJS =~ s!_USINGMATHJAX_!$useMathJaxValue!;
+	$topJS =~ s!XUSINGMATHJAXX!$useMathJaxValue!;
 
 	my $useMermaidValue = 'false';
 	if ($includeMermaid)
 		{
 		$useMermaidValue = 'true';
 		}
-	$topJS =~ s!_USINGMERMAID_!$useMermaidValue!;
+	$topJS =~ s!XUSINGMERMAIDX!$useMermaidValue!;
 
 	$$contents_R .= $topJS;
 
@@ -5281,7 +5287,7 @@ sub AddGlossaryHints {
 		$repStartPos[0] = 0;
 		$numReps        = 1;
 		AddGlossaryEntriesToFootnotePopup($context, \@repStr, \@repLen, \@repStartPos, 0);
-		#AddSecondaryGlossaryEntries($context, \@repStr, \@repLen, \@repStartPos, 0, '_INPOPUP_');
+		#AddSecondaryGlossaryEntries($context, \@repStr, \@repLen, \@repStartPos, 0, 'XINPOPUPX');
 		}
 	else
 		{
@@ -5341,7 +5347,7 @@ sub EvaluateGlossaryCandidates {
 			{
 			$doingSecondaryPopup = 1;
 			}
-		# if ($termToSkip eq '_INPOPUP_')
+		# if ($termToSkip eq 'XINPOPUPX')
 		# 	{
 		# 	$doingSecondaryPopup = 1;
 		# 	}
@@ -5352,7 +5358,7 @@ sub EvaluateGlossaryCandidates {
 		}
 
 	my $inFootnoteBody = 0;    # Not used at the moment.
-	if (index($line, '<td n="') < 0 || index($line, 'class="_FOOTNOTE_"') > 0)
+	if (index($line, '<td n="') < 0 || index($line, 'class="XFOOTNOTEX"') > 0)
 		{
 		$inFootnoteBody = 1;
 		}
@@ -5364,7 +5370,7 @@ sub EvaluateGlossaryCandidates {
 
 	if (defined($termToSkip) && $termToSkip ne '')
 		{
-		if ($termToSkip eq '_INPOPUP_' || $termToSkip eq '_IN_TERT_POPUP')
+		if ($termToSkip eq 'XINPOPUPX' || $termToSkip eq '_IN_TERT_POPUP')
 			{
 			$doingFootnotePopup = 1;
 			}
@@ -5622,7 +5628,7 @@ sub AddSecondaryGlossaryEntries {
 
 sub AddGlossaryEntriesToFootnotePopup {
 	my ($context, $repStrA, $repLenA, $repStartPosA, $i) = @_;
-	my $termToSkip = '_INPOPUP_';
+	my $termToSkip = 'XINPOPUPX';
 
 	my $line = $repStrA->[$i];
 	my @repStrTWO;    # new link, eg <a href="#Header_within_doc">#Header within doc</a>
@@ -5634,7 +5640,7 @@ sub AddGlossaryEntriesToFootnotePopup {
 	my %DefinitionSeenOnLine;
 	SkipAltTerms($line, \%DefinitionSeenOnLine);
 
-	# $termToSkip _INPOPUP_ means GetReplacementHint does secondary popup replacement
+	# $termToSkip XINPOPUPX means GetReplacementHint does secondary popup replacement
 	EvaluateGlossaryCandidates($line, $context, \@repStrTWO, \@repLenTWO, \@repStartPosTWO,
 		$termToSkip, \%DefinitionSeenOnLine);
 
@@ -5751,10 +5757,10 @@ sub GetReplacementHint {
 					. $popupWrapperClass
 					. "&quot;>$originalText<span class=&quot;"
 					. $popupContentClass
-					. "&quot;>___GLOSS_GOES_HERE___</span></span>";
+					. "&quot;>XXXGLOSS_GOES_HEREXXX</span></span>";
 				$result = uri_escape_utf8($result);
 				my $imageElement = "&quot;$bin64Img&quot;";
-				$result =~ s!___GLOSS_GOES_HERE___!$imageElement!;
+				$result =~ s!XXXGLOSS_GOES_HEREXXX!$imageElement!;
 
 				}
 			else
@@ -5842,13 +5848,13 @@ sub GetReplacementHint {
 				. $popupWrapperClass
 				. "&quot;>$originalText<span class=&quot;"
 				. $popupContentClass
-				. "&quot;>___GLOSS_GOES_HERE___</span></span>";
+				. "&quot;>XXXGLOSS_GOES_HEREXXX</span></span>";
 			if (!$doingFootnotePopup)
 				{
 				$result = uri_escape_utf8($result);
 				}
 			#$result = uri_escape_utf8($result);
-			$result =~ s!___GLOSS_GOES_HERE___!$gloss!;
+			$result =~ s!XXXGLOSS_GOES_HEREXXX!$gloss!;
 			}
 		else
 			{

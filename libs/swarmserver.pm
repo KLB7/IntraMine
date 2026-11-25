@@ -276,12 +276,12 @@ sub MakeTopNavTemplate {
 			my $overdueCount = ToDoOverdueCount();
 			my $overdue      = ($overdueCount > 0) ? " [$overdueCount]" : '';
 			$entry =
-"<li$pageName$hideShowClass><a href='_RESTRICTED_$pageName'>$pageName$overdue</a></li>\n";
+"<li$pageName$hideShowClass><a href='XRESTRICTEDX$pageName'>$pageName$overdue</a></li>\n";
 			}
 		else
 			{
 			$entry =
-				"<li$pageName$hideShowClass><a href='_RESTRICTED_$pageName'>$pageName</a></li>\n";
+				"<li$pageName$hideShowClass><a href='XRESTRICTEDX$pageName'>$pageName</a></li>\n";
 			}
 		$theTopNav .= $entry;
 		}
@@ -322,7 +322,7 @@ sub TopNav {
 	my $FULL_ACCESS_STR = CVal('FULL_ACCESS_STR');
 	my $mainServerIP    = ServerAddress();
 	my $mainServerPort  = MainServerPort();
-	$theTopNav =~ s!_RESTRICTED_!http://$mainServerIP:$mainServerPort/${FULL_ACCESS_STR}!g;
+	$theTopNav =~ s!XRESTRICTEDX!http://$mainServerIP:$mainServerPort/${FULL_ACCESS_STR}!g;
 	# Set current page.
 	$theTopNav =~ s!$currentPageName!$currentPageName class=\"current\"!;
 	$theTopNav =~ s!<li\w+!<li!g;
@@ -342,7 +342,7 @@ sub TopNavForRefresh {
 	my $FULL_ACCESS_STR = CVal('FULL_ACCESS_STR');
 	my $mainServerIP    = ServerAddress();
 	my $mainServerPort  = MainServerPort();
-	$theTopNav =~ s!_RESTRICTED_!http://$mainServerIP:$mainServerPort/${FULL_ACCESS_STR}!g;
+	$theTopNav =~ s!XRESTRICTEDX!http://$mainServerIP:$mainServerPort/${FULL_ACCESS_STR}!g;
 	# Set current page.
 	$theTopNav =~ s!$currentPageName!$currentPageName class=\"current\"!;
 	$theTopNav =~ s!<li\w+!<li!g;
@@ -541,26 +541,26 @@ sub PortsAndShortNameForJavaScript {
 	my $result = <<'FINIS';
 
 <script>
-let theMainPort = '_THEMAINPORT_';
-let mainIP = '_THEHOST_';
+let theMainPort = 'XTHEMAINPORTX';
+let mainIP = 'XTHEHOSTX';
 let theHost = mainIP;
-let shortServerName = '_SHORTSERVERNAME_';
+let shortServerName = 'XSHORTSERVERNAMEX';
 let sseServerShortName = 'SSE_SERVER_SHORT_NAME';
 // Added for talking to the WebSockets server
 let wsShortName = 'WS';
-let ourSSListeningPort = '_OURSSLISTENINGPORT_';
+let ourSSListeningPort = 'XOURSSLISTENINGPORTX';
 </script>
 
 FINIS
 
 	my $host               = ServerAddress();
 	my $sseServerShortName = CVal('ACTIVITY_MONITOR_SHORT_NAME');
-	$result =~ s!_THEMAINPORT_!$MainPort!;
-	$result =~ s!_THEHOST_!$host!g;
-	$result =~ s!_SHORTSERVERNAME_!$OurShortName!;
+	$result =~ s!XTHEMAINPORTX!$MainPort!;
+	$result =~ s!XTHEHOSTX!$host!g;
+	$result =~ s!XSHORTSERVERNAMEX!$OurShortName!;
 	$result =~ s!SSE_SERVER_SHORT_NAME!$sseServerShortName!;
 	my $port = OurListeningPort();
-	$result =~ s!_OURSSLISTENINGPORT_!$port!;
+	$result =~ s!XOURSSLISTENINGPORTX!$port!;
 
 	return ($result);
 }
@@ -654,7 +654,7 @@ sub MainLoop {
 	my $sname = OurShortName();
 	#my $mainName       = MainServerName();
 	my $checkinMessage = "$sname" . "_checking_in";
-	#my $checkinMessage = "PUBLISH__TS_" . $mainName . "_TE_" . "$sname" . "_checking_in";
+	#my $checkinMessage = "PUBLISH__TS_" . $mainName . "XTEX" . "$sname" . "_checking_in";
 	# OUT not needed $WebSockIsUp = WebSocketSend($checkinMessage);
 
 	# Now ok to call WebSocketSend().
@@ -1517,7 +1517,7 @@ sub GetResultFromFile {
 
 	my $trimmedObj = RightmostWantedPartialPath($obj);
 
-	$trimmedObj =~ s!__SPCE__! !g;
+	$trimmedObj =~ s!XXSPCEXX! !g;
 	$trimmedObj =~ s!%2B!+!gi;
 	#$trimmedObj =~ s!%25!%!g;
 	#my $raw_bytes = uri_unescape($trimmedObj);
@@ -1658,7 +1658,7 @@ sub GetImageResult {
 	my $filePath = $obj;
 	$filePath =~ s!^/!!;    # vs substr($obj, 1);
 							#$filePath =~ s!%25!%!g;
-							# $filePath =~ s!__SPCE__! !g;
+							# $filePath =~ s!XXSPCEXX! !g;
 							# $filePath =~ s!%2B!+!gi;
 							# my $raw_bytes = uri_unescape($filePath);
 							# $filePath = decode('UTF-8', $raw_bytes);
@@ -2480,8 +2480,8 @@ sub GetTextFile {
 
 # (This is experimental, use it only if you're bored.)
 # GetStandardPageLoader(): see eg intramine_eventsserver.pl#EventsPage() for an example.
-# Generic LoadHeaderFilesAndGo(), replaces _LOADANDGO_ at top of result page.
-# _LOADITEMS_, _ERRORID_, _THEHOST_, _THEPORT_ below are replaced here by supplied args.
+# Generic LoadHeaderFilesAndGo(), replaces XLOADANDGOX at top of result page.
+# XLOADITEMSX, XERRORIDX, XTHEHOSTX, XTHEPORTX below are replaced here by supplied args.
 # $loadItems should contain at most one 'req=content'.
 sub GetStandardPageLoader {
 	my ($loadItems, $contentID, $host, $port) = @_;    # contentID is also errorID
@@ -2499,9 +2499,9 @@ function ready(fn) {
 		}
 	}
 
-var loadItems = [_LOADITEMS_];
+var loadItems = [XLOADITEMSX];
 var itemIndex = 0;
-var contentID = '_CONTENT_';
+var contentID = 'XCONTENTX';
 var errorID = contentID;
 
 ready(LoadHeaderFilesAndGo);
@@ -2537,24 +2537,24 @@ function LoadHeaderFilesAndGo() {
 		if ( (mtch = /^req\=content/.exec(nextItem)) !== null )
 			{
 			isContentRequest = true;
-			request.open('get', 'http://_THEHOST_:_THEPORT_/?' + nextItem, true);
+			request.open('get', 'http://XTHEHOSTX:XTHEPORTX/?' + nextItem, true);
 			}
 		else if ( (mtch = /^req\=/.exec(nextItem)) !== null ) // js or css, streamed, with optional trailing args
 			{
 			var jsMtch = /js(\&|$)/.exec(nextItem); // req=somejs or req=somejs&arg2=77...
 			isJS = (jsMtch !== null);
 			isCSS = !isJS;
-			request.open('get', 'http://_THEHOST_:_THEPORT_/?' + nextItem, true);
+			request.open('get', 'http://XTHEHOSTX:XTHEPORTX/?' + nextItem, true);
 			}
 		else if ( (mtch = /\.js$/.exec(nextItem)) !== null ) //js, from disk
 			{
 			isJS = true;
-			request.open('get', 'http://_THEHOST_:_THEPORT_/?req=js&file=_JS_DIR_' + nextItem, true);
+			request.open('get', 'http://XTHEHOSTX:XTHEPORTX/?req=js&file=XJS_DIRX' + nextItem, true);
 			}
 		else if ( (mtch = /\.css$/.exec(nextItem)) !== null ) //css, from disk
 			{
 			isCSS = true;
-			request.open('get', 'http://_THEHOST_:_THEPORT_/?req=css&file=_CSS_DIR_' + nextItem, true);
+			request.open('get', 'http://XTHEHOSTX:XTHEPORTX/?req=css&file=XCSS_DIRX' + nextItem, true);
 			}
 		else
 			{
@@ -2644,12 +2644,12 @@ function tailEnd() {
 	}
 
 FINIS
-	$standardPageLoader =~ s!_LOADITEMS_!$loadItems!;
-	$standardPageLoader =~ s!_CONTENT_!$contentID!;
-	$standardPageLoader =~ s!_THEHOST_!$host!g;
-	$standardPageLoader =~ s!_THEPORT_!$port!g;
-	$standardPageLoader =~ s!_JS_DIR_!$JS_DIR/!g; # OK that trailing slash is a bit ugly. Mea culpa.
-	$standardPageLoader =~ s!_CSS_DIR_!$CSS_DIR/!g;    # Ditto.
+	$standardPageLoader =~ s!XLOADITEMSX!$loadItems!;
+	$standardPageLoader =~ s!XCONTENTX!$contentID!;
+	$standardPageLoader =~ s!XTHEHOSTX!$host!g;
+	$standardPageLoader =~ s!XTHEPORTX!$port!g;
+	$standardPageLoader =~ s!XJS_DIRX!$JS_DIR/!g; # OK that trailing slash is a bit ugly. Mea culpa.
+	$standardPageLoader =~ s!XCSS_DIRX!$CSS_DIR/!g;    # Ditto.
 
 	return ($standardPageLoader);
 }

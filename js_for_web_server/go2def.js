@@ -9,7 +9,7 @@ let defStartingY = 0;
 let maximumDeltaX = 30;
 let maximumDeltaY = 30;
 let mouseHasMovedALot = false;
-let definitionMouseMoveTimeout = 250; // milliseconds
+let definitionMouseMoveTimeout = 750; // milliseconds
 let waitCursorDivName = 'scrollAdjustedHeight';
 let waitClassName = 'cursorWait';
 

@@ -15,12 +15,14 @@ let toggleHitsButtonID = "sihits";
 // Add CodeMirror markers for all instances of the initial items to be highlighted.
 function highlightInitialItems() {
 	let cmDoc = myCodeMirror.doc;
+	
 	// highlightItems: array of [cmline, charStart, charEnd].
 
 	if (!initialSearchHitsAreShowing && highlightItems.length > 0)
 		{
 		// Speed up display considerably by queuing redraw ops.
-		myCodeMirror.startOperation();
+		// Revision, removed, this damages text selection sometimes.
+		//myCodeMirror.startOperation();
 
 		for (let i = 0; i < highlightItems.length; ++i)
 			{
@@ -39,8 +41,8 @@ function highlightInitialItems() {
 			markerArray.push(thisMarker);
 			}
 
-		// Draw all the changes at once.
-		myCodeMirror.endOperation();
+		// Draw all the changes at once. Removed, see above.
+		//myCodeMirror.endOperation();
 				
 		setTimeout(function() {
 			addInitialCmScrollMarkers(scrollMarkerClass);

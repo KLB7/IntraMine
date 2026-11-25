@@ -32,7 +32,7 @@ use Image::Size;
 
 # A class to signal we are in a footnote body.
 # See intramine_glossary.pm#EvaluateGlossaryCandidates() near the top.
-my $FOOTNOTE_CLASS = ' class="_FOOTNOTE_"';
+my $FOOTNOTE_CLASS = ' class="XFOOTNOTEX"';
 
 # Popup definition image cache.
 my $ImageKeyBase;      # Typ '__img__cache__'
@@ -226,8 +226,8 @@ sub Gloss {
 		# See if we're entering or leaving a code block.
 		# A code block starts with 'CODE' on a line by itself,
 		# and ends with 'ENDCODE' on a line by itself.
-		# CODE/ENDCODE is replaced by '_STARTCB_FL_',
-		# and intervening lines have '_STARTCB_' added
+		# CODE/ENDCODE is replaced by 'XSTARTCB_FLX',
+		# and intervening lines have 'XSTARTCBX' added
 		# at the beginning. Later, viewerStart.js#finishStartup()
 		# will delete the markers and wrap lines in <pre> elements,
 		# and lolight will style them when the page is ready.
@@ -243,13 +243,13 @@ sub Gloss {
 				)
 				{
 				$inACodeBlock = 1;
-				$lines[$i] = '_STARTCB_FL_';
+				$lines[$i] = 'XSTARTCB_FLX';
 				}
 			elsif ($lines[$i] eq 'ENDCODE'
 				|| ($inACodeBlock == 1 && $lines[$i] =~ m!^ {0,3}````*\s*$!)
 				|| ($inACodeBlock == 1 && $lines[$i] =~ m!^ {0,3}~~~~*\s*$!))
 				{
-				$lines[$i] = '_STARTCB_FL_';
+				$lines[$i] = 'XSTARTCB_FLX';
 				$inACodeBlock = 0;
 				}
 			}
@@ -258,15 +258,15 @@ sub Gloss {
 		# viewerStart.js#finishStartup().
 		if ($inACodeBlock == 1)
 			{
-			if ($lines[$i] ne '_STARTCB_FL_')
+			if ($lines[$i] ne 'XSTARTCB_FLX')
 				{
 				if ($lines[$i] eq '')
 					{
-					$lines[$i] = '_STARTCB_ ' . $lines[$i] . '_ENDCB_';
+					$lines[$i] = 'XSTARTCBX ' . $lines[$i] . 'XENDCBX';
 					}
 				else
 					{
-					$lines[$i] = '_STARTCB_' . $lines[$i] . '_ENDCB_';
+					$lines[$i] = 'XSTARTCBX' . $lines[$i] . 'XENDCBX';
 					}
 				}
 			}
@@ -278,7 +278,13 @@ sub Gloss {
 			if (index($lines[$i], '    ') == 0)
 				{
 				$lines[$i]    = substr($lines[$i], 4);
-				$lines[$i]    = '_STARTCB_ ' . $lines[$i] . '_ENDCB_';
+				$lines[$i]    = 'XSTARTCBX ' . $lines[$i] . 'XENDCBX';
+				$inACodeBlock = 2;
+				}
+			elsif (index($lines[$i], "\t") == 0)
+				{
+				$lines[$i]    = substr($lines[$i], 1);
+				$lines[$i]    = 'XSTARTCBX ' . $lines[$i] . 'XENDCBX';
 				$inACodeBlock = 2;
 				}
 			else
@@ -494,8 +500,8 @@ sub Gloss {
 
 							$lines[$iInitial] =~ s!$remStart!!;
 							$lines[$iInitial] =~ s!$remEnd!!;
-							$startMath = '_START_MATH_';
-							$endMath   = '_END_MATH_';
+							$startMath = 'XSTART_MATHX';
+							$endMath   = 'XEND_MATHX';
 							}
 
 						$lines[$iInitial] =
@@ -724,7 +730,7 @@ s!<table!<div style='background-color: #F2F8F2; width: calc(100% - $marginLeft);
 
 			# Then wrap the line in a new table.
 			# Typical line incoming:
-			# <tr class='_FOOTNOTE_'><td>This is a test.</td></tr>
+			# <tr class='XFOOTNOTEX'><td>This is a test.</td></tr>
 			# Put bq_fn, bq1_fn (block quote footnote) class on td,
 			# to add background-color.
 			# Add a div class bq_fn_div, 1 2 3 etc to indent and add a border.
@@ -885,9 +891,9 @@ sub MakeHTMLFileForVideo {
 	my $theBody      = VideoFileTemplate();
 	my $justFileName = FileNameFromPath($videoPath);
 	my $videoElement = VideoElement($justFileName);
-	$theBody =~ s!_TITLE_!$justFileName!;
-	$theBody =~ s!_TITLEHEADER_!$justFileName!;
-	$theBody =~ s!_FILECONTENTS_!$videoElement!;
+	$theBody =~ s!XTITLEX!$justFileName!;
+	$theBody =~ s!XTITLEHEADERX!$justFileName!;
+	$theBody =~ s!XFILECONTENTSX!$videoElement!;
 	SaveTempVideoFile($filePath, $theBody);
 }
 
@@ -909,14 +915,14 @@ use ExportAbove;
 sub horribleUnescape {
 	my ($text) = @_;
 
-	$text =~ s!_EQR_!\=!g;
-	$text =~ s!_DQR_!\"!g;
-	$text =~ s!_SQR_!\'!g;
-	$text =~ s!_PSR_!\+!g;
-	$text =~ s!_PCR_!\%!g;
-	$text =~ s!_AMR_!\&!g;
-	$text =~ s!_TR_!\t!g;    # true tab, as opposed to \t
-	$text =~ s!_BSR_!\\!g;
+	$text =~ s!XEQRX!\=!g;
+	$text =~ s!XDQRX!\"!g;
+	$text =~ s!XSQRX!\'!g;
+	$text =~ s!XPSRX!\+!g;
+	$text =~ s!XPCRX!\%!g;
+	$text =~ s!XAMRX!\&!g;
+	$text =~ s!XTRX!\t!g;    # true tab, as opposed to \t
+	$text =~ s!XBSRX!\\!g;
 
 	return ($text);
 }
@@ -924,14 +930,14 @@ sub horribleUnescape {
 sub horribleEscape {
 	my ($text) = @_;
 
-	$text =~ s!\=!_EQR_!g;
-	$text =~ s!\"!_DQR_!g;
-	$text =~ s!\'!_SQR_!g;
-	$text =~ s!\+!_PSR_!g;
-	$text =~ s!\%!_PCR_!g;
-	$text =~ s!\&!_AMR_!g;
-	$text =~ s!\t!_TR_!g;    # true tab replaced by placeholder
-	$text =~ s!\\!_BSR_!g;
+	$text =~ s!\=!XEQRX!g;
+	$text =~ s!\"!XDQRX!g;
+	$text =~ s!\'!XSQRX!g;
+	$text =~ s!\+!XPSRX!g;
+	$text =~ s!\%!XPCRX!g;
+	$text =~ s!\&!XAMRX!g;
+	$text =~ s!\t!XTRX!g;    # true tab replaced by placeholder
+	$text =~ s!\\!XBSRX!g;
 
 	return ($text);
 }
@@ -950,9 +956,9 @@ sub AddEmphasis {
 	$$lineR =~ s!\*\*(.*?[^\s])\*\*!<strong>$1</strong>!g;
 	$$lineR =~ s!\*(.*?[^\s\*])\*!<em>$1</em>!g;
 	$$lineR =~ s!~~([^~]+)~~!<del>$1</del>!g;
-	# $$lineR =~ s{(?<!\w)___([^\s_](?:.*?_?[^\s_])?)___(?!\w)}{<strong><em>$1</em></strong>}g;
-	# $$lineR =~ s{(?<!\w)__([^\s_](?:.*?_?[^\s_])?)__(?!\w)}{<strong>$1</strong>}g;
-	# $$lineR =~ s{(?<!\w)_([^\s_](?:.*?[^\s_])?)_(?!\w)}{<em>$1</em>}g;
+	$$lineR =~ s{(?<!\w)___([^\s_](?:.*?_?[^\s_])?)___(?!\w)}{<strong><em>$1</em></strong>}g;
+	$$lineR =~ s{(?<!\w)__([^\s_](?:.*?_?[^\s_])?)__(?!\w)}{<strong>$1</strong>}g;
+	$$lineR =~ s{(?<!\w)_([^\s_](?:.*?[^\s_])?)_(?!\w)}{<em>$1</em>}g;
 
 	# # ***code*** **bold** *italic*  (NOTE __bold__  _italic_ not done, they mess up file paths).
 	# # Require non-whitespace before trailing *, avoiding *this and *that mentions.
@@ -1150,8 +1156,8 @@ sub OrderedList {
 		}
 	else
 		{
-		# A blank line or line that doesn't start with a space or tab restarts the auto numbering.
-		if ($$lineR =~ m!^\s*$! || $$lineR !~ m!^\s!)
+		# A blank line or line that doesn't start with a space or tab restarts the auto numbering. Revision, no restart for an immediate unordered list item.
+		if ($$lineR =~ m!^\s*$! || $$lineR !~ m!^\s! || $$lineR !~ m!^\s*([-+*][-+*]*)\s+([^-].+)$!)
 			{
 			$$listNumberR    = 0;
 			$$subListNumberR = 0;
@@ -2370,11 +2376,11 @@ sub VideoFileTemplate {
 <html lang="en">
 <head>
 <meta http-equiv="content-type" content="text/html; charset=utf-8">
-<title>_TITLE_</title>
+<title>XTITLEX</title>
 </head>
 <body>
-<h2>_TITLEHEADER_</h2>
-_FILECONTENTS_
+<h2>XTITLEHEADERX</h2>
+XFILECONTENTSX
 </body></html>
 FINIS
 
@@ -2387,19 +2393,19 @@ sub VideoElement {
 
 	my $theBody = <<'FINIS';
 <video controls>
-  <source src="_FILEPATH_"_MIMETYPE_ />
+  <source src="XFILEPATHX"XMIMETYPEX />
   <p>Sorry, your browser doesn't support this video.</p>
 </video>
 FINIS
 
-	$theBody =~ s!_FILEPATH_!./$fileName!;
+	$theBody =~ s!XFILEPATHX!./$fileName!;
 	my $mimeType    = VideoMimeTypeForFileName($fileName);
 	my $mimeTypeAtt = '';
 	if ($mimeType ne '')
 		{
 		$mimeTypeAtt = " type='$mimeType'";
 		}
-	$theBody =~ s!_MIMETYPE_!$mimeTypeAtt!;
+	$theBody =~ s!XMIMETYPEX!$mimeTypeAtt!;
 
 	return ($theBody);
 }
@@ -2697,8 +2703,8 @@ sub GetTextFileRepForStandaloneGloss {
 	$displayedLinkName =~ s!&amp;!\&!g;
 
 	$$repStringR =
-		  "<a href=_SQR_./$viewerPath$anchorWithNum"
-		. "_SQR_ target=_SQR__blank_SQR_>$displayedLinkName</a>";
+		  "<a href=XSQRX./$viewerPath$anchorWithNum"
+		. "XSQRX target=_SQR__blank_SQR_>$displayedLinkName</a>";
 	# $$repStringR =
 	# 	"<a href=\"./$viewerPath$anchorWithNum\" target=\"_blank\">$displayedLinkName</a>";
 }
@@ -2726,7 +2732,7 @@ sub GetImageFileRepGloss {
 		# TEST ONLY
 		#print("Path: |$fullPath|\n");
 
-		#$fullPath =~ s! !__SPCE__!g;
+		#$fullPath =~ s! !XXSPCEXX!g;
 		GetOptionallyLoadedImageFileRep($serverAddr, $mainServerPort, $fullPath,
 			$repStringR, $doNotCacheImages);
 		return;
@@ -2736,7 +2742,6 @@ sub GetImageFileRepGloss {
 	$fullPath =~ s!\\!/!g;
 	$fullPath =~ s!%!%25!g;
 	$fullPath =~ s!\+!\%2B!g;
-
 
 	my $host              = $serverAddr;
 	my $port              = $mainServerPort;

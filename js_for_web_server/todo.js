@@ -456,21 +456,21 @@ function generateElement(params) {
 }
 
 // Apply lolight to CODE/ENDCODE chunks. Along the way, CODE and ENDCODE
-// have been changed to _STARTCB_FL_ and intervening actual code lines
-// have been wrapped in _STARTCB_ / _ENDCB_ (see gloss.pm#Gloss()).
+// have been changed to XSTARTCB_FLX and intervening actual code lines
+// have been wrapped in XSTARTCBX / XENDCBX (see gloss.pm#Gloss()).
 function putInLolightForItem(text) {
 	if (typeof lolight !== 'undefined')
 		{
-		text = text.replaceAll("_STARTCB_FL_", "");
-		text = text.replace(/_STARTCB_(.*?)_ENDCB_/g, (match) => {return lolightit(match)});
+		text = text.replaceAll("XSTARTCB_FLX", "");
+		text = text.replace(/XSTARTCBX(.*?)XENDCBX/g, (match) => {return lolightit(match)});
 		}
 	return(text);
 }
 
 // Man, this one was fun.
 function lolightit(text) {
-	text = text.replace("_STARTCB_", "");
-	text = text.replace("_ENDCB_", "");
+	text = text.replace("XSTARTCBX", "");
+	text = text.replace("XENDCBX", "");
 	text = decodeURIComponent(text);
 	let tokArr = lolight.tok(text);
 	let highlightedHtml = lolightTokWrapped(tokArr);

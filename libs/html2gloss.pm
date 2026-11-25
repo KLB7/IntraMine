@@ -193,19 +193,19 @@ sub endHandler {
 		if ($self->{'TEXT_TYPE'} == $kMain)
 			{
 			# Avoid dumping empty or just \s*\-\s* lines if in <li>.
-			if ($self->{CURRENT_LINE} !~ m!^(_INDT_)*\s*\-?\s*$!)
+			if ($self->{CURRENT_LINE} !~ m!^(XINDTX)*\s*\-?\s*$!)
 				#if ($self->{CURRENT_LINE} !~ m!^\s*\-?\s*$!)
 				{
 				# Convert all newlines to spaces
 				$self->{CURRENT_LINE} =~ s!\n! !g;
 				# Strip leading spaces.
-				$self->{CURRENT_LINE} =~ s!((_INDT_)+)\s+!$1!;
+				$self->{CURRENT_LINE} =~ s!((XINDTX)+)\s+!$1!;
 				$self->{CURRENT_LINE} =~ s!^\s+!!;
 
-				# Remove _INDT_ from headings.
+				# Remove XINDTX from headings.
 				if ($self->{HEADING_LEVEL})
 					{
-					$self->{CURRENT_LINE} =~ s!_INDT_!!g;
+					$self->{CURRENT_LINE} =~ s!XINDTX!!g;
 					}
 
 				push @{$self->{LINES}}, $self->{CURRENT_LINE};
@@ -306,14 +306,14 @@ sub textHandler {
 	my $topClass = defined(${$self->{CLASS}}[-1]) ? ${$self->{CLASS}}[-1] : '';
 	my $topHref  = defined(${$self->{HREF}}[-1])  ? ${$self->{HREF}}[-1]  : '';
 
-	# Translate '*'' in text to '__A__' (translated back in intramine_viewer.pl#AddWEmphasis()).
+	# Translate '*'' in text to 'XXAXX' (translated back in intramine_viewer.pl#AddWEmphasis()).
 	# '*' is used to signal *italic*, **bold**, and *!*code*!* for Gloss.
-	$text =~ s!\*!__A__!g;
+	$text =~ s!\*!XXAXX!g;
 
-	# Put _POLB_ (Pod Ordered List Blocker) at beginning of any line that begins with !\s*\d+!
+	# Put XPOLBX (Pod Ordered List Blocker) at beginning of any line that begins with !\s*\d+!
 	# to prevent intramine_viewer.pl#OrderedList() from interpreting the line as an ordered
 	# list item.
-	$text =~ s!(\s*\d+)!_POLB_$1!;
+	$text =~ s!(\s*\d+)!XPOLBX$1!;
 
 	# If we're in a <pre> don't process any contained tags.
 	if ($self->{IN_PRE})
@@ -337,7 +337,7 @@ sub textHandler {
 			{
 			# Have to rep trailing space, otherwise Gloss won't pick up on the text.
 			# This will be turned back into a space by intramine_viewer.pl#GetPrettyTextContents().
-			$text =~ s!\s$!_NBS_!;
+			$text =~ s!\s$!XNBSX!;
 			AddText($self, '**' . $text . '**');
 			}
 		else
@@ -348,13 +348,13 @@ sub textHandler {
 	elsif ($toptag eq 'em' || $toptag eq 'i')
 		{
 		# Have to rep trailing space, otherwise Gloss won't pick up on the text.
-		$text =~ s!\s$!_NBS_!;
+		$text =~ s!\s$!XNBSX!;
 		AddText($self, "*$text*");
 		}
 	elsif ($toptag eq 'strong' || $toptag eq 'b')
 		{
 		# Have to rep trailing space, otherwise Gloss won't pick up on the text.
-		$text =~ s!\s$!_NBS_!;
+		$text =~ s!\s$!XNBSX!;
 		AddText($self, "**$text**");
 		}
 	# <code>: also see start and end handlers. <code> can contain <em> or <strong>
@@ -367,7 +367,7 @@ sub textHandler {
 	elsif ($toptag eq 'dt')
 		{
 		# Have to rep trailing space, otherwise Gloss won't pick up on the text.
-		$text =~ s!\s$!_NBS_!;
+		$text =~ s!\s$!XNBSX!;
 		AddText($self, '**' . $text . '**');
 		}
 	else
@@ -380,7 +380,7 @@ sub textHandler {
 # List text is tracked in the @{$self->{LI_PENDING_LINES}} array.
 # For text in <pre> elements see EmitPre().
 # Other "ordinary" text is tracked in $self->{CURRENT_LINE}.
-# Some attempt at indenting is donehere , for "ordinary" text: zero of more of _INDT_
+# Some attempt at indenting is donehere , for "ordinary" text: zero of more of XINDTX
 # is added at line beginnings, and intramine_viewer.pl#GetPrettyTextContents()
 # removes them while adding an appropriate class to the HTML such as 'onePodIndent'.
 # Lists get ' - ' at the line start, which GetPrettyTextContents() converts to bullets.
@@ -438,7 +438,7 @@ sub AddText {
 		if ($self->{'TEXT_TYPE'} == $kLi)
 			{
 			my $listDepth    = @{$self->{LIST_TYPE}};
-			my $indentMarker = $self->{LAST_INDENT} . '_INDT_';
+			my $indentMarker = $self->{LAST_INDENT} . 'XINDTX';
 
 			if (($stayOnSameLine || $self->{LI_STARTED_BLANK}) && !$dumpLiTextOnNewLine)
 				{
@@ -487,7 +487,7 @@ sub AddText {
 			$self->{AT_PARA_START} = 0;
 			}
 		# Main "ordinary" text: put in in the CURRENT_LINE, together
-		# with an indent marker (zero of more of '_INDT_').
+		# with an indent marker (zero of more of 'XINDTX').
 		else
 			{
 			# Add an indent marker, Gloss will add a class to do the indent.
@@ -521,7 +521,7 @@ sub AddText {
 
 # Emit all text in a <pre>, either straight to the LINES array
 # for non-list text, or stacked on LI_PENDING_LINES for a list item.
-# A <pre> text set of lines begins with '_SPR_' and ends with  '_EPR_'
+# A <pre> text set of lines begins with 'XSPRX' and ends with  'XEPRX'
 # (Start PRe and End PRe).
 # intramine_viewer.pl#GetPrettyTextContents() converts those markers to horizontal
 # rules, and adds a bit of background color to the actual pre lines.
@@ -538,9 +538,9 @@ sub EmitPre {
 	if ($doingList)
 		{
 		my $listDepth    = @{$self->{LIST_TYPE}};
-		my $indentMarker = $self->{LAST_INDENT} . '_INDT_';
+		my $indentMarker = $self->{LAST_INDENT} . 'XINDTX';
 
-		push @{$self->{LI_PENDING_LINES}}, '_SPR_';
+		push @{$self->{LI_PENDING_LINES}}, 'XSPRX';
 		push @{$self->{LI_DEPTH}},         $listDepth;
 		my @lines = split(/\n/, $text);
 		for (my $i = 0 ; $i < @lines ; ++$i)
@@ -555,7 +555,7 @@ sub EmitPre {
 			push @{$self->{LI_PENDING_LINES}}, $indentMarker . $lines[$i];
 			push @{$self->{LI_DEPTH}},         $listDepth;
 			}
-		push @{$self->{LI_PENDING_LINES}}, '_EPR_';
+		push @{$self->{LI_PENDING_LINES}}, 'XEPRX';
 		push @{$self->{LI_DEPTH}},         $listDepth;
 		}
 	else    # push lines out to the final LINES array immediately
@@ -573,7 +573,7 @@ sub EmitPre {
 			{
 			$indentMarker = $self->{LAST_INDENT};
 			}
-		push @{$self->{LINES}}, $indentMarker . '_SPR_';
+		push @{$self->{LINES}}, $indentMarker . 'XSPRX';
 		#push @{$self->{LINES}}, '---';
 		my @lines = split(/\n/, $text);
 		for (my $i = 0 ; $i < @lines ; ++$i)
@@ -587,7 +587,7 @@ sub EmitPre {
 			$lines[$i] =~ s! ! !g;
 			push @{$self->{LINES}}, $indentMarker . $lines[$i];
 			}
-		push @{$self->{LINES}}, $indentMarker . '_EPR_';
+		push @{$self->{LINES}}, $indentMarker . 'XEPRX';
 		#push @{$self->{LINES}}, '---';
 		}
 }
@@ -626,7 +626,7 @@ sub EmitListItem {
 # Return ' - ' for a top-level list item,
 # ' -- ' for a sub-item.
 # See intramine_viewer.pl#UnorderedList() for the resulting HTML.
-# Ordered lists start with '_OLN_. ' or '_OLN_._OLN_ ' for main or sub items.
+# Ordered lists start with 'XOLNX. ' or 'XOLNX.XOLNX ' for main or sub items.
 sub GetListStarter {
 	my ($self, $listDepth) = @_;
 	my $listType = defined(${$self->{LIST_TYPE}}[-1]) ? ${$self->{LIST_TYPE}}[-1] : 'ul';
@@ -648,18 +648,18 @@ sub GetListStarter {
 		{
 		if ($listDepth == 1)
 			{
-			$starter = '_OLN_. ';
+			$starter = 'XOLNX. ';
 			}
 		else    # We only support two levels for lists.
 			{
-			$starter = '_OLN_._OLN_ ';
+			$starter = 'XOLNX.XOLNX ';
 			}
 		}
 
 	return ($starter);
 }
 
-# Return zero or more _INDT_ in a row, to be added at start of current line
+# Return zero or more XINDTX in a row, to be added at start of current line
 # as an indentation level signal.
 # These are counted, removed, and converted to a class when converting Gloss to HTML in
 # intramine_viewer.pl#GetPrettyTextContents().
@@ -678,19 +678,19 @@ sub IndentMarker {
 			{
 			if ($dlDepth == 1)
 				{
-				$indentMarker = '_INDT_';
+				$indentMarker = 'XINDTX';
 				}
 			elsif ($dlDepth == 2)
 				{
-				$indentMarker = '_INDT__INDT_';
+				$indentMarker = 'XINDTXXINDTX';
 				}
 			elsif ($dlDepth == 3)
 				{
-				$indentMarker = '_INDT__INDT__INDT_';
+				$indentMarker = 'XINDTXXINDTXXINDTX';
 				}
 			else
 				{
-				$indentMarker = '_INDT__INDT__INDT__INDT_';
+				$indentMarker = 'XINDTXXINDTXXINDTXXINDTX';
 				}
 			}
 		}
@@ -808,7 +808,7 @@ sub EndAnchor {
 			$refOrId = 'id=' . $Id;
 			}
 
-		$wholeAnchor = '_ALB_' . $AnchorText . '_ARB_' . '_ALP_' . $refOrId . '_ARP_';
+		$wholeAnchor = 'XALBX' . $AnchorText . 'XARBX' . 'XALPX' . $refOrId . 'XARPX';
 		}
 	elsif ($Href ne '')
 		{
@@ -834,7 +834,7 @@ sub EndAnchor {
 			}
 
 		my $refOrId = 'href=' . $Href;
-		$wholeAnchor = '_LB_' . $AnchorText . '_RB_' . '_LP_' . $refOrId . '_RP_';
+		$wholeAnchor = 'XLBX' . $AnchorText . 'XRBX' . 'XLPX' . $refOrId . 'XRPX';
 		}
 	#else - unreachable, see above
 
@@ -920,4 +920,3 @@ sub StopLoggingTags {
 }    ##### Log HTML tags to a file
 
 1;
-

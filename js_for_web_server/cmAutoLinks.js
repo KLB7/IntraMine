@@ -260,8 +260,8 @@ function putInLolightForGlossaryPopups(text) {
 		let onMousePosition = text.indexOf("onmouseover");
 		if (onMousePosition > 0 && text.indexOf("showhint") > onMousePosition)
 			{
-			text = text.replaceAll("_STARTCB_FL_", "");
-			text = text.replace(/_STARTCB_(.*?)_ENDCB_/g, (match) => {return lolightit(match)});
+			text = text.replaceAll("XSTARTCB_FLX", "");
+			text = text.replace(/XSTARTCBX(.*?)XENDCBX/g, (match) => {return lolightit(match)});
 			}
 		}
 	
@@ -270,8 +270,8 @@ function putInLolightForGlossaryPopups(text) {
 
 // Man, this one was fun.
 function lolightit(text) {
-	text = text.replace("_STARTCB_", "");
-	text = text.replace("_ENDCB_", "");
+	text = text.replace("XSTARTCBX", "");
+	text = text.replace("XENDCBX", "");
 	text = decodeURIComponent(text);
 	let tokArr = lolight.tok(text);
 	let highlightedHtml = lolightTokWrapped(tokArr);

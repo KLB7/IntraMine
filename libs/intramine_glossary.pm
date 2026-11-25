@@ -890,14 +890,14 @@ sub GetReplacementHint {
 		if ($doingSecondaryPopup)
 			{
 			$result =
-				  "<span class=_AMR_quot;"
+				  "<span class=XAMRXquot;"
 				. $popupWrapperClass
-				. "_AMR_quot;>$originalText<span class=_AMR_quot;"
+				. "XAMRXquot;>$originalText<span class=XAMRXquot;"
 				. $popupContentClass
-				. "_AMR_quot;>___GLOSS_GOES_HERE___</span></span>";
+				. "XAMRXquot;>XXXGLOSS_GOES_HEREXXX</span></span>";
 			$result = uri_escape_utf8($result);
-			my $imageElement = "<img src=_AMR_quot;$imagePath" . "_AMR_quot; />";
-			$result =~ s!___GLOSS_GOES_HERE___!$imageElement!;
+			my $imageElement = "<img src=XAMRXquot;$imagePath" . "XAMRXquot; />";
+			$result =~ s!XXXGLOSS_GOES_HEREXXX!$imageElement!;
 			}
 		else
 			{
@@ -963,7 +963,21 @@ sub GetReplacementHint {
 				0
 			);
 
+			# TEST ONLY
+			# if ($termShown eq 'Simple image test')
+			# 	{
+			# 	print("Sit in GRH.\n");
+			# 	print("BEFORE: |$glossed|\n");
+			# 	}
+
+			# TEMP OUT
 			$glossed = uri_escape_utf8($glossed);
+
+			# TEST ONLY
+			# if ($termShown eq 'Simple image test')
+			# 	{
+			# 	print("AFTER: |$glossed|\n");
+			# 	}
 
 			# Spurious LF's, stomp them with malice.
 			$glossed =~ s!\%0A!!g;
@@ -973,15 +987,15 @@ sub GetReplacementHint {
 		if ($doingSecondaryPopup)
 			{
 			$result =
-				  "<span class=_AMR_quot;"
+				  "<span class=XAMRXquot;"
 				. $popupWrapperClass
-				. "_AMR_quot;>$originalText<span class=_AMR_quot;"
+				. "XAMRXquot;>$originalText<span class=XAMRXquot;"
 				. $popupContentClass
-				. "_AMR_quot;>___GLOSS_GOES_HERE___</span></span>";
+				. "XAMRXquot;>XXXGLOSS_GOES_HEREXXX</span></span>";
 			# 			$result =
-			# "<span class='popup-wrapper'>$originalText<div class='popup-content'>___GLOSS_GOES_HERE___</div></span>";
+			# "<span class='popup-wrapper'>$originalText<div class='popup-content'>XXXGLOSS_GOES_HEREXXX</div></span>";
 			$result = uri_escape_utf8($result);
-			$result =~ s!___GLOSS_GOES_HERE___!$gloss!;
+			$result =~ s!XXXGLOSS_GOES_HEREXXX!$gloss!;
 			}
 		else
 			{
@@ -997,14 +1011,14 @@ sub GetReplacementHint {
 sub horribleUnescape {
 	my ($text) = @_;
 
-	$text =~ s!_EQR_!\=!g;
-	$text =~ s!_DQR_!\"!g;
-	$text =~ s!_SQR_!\'!g;
-	$text =~ s!_PSR_!\+!g;
-	$text =~ s!_PCR_!\%!g;
-	$text =~ s!_AMR_!\&!g;
-	$text =~ s!_TR_!\t!g;    # true tab, as opposed to \t
-	$text =~ s!_BSR_!\\!g;
+	$text =~ s!XEQRX!\=!g;
+	$text =~ s!XDQRX!\"!g;
+	$text =~ s!XSQRX!\'!g;
+	$text =~ s!XPSRX!\+!g;
+	$text =~ s!XPCRX!\%!g;
+	$text =~ s!XAMRX!\&!g;
+	$text =~ s!XTRX!\t!g;    # true tab, as opposed to \t
+	$text =~ s!XBSRX!\\!g;
 
 	return ($text);
 }
@@ -1146,8 +1160,8 @@ sub RangeOverlapsExistingAnchor {
 
 			# One last check: we want to allow glossary popups in footnote bodies
 			# There, the telltale for the first line at least is
-			# div id='fnN' where N is an integer 1..up or class _FOOTNOTE_ is present.
-			if ($line =~ m!div\s+id=['"]fn\d+['"]! || $line =~ m!class=['"]_FOOTNOTE_['"]!)
+			# div id='fnN' where N is an integer 1..up or class XFOOTNOTEX is present.
+			if ($line =~ m!div\s+id=['"]fn\d+['"]! || $line =~ m!class=['"]XFOOTNOTEX['"]!)
 				{
 				$insideExistingAnchor = 0;
 				}

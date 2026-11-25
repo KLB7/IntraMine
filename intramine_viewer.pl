@@ -285,9 +285,9 @@ sub FullFile {
 	my $meta               = "";
 	my $customCSS          = '';
 	my $textTableCSS       = '';
-	# For let cmTextHolderName = '_CMTEXTHOLDERNAME_'; -- can also  be 'scrollTextRightOfContents'
+	# For let cmTextHolderName = 'XCMTEXTHOLDERNAMEX'; -- can also  be 'scrollTextRightOfContents'
 	my $textHolderName = 'scrollText';
-	my $usingCM        = 'true';         # for _USING_CM_ etc (using CodeMirror)
+	my $usingCM        = 'true';         # for XUSING_CMX etc (using CodeMirror)
 
 	my $encPath = $filePath;
 	$encPath = &HTML::Entities::encode($encPath);
@@ -303,7 +303,7 @@ sub FullFile {
 
 
 	my $topNav = TopNav($PAGENAME);
-	$theBody =~ s!_TOPNAV_!$topNav!;
+	$theBody =~ s!XTOPNAVX!$topNav!;
 
 	# .txt only, pick up whether MathJax is present and MathJax JS should be included.
 	my $shouldUseMathJax = 0;
@@ -326,7 +326,7 @@ sub FullFile {
 			{
 			$theme = 'default';
 			}
-		$theBody =~ s!_THEME_!$theme!;
+		$theBody =~ s!XTHEMEX!$theme!;
 
 		my $themeIsDarkVal = 'false';
 		if (ThemeHasDarkBackground($theme))
@@ -343,7 +343,7 @@ sub FullFile {
 			}
 
 		# Clear out the  array for JavaScript holding git diff changed lines.
-		InitDiffChangedLinesForJS();
+		InitDiffChangedLinesForJSAndFootnoteTracking();
 
 		# Categories: see GetContentBasedOnExtension() below. Here we handle HTML.
 		# 1.1
@@ -382,13 +382,13 @@ sub FullFile {
 	if ($filePath =~ m!\.(png|gif|jpe?g|ico|webp)$!i)
 		{
 		$theBody =~ s! id='scrollAdjustedHeight'!!;
-		$theBody =~ s!_TOGGLEPOSACTION_!!;
+		$theBody =~ s!XTOGGLEPOSACTIONX!!;
 		}
 
 	# Insert the HTML to load various JavaScript and CSS files as needed. Plus the "meta" line.
-	$theBody =~ s!_META_CHARSET_!$meta!;
-	$theBody =~ s!_CSS_!$customCSS!;
-	$theBody =~ s!_TEXTTABLECSS_!$textTableCSS!;
+	$theBody =~ s!XMETA_CHARSETX!$meta!;
+	$theBody =~ s!XCSSX!$customCSS!;
+	$theBody =~ s!XTEXTTABLECSSX!$textTableCSS!;
 	my $customJS = ($usingCM eq 'true') ? CodeMirrorJS() : NonCodeMirrorJS();
 
 	my $useMathJaxValue = 'false';
@@ -469,8 +469,8 @@ sub FullFile {
 			}
 		}
 
-	$theBody =~ s!_USINGMATHJAX_!$useMathJaxValue!;
-	$theBody =~ s!_USINGMERMAID_!$useMermaidValue!;
+	$theBody =~ s!XUSINGMATHJAXX!$useMathJaxValue!;
+	$theBody =~ s!XUSINGMERMAIDX!$useMermaidValue!;
 
 	# User custom JS, for .txt and Markdown files.
 	if ($filePath =~ m!\.(txt|log|bat)$!i)
@@ -481,34 +481,34 @@ sub FullFile {
 		if ($diffLineString ne "")
 			{
 			$theBody =~
-s!_CHANGEDARRAY_!<script>let textDiffChangedLines = \[$diffLineString\];\n</script>!;
+s!XCHANGEDARRAYX!<script>let textDiffChangedLines = \[$diffLineString\];\n</script>!;
 			}
 		else
 			{
-			$theBody =~ s!_CHANGEDARRAY_!<script>let textDiffChangedLines = \[\];\n</script>!;
+			$theBody =~ s!XCHANGEDARRAYX!<script>let textDiffChangedLines = \[\];\n</script>!;
 			}
 		}
 	elsif ($filePath =~ m!\.(md|mkd|markdown)$!i)
 		{
 		$customJS .= OptionalCustomJSforMarkdown();
-		$theBody =~ s!_CHANGEDARRAY_!<script>let textDiffChangedLines = \[\];\n</script>!;
+		$theBody =~ s!XCHANGEDARRAYX!<script>let textDiffChangedLines = \[\];\n</script>!;
 		}
 	else
 		{
-		$theBody =~ s!_CHANGEDARRAY_!<script>let textDiffChangedLines = \[\];\n</script>!;
+		$theBody =~ s!XCHANGEDARRAYX!<script>let textDiffChangedLines = \[\];\n</script>!;
 		}
 
-	$theBody =~ s!_JAVASCRIPT_!$customJS!;
+	$theBody =~ s!XJAVASCRIPTX!$customJS!;
 
 	# Full path is unhelpful in the <title>, trim down to just file name.
 	my $fileName = FileNameFromPath($title);
 	$fileName = &HTML::Entities::encode($fileName);
-	$theBody =~ s!_TITLE_!$fileName!;
+	$theBody =~ s!XTITLEX!$fileName!;
 
 	# Make a copy of title, just for console display.
 	my $consoleDisplayedTitle = $title;
 
-	# Flip the slashes for file path in _TITLEHEADER_ at top of the page, for easier
+	# Flip the slashes for file path in XTITLEHEADERX at top of the page, for easier
 	# copy/paste into notepad++ etc.
 	$title =~ s!/!\\!g;
 	$title = &HTML::Entities::encode($title);
@@ -520,34 +520,34 @@ s!_CHANGEDARRAY_!<script>let textDiffChangedLines = \[$diffLineString\];\n</scri
 
 	# Fill in the placeholders in the HTML template for title etc. And give values to
 	# JS variables. See FullFileTemplate() just below.
-	#$theBody =~ s!_TITLEHEADER_!$title!;
+	#$theBody =~ s!XTITLEHEADERX!$title!;
 	my $titleDisplay = TitleDisplay($title, $fileName);
-	$theBody =~ s!_TITLEHEADER_!$titleDisplay!;
+	$theBody =~ s!XTITLEHEADERX!$titleDisplay!;
 
-	$theBody =~ s!_DATEANDSIZE_!$sizeDateStr!;
+	$theBody =~ s!XDATEANDSIZEX!$sizeDateStr!;
 
 	# Use $ctrlSPath for $filePath beyond this point.
 	# Why? It works. Otherwise (non-ASCII) Unicode is messed up.
 	$filePath = $encPath;
 
-	$theBody =~ s!_PATH_!$ctrlSPath!g;
-	$theBody =~ s!_ENCODEDPATH_!$ctrlSPath!g;
+	$theBody =~ s!XPATHX!$ctrlSPath!g;
+	$theBody =~ s!XENCODEDPATHX!$ctrlSPath!g;
 
 	$theBody =~ s!_FILE_MOD_DATE!$modDate!;
 	my ($seconds, $microseconds) = gettimeofday();
 	my $ms = int(($seconds * 1000) + ($microseconds / 1000));
-	$theBody =~ s!_LOADTIME_!$ms!;
+	$theBody =~ s!XLOADTIMEX!$ms!;
 
 
-	$theBody =~ s!_USING_CM_!$usingCM!;
-	$theBody =~ s!_CMTEXTHOLDERNAME_!$textHolderName!g;
+	$theBody =~ s!XUSING_CMX!$usingCM!;
+	$theBody =~ s!XCMTEXTHOLDERNAMEX!$textHolderName!g;
 
 	my $findTip = '';    #"(Unshift for lower case)"; I have forgotten why I did that
-	$theBody =~ s!_MESSAGE__!$findTip!;
+	$theBody =~ s!XMESSAGE_X!$findTip!;
 
-	$theBody =~ s!_THEPORT_!$port!g;
-	$theBody =~ s!_PEERADDRESS_!$peeraddress!g;
-	$theBody =~ s!_CLIENT_IP_ADDRESS_!$peeraddress!;
+	$theBody =~ s!XTHEPORTX!$port!g;
+	$theBody =~ s!XPEERADDRESSX!$peeraddress!g;
+	$theBody =~ s!XCLIENT_IP_ADDRESSX!$peeraddress!;
 
 	my $viewerShortName = CVal('VIEWERSHORTNAME');
 	my $openerShortName = CVal('OPENERSHORTNAME');
@@ -555,36 +555,36 @@ s!_CHANGEDARRAY_!<script>let textDiffChangedLines = \[$diffLineString\];\n</scri
 	my $linkerShortName = CVal('LINKERSHORTNAME');
 	my $filesShortName  = CVal('FILESSHORTNAME');
 	my $videoShortName  = CVal('VIDEOSHORTNAME');
-	$theBody =~ s!_VIEWERSHORTNAME_!$viewerShortName!;
-	$theBody =~ s!_OPENERSHORTNAME_!$openerShortName!;
-	$theBody =~ s!_EDITORSHORTNAME_!$editorShortName!;
-	$theBody =~ s!_LINKERSHORTNAME_!$linkerShortName!;
-	$theBody =~ s!_FILESSHORTNAME_!$filesShortName!;
-	$theBody =~ s!_VIDEOSHORTNAME_!$videoShortName!;
+	$theBody =~ s!XVIEWERSHORTNAMEX!$viewerShortName!;
+	$theBody =~ s!XOPENERSHORTNAMEX!$openerShortName!;
+	$theBody =~ s!XEDITORSHORTNAMEX!$editorShortName!;
+	$theBody =~ s!XLINKERSHORTNAMEX!$linkerShortName!;
+	$theBody =~ s!XFILESSHORTNAMEX!$filesShortName!;
+	$theBody =~ s!XVIDEOSHORTNAMEX!$videoShortName!;
 
-	$theBody =~ s!_WEAREREMOTE_!$amRemoteValue!;
-	$theBody =~ s!_ALLOW_EDITING_!$tfAllowEditing!;
-	$theBody =~ s!_USE_APP_FOR_EDITING_!$tfUseAppForEditing!;
+	$theBody =~ s!XWEAREREMOTEX!$amRemoteValue!;
+	$theBody =~ s!XALLOW_EDITINGX!$tfAllowEditing!;
+	$theBody =~ s!XUSE_APP_FOR_EDITINGX!$tfUseAppForEditing!;
 	my $dtime = DoubleClickTime();
-	$theBody =~ s!_DOUBLECLICKTIME_!$dtime!;
+	$theBody =~ s!XDOUBLECLICKTIMEX!$dtime!;
 
 	# Display popup for the specifics of git diff HEAD at line where the gutter is clicked.
-	#$theBody =~ s!_DIFF_SPECIFICS_POPUP_!!;
+	#$theBody =~ s!XDIFF_SPECIFICS_POPUPX!!;
 	my $diffSpecificsPopup = DiffSpecificsPopup();
-	$theBody =~ s!_DIFF_SPECIFICS_POPUP_!$diffSpecificsPopup!;
+	$theBody =~ s!XDIFF_SPECIFICS_POPUPX!$diffSpecificsPopup!;
 
 
 	# Put in an "Edit" button for files that can be edited (if editing is allowed).
 	# "Edit" can invoke IntraMine's Editor or your preferred editor.
 	my $editAction = EditButton($host, $filePath, $clientIsRemote, $allowEditing);
-	$theBody =~ s!_EDITACTION_!$editAction!;
+	$theBody =~ s!XEDITACTIONX!$editAction!;
 
 	# Add Search/Find.
 	my $search =
 		"<input id=\"search-button\" class=\"submit-button\" type=\"submit\" value=\"Find\" />";
-	#$theBody =~ s!_SEARCH_!$search!;
+	#$theBody =~ s!XSEARCHX!$search!;
 	# Rev, Find isn't that useful and the browser has a built-in Find.
-	$theBody =~ s!_SEARCH_!!;
+	$theBody =~ s!XSEARCHX!!;
 
 	# Add a Hide diffs / Show diffs button, if we can show diffs
 	# (displays without line numbers can't show diffs).
@@ -593,31 +593,31 @@ s!_CHANGEDARRAY_!<script>let textDiffChangedLines = \[$diffLineString\];\n</scri
 		{
 		$diffsButton = ShowHideDiffsButton();
 		}
-	$theBody =~ s!_TOGGLE_DIFFS_!$diffsButton!;
+	$theBody =~ s!XTOGGLE_DIFFSX!$diffsButton!;
 
 	# Detect any searchItems passed along for hilighting. If there are any, add a
 	# "Hide/Show Initial Hits" button at top of page.
 	my $searchItems = defined($formH->{'searchItems'}) ? $formH->{'searchItems'} : '';
 	my ($highlightItems, $toggleHitsButton) = InitialHighlightItems($formH, $usingCM, $searchItems);
-	$theBody =~ s!_HIGHLIGHTITEMS_!$highlightItems!;
-	$theBody =~ s!_INITIALHITSACTION_!$toggleHitsButton!;
+	$theBody =~ s!XHIGHLIGHTITEMSX!$highlightItems!;
+	$theBody =~ s!XINITIALHITSACTIONX!$toggleHitsButton!;
 	my $togglePositionButton = '';
 	# Markdown Toggle won't work because there are no line numbers.
 	if ($filePath !~ m!\.(md|mkd|markdown)$!i)
 		{
 		$togglePositionButton = PositionToggle();
 		}
-	$theBody =~ s!_TOGGLEPOSACTION_!$togglePositionButton!;
+	$theBody =~ s!XTOGGLEPOSACTIONX!$togglePositionButton!;
 
 	my $inlineHoverButton = InlineHoverButton($filePath);
-	$theBody =~ s!_HOVERINLINE_!$inlineHoverButton!;
+	$theBody =~ s!XHOVERINLINEX!$inlineHoverButton!;
 
 	# Hilight class for table of contents selected element - see also non_cm_test.css
 	# and cm_viewer.css.
-	$theBody =~ s!_SELECTEDTOCID_!tocitup!;
+	$theBody =~ s!XSELECTEDTOCIDX!tocitup!;
 
 	# .txt files, put in mono or proportional font, '' otherwise. Needs work.
-	# ___TEXT___FONT___
+	# XXXTEXT___FONTXXX
 	# my $textFontCssFile = '';
 	# if ($fileName =~ m!\.(txt|log|bat)$!i)
 	# 	{
@@ -632,7 +632,7 @@ s!_CHANGEDARRAY_!<script>let textDiffChangedLines = \[$diffLineString\];\n</scri
 	# 		}
 	# 	}
 	# # else leave empty
-	# $theBody =~ s!___TEXT___FONT___!$textFontCssFile!;
+	# $theBody =~ s!XXXTEXT___FONTXXX!$textFontCssFile!;
 
 	# Unique id, used to help determine whether to reload the page.
 	my $browserID = '';
@@ -644,14 +644,14 @@ s!_CHANGEDARRAY_!<script>let textDiffChangedLines = \[$diffLineString\];\n</scri
 		{
 		$browserID = UniqueBrowserID();    # Assigned int 1..up
 		}
-	$theBody =~ s!_UNIQUE_BROWSER_ID_!$browserID!;
+	$theBody =~ s!XUNIQUE_BROWSER_IDX!$browserID!;
 
 	# Put in main IP, main port, our short name for JavaScript.
 	PutPortsAndShortnameAtEndOfBody(\$theBody);   # swarmserver.pm#PutPortsAndShortnameAtEndOfBody()
 
-	# Keep this last, else a casual mention of _TITLE_ etc in the file contents
+	# Keep this last, else a casual mention of XTITLEX etc in the file contents
 	# could get replaced by one of the above substitutions.
-	$theBody =~ s!_FILECONTENTS_!$fileContents!;
+	$theBody =~ s!XFILECONTENTSX!$fileContents!;
 
 	my $elapsed     = time - $t1;
 	my $ruffElapsed = substr($elapsed, 0, 6);
@@ -675,13 +675,13 @@ sub FullFileTemplate {
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-touch-fullscreen" content="yes" />
 <meta name="google" content="notranslate">
-_META_CHARSET_
+XMETA_CHARSETX
 <!-- <meta http-equiv="content-type" content="text/plain; charset=utf-8"> -->
-<title>_TITLE_</title>
+<title>XTITLEX</title>
 <link rel="stylesheet" type="text/css" href="main.css" />
 <link rel="stylesheet" type="text/css" href="forms.css" />
-_CSS_
-_TEXTTABLECSS_
+XCSSX
+XTEXTTABLECSSX
 <link rel="stylesheet" type="text/css" href="tooltip.css" />
 <link rel="stylesheet" type="text/css" href="dragTOC.css" />
 <link rel="stylesheet" type="text/css" href="hide_contents.css" />
@@ -691,50 +691,50 @@ _TEXTTABLECSS_
 <!-- added for touch scrolling, an indicator -->
 <div id="indicator"></div> <!-- iPad -->
 <div id="indicatorPC"></div>
-_TOPNAV_
+XTOPNAVX
 <div id="title-block">
-<span id="viewEditTitle">_TITLEHEADER_</span><br /><span id="viewEditDateSize">_DATEANDSIZE_</span>
+<span id="viewEditTitle">XTITLEHEADERX</span><br /><span id="viewEditDateSize">XDATEANDSIZEX</span>
 </div>
 <div id="button-block">
-_EDITACTION_ _INITIALHITSACTION_ _TOGGLEPOSACTION_ _SEARCH_ _TOGGLE_DIFFS_ _HOVERINLINE_<span id="editor_error">&nbsp;</span> <span id='small-tip'>_MESSAGE__</span>
+XEDITACTIONX XINITIALHITSACTIONX XTOGGLEPOSACTIONX XSEARCHX XTOGGLE_DIFFSX XHOVERINLINEX<span id="editor_error">&nbsp;</span> <span id='small-tip'>XMESSAGE_X</span>
 </div>
 <hr id="rule_above_editor" />
 <div id='scrollAdjustedHeight'>
-_FILECONTENTS_
+XFILECONTENTSX
 </div>
-_DIFF_SPECIFICS_POPUP_
+XDIFF_SPECIFICS_POPUPX
 <script>
-let weAreRemote = _WEAREREMOTE_;
-let allowEditing = _ALLOW_EDITING_;
-let useAppForEditing = _USE_APP_FOR_EDITING_;
-let thePath = '_PATH_';
-let theEncodedPath = '_ENCODEDPATH_';
+let weAreRemote = XWEAREREMOTEX;
+let allowEditing = XALLOW_EDITINGX;
+let useAppForEditing = XUSE_APP_FOR_EDITINGX;
+let thePath = 'XPATHX';
+let theEncodedPath = 'XENCODEDPATHX';
 let fileModTime = '_FILE_MOD_DATE';
-let previousChangeTimeMsecs = '_LOADTIME_';
-let usingCM = _USING_CM_;
-let cmTextHolderName = '_CMTEXTHOLDERNAME_';
+let previousChangeTimeMsecs = 'XLOADTIMEX';
+let usingCM = XUSING_CMX;
+let cmTextHolderName = 'XCMTEXTHOLDERNAMEX';
 let specialTextHolderName = 'specialScrollTextRightOfContents';
-let clientIPAddress = '_CLIENT_IP_ADDRESS_'; 	// ip address of client (dup, for Editing only)
-let ourServerPort = '_THEPORT_';
-let viewerShortName = '_VIEWERSHORTNAME_';
-let openerShortName = '_OPENERSHORTNAME_';
-let editorShortName = '_EDITORSHORTNAME_';
-let linkerShortName = '_LINKERSHORTNAME_';
-let filesShortName = '_FILESSHORTNAME_';
-let videoShortName = '_VIDEOSHORTNAME_';
-let peeraddress = '_PEERADDRESS_';	// ip address of client
+let clientIPAddress = 'XCLIENT_IP_ADDRESSX'; 	// ip address of client (dup, for Editing only)
+let ourServerPort = 'XTHEPORTX';
+let viewerShortName = 'XVIEWERSHORTNAMEX';
+let openerShortName = 'XOPENERSHORTNAMEX';
+let editorShortName = 'XEDITORSHORTNAMEX';
+let linkerShortName = 'XLINKERSHORTNAMEX';
+let filesShortName = 'XFILESSHORTNAMEX';
+let videoShortName = 'XVIDEOSHORTNAMEX';
+let peeraddress = 'XPEERADDRESSX';	// ip address of client
 let errorID = "editor_error";
-let highlightItems = [_HIGHLIGHTITEMS_];
+let highlightItems = [XHIGHLIGHTITEMSX];
 let b64ToggleImage = '';
-let selectedTocId = '_SELECTEDTOCID_';
-let doubleClickTime = _DOUBLECLICKTIME_;
-let selectedTheme = '_THEME_';
+let selectedTocId = 'XSELECTEDTOCIDX';
+let doubleClickTime = XDOUBLECLICKTIMEX;
+let selectedTheme = 'XTHEMEX';
 let themeIsDark = _THEME_IS_DARK;
 let weAreEditing = false; // Don't adjust user selection if editing - we are not editing here.
 let arrowHeight = 18;
-let uniqueBrowserID = '_UNIQUE_BROWSER_ID_';
-let usingMathJax = _USINGMATHJAX_;
-let usingMermaid = _USINGMERMAID_;
+let uniqueBrowserID = 'XUNIQUE_BROWSER_IDX';
+let usingMathJax = XUSINGMATHJAXX;
+let usingMermaid = XUSINGMERMAIDX;
 </script>
 <script>
 	// Call fn when ready.
@@ -753,12 +753,12 @@ let usingMermaid = _USINGMERMAID_;
 <script src="debounce.js"></script>
 <script src="tooltip.js"></script>
 <script src="showDiffDetails.js"></script>
-_JAVASCRIPT_
+XJAVASCRIPTX
 <script src="reportActivity.js"></script>
 <script>
 window.addEventListener("load", reportActivity);
 </script>
-_CHANGEDARRAY_
+XCHANGEDARRAYX
 </body></html>
 FINIS
 
@@ -1106,7 +1106,7 @@ sub EditButton {
 	else
 		{
 		$result = <<'FINIS';
-<a href='' onclick='editOpen("_FILEPATH_"); return false;'><input class="submit-button" type="submit" value="Edit" /></a>
+<a href='' onclick='editOpen("XFILEPATHX"); return false;'><input class="submit-button" type="submit" value="Edit" /></a>
 FINIS
 
 		my $encFilePath = $filePath;
@@ -1115,7 +1115,7 @@ FINIS
 		$encFilePath =~ s!\\!/!g;
 		$encFilePath =~ s!^file\:///!!;
 		# Leave out prob not needed $encFilePath = &HTML::Entities::encode($encFilePath);
-		$result =~ s!_FILEPATH_!$encFilePath!;
+		$result =~ s!XFILEPATHX!$encFilePath!;
 		}
 
 	return ($result);
@@ -1130,7 +1130,7 @@ FINIS
 }
 
 # If we arrived at this View from Search results, get highlight information for inserting
-# into the returned page: see _HIGHLIGHTITEMS_ in FullFileTemplate().
+# into the returned page: see XHIGHLIGHTITEMSX in FullFileTemplate().
 # For non-CodeMirror files, just poke the individual search words into an array.
 # For CodeMirror, build a list of all the hits in the text of the file,
 # array of "[line, charStart, charEnd]". Only the first 50 hits are done for CodeMirror.
@@ -1145,12 +1145,12 @@ sub InitialHighlightItems {
 	# And spaces
 	$searchItems =~ s!%20! !g;
 	# And apostrophes.
-	$searchItems =~ s!___APOSS___!'!g;    # See elasticsearcher.pm#FormatHitResults()
+	$searchItems =~ s!XXXAPOSSXXX!'!g;    # See elasticsearcher.pm#FormatHitResults()
 
 	if ($searchItems ne '')
 		{
 		my $forExactPhrase = ($searchItems =~ m!^\"!);
-		# Fix up special characters such as ' __D_ '.
+		# Fix up special characters such as ' X_DX '.
 		DecodeSpecialNonWordCharacters(\$searchItems);
 		$searchItems = lc($searchItems);
 		$searchItems =~ s!\"!!g;
@@ -1216,11 +1216,11 @@ sub InitialHighlightItems {
 sub DecodeSpecialNonWordCharacters {
 	my ($txtR) = @_;
 
-	$$txtR =~ s! *__D_ *!\.!g;
-	$$txtR =~ s!__DS_([A-Za-z])!\$$1!g;
-	$$txtR =~ s!__L_([A-Za-z])!\~$1!g;
-	$$txtR =~ s!__PC_([A-Za-z])!\%$1!g;
-	$$txtR =~ s!__AT_([A-Za-z])!\@$1!g;
+	$$txtR =~ s! *X_DX *!\.!g;
+	$$txtR =~ s!X_DSX([A-Za-z])!\$$1!g;
+	$$txtR =~ s!X_LX([A-Za-z])!\~$1!g;
+	$$txtR =~ s!X_PCX([A-Za-z])!\%$1!g;
+	$$txtR =~ s!X_ATX([A-Za-z])!\@$1!g;
 }
 
 sub PositionToggle {
@@ -1442,7 +1442,7 @@ sub LoadTheFile {
 	my $filepath = defined($formH->{'file'}) ? $formH->{'file'} : '';
 	if ($filepath eq '')
 		{
-		return ('___THIS_IS_ACTUALLY_AN_EMPTY_FILE___');
+		return ('XXXTHIS_IS_ACTUALLY_AN_EMPTY_FILEXXX');
 		}
 	$filepath = &HTML::Entities::decode($filepath);
 
@@ -1458,7 +1458,7 @@ sub LoadTheFile {
 			$result = uri_escape_utf8(ReadTextFileDecodedWide($filepath));
 			if ($result eq '' && FileOrDirExistsWide($filepath) == 1)
 				{
-				$result = '___THIS_IS_ACTUALLY_AN_EMPTY_FILE___';
+				$result = 'XXXTHIS_IS_ACTUALLY_AN_EMPTY_FILEXXX';
 				}
 			}
 		else
@@ -1474,7 +1474,7 @@ sub LoadTheFile {
 		$result = uri_escape_utf8(ReadTextFileDecodedWide($filepath));
 		if ($result eq '' && FileOrDirExistsWide($filepath) == 1)
 			{
-			$result = '___THIS_IS_ACTUALLY_AN_EMPTY_FILE___';
+			$result = 'XXXTHIS_IS_ACTUALLY_AN_EMPTY_FILEXXX';
 			}
 		}
 
@@ -1974,7 +1974,7 @@ sub GetPrettyTextContents {
 	my $octets;
 
 	# GetPrettyPod calls this sub with loaded source.
-	# Pod sends a lot of placeholders such as _A_, _POLB_, _ALB_ etc
+	# Pod sends a lot of placeholders such as XAX, XPOLBX, XALBX etc
 	# that are removed or replaced below if $doingPOD is set
 	# - see html2gloss.pm for details on why they are needed.
 	if (defined($sourceR))
@@ -2097,6 +2097,8 @@ sub GetPrettyTextContents {
 	# Strictly speaking a hash isn't needed, but there won't be many entries.
 	my %equationBqLevelForI;    # $equationBqLevelForI{$i} = 0..max indent level
 
+	InitLineNumberCorrections();
+
 	for (my $i = 0 ; $i < $numLines ; ++$i)
 		{
 		# Remember GFM-style link and img reference definitions, and
@@ -2164,20 +2166,20 @@ sub GetPrettyTextContents {
 			}
 
 		# Skip raw HTML markers, adjust line count.
-		# __HH__ . $index . '_L_' . $lineCount
-		if (index($lines[$i], '__HH__') == 0)
+		# XXHHXX . $index . 'XLX' . $lineCount
+		if (index($lines[$i], 'XXHHXX') == 0)
 			{
 			my $lpos = -1;
-			if (($lpos = index($lines[$i], '_L_')) > 0)
+			if (($lpos = index($lines[$i], 'XLX')) > 0)
 				{
 				# Require $index to be in strict sequence. This
 				# reduces errors caused by user entering a line
-				# that mimics an __HH__ line used for inline HTML
+				# that mimics an XXHHXX line used for inline HTML
 				# removal and subsequent replacement.
 				# REMOVED, $index can be out of sequence due to
 				# mermaid diagrams.
 				my $fullKey = substr($lines[$i], 0, $lpos);
-				my $index   = substr($fullKey,   6);    # 6 == length('__HH__')
+				my $index   = substr($fullKey,   6);    # 6 == length('XXHHXX')
 				if (
 					$index =~ m!^\d+$!
 					#&& $index == $inlineIndex
@@ -2186,6 +2188,10 @@ sub GetPrettyTextContents {
 					{
 					++$inlineIndex;
 					my $lineCount = substr($lines[$i], $lpos + 3);
+					RememberLineNumberCorrecton($i, $lineNum, $lineCount);
+					my $firstLine = $lineNum;
+					my $lastLine  = $lineNum + $lineCount - 1;
+					$lines[$i] .= " data-first-line='$firstLine' data-last-line='$lastLine'";
 					$lineNum += $lineCount;
 					next;
 					}
@@ -2193,16 +2199,21 @@ sub GetPrettyTextContents {
 			}
 
 		# Blank out footnote markers and adjust line count
-		if (index($lines[$i], '__FN__') == 0)
+		if (index($lines[$i], 'XXFNXX') == 0)
 			{
 			my $lpos = -1;
 			my $rpos = -1;
-			if (   ($lpos = index($lines[$i], '_L_')) > 0
-				&& ($rpos = index($lines[$i], '_IND_')) > $lpos
+			if (   ($lpos = index($lines[$i], 'XLX')) > 0
+				&& ($rpos = index($lines[$i], 'XINDX')) > $lpos
 				&& FootNoteIsDefined($lines[$i]))
 				{
 				$lpos += 3;
 				my $lineCount = substr($lines[$i], $lpos, $rpos - $lpos);
+				RememberLineNumberCorrecton($i, $lineNum, $lineCount);
+				my $firstLine = $lineNum;
+				my $lastLine  = $lineNum + $lineCount - 1;
+				my $key       = $lines[$i];
+				RememberFootnoteLines($key, $firstLine, $lastLine);
 				$lineNum += $lineCount;
 				$lines[$i] = '';
 				next;
@@ -2253,8 +2264,8 @@ sub GetPrettyTextContents {
 		# See if we're entering or leaving a code block.
 		# A code block starts with 'CODE' on a line by itself,
 		# and ends with 'ENDCODE' on a line by itself.
-		# CODE/ENDCODE is replaced by '_STARTCB_FL_',
-		# and intervening lines have '_STARTCB_' added
+		# CODE/ENDCODE is replaced by 'XSTARTCB_FLX',
+		# and intervening lines have 'XSTARTCBX' added
 		# at the beginning. Later, viewerStart.js#finishStartup()
 		# will delete the markers and wrap lines in <pre> elements,
 		# and lolight will style them when the page is ready.
@@ -2270,13 +2281,13 @@ sub GetPrettyTextContents {
 				)
 				{
 				$inACodeBlock = 1;
-				$lines[$i] = '_STARTCB_FL_';
+				$lines[$i] = 'XSTARTCB_FLX';
 				}
 			elsif ($lines[$i] eq 'ENDCODE'
 				|| ($inACodeBlock == 1 && $lines[$i] =~ m!^ {0,3}````*\s*$!)
 				|| ($inACodeBlock == 1 && $lines[$i] =~ m!^ {0,3}~~~~*\s*$!))
 				{
-				$lines[$i] = '_STARTCB_FL_';
+				$lines[$i] = 'XSTARTCB_FLX';
 				$inACodeBlock = 0;
 				}
 			}
@@ -2285,27 +2296,33 @@ sub GetPrettyTextContents {
 		# viewerStart.js#finishStartup().
 		if ($inACodeBlock == 1)
 			{
-			if ($lines[$i] ne '_STARTCB_FL_')
+			if ($lines[$i] ne 'XSTARTCB_FLX')
 				{
 				if ($lines[$i] eq '')
 					{
-					$lines[$i] = '_STARTCB_ ' . $lines[$i] . '_ENDCB_';
+					$lines[$i] = 'XSTARTCBX ' . $lines[$i] . 'XENDCBX';
 					}
 				else
 					{
-					$lines[$i] = '_STARTCB_' . $lines[$i] . '_ENDCB_';
+					$lines[$i] = 'XSTARTCBX' . $lines[$i] . 'XENDCBX';
 					}
 				}
 			}
 
-		# Code blocks, done with at least four leading spaces: do line by line
-		# trimming four spaces.
+		# Code blocks, done with at least four leading spaces or a tab: do line by line
+		# trimming four spaces or the tab.
 		if ($inACodeBlock != 1)
 			{
 			if (index($lines[$i], '    ') == 0)
 				{
 				$lines[$i]    = substr($lines[$i], 4);
-				$lines[$i]    = '_STARTCB_ ' . $lines[$i] . '_ENDCB_';
+				$lines[$i]    = 'XSTARTCBX ' . $lines[$i] . 'XENDCBX';
+				$inACodeBlock = 2;
+				}
+			elsif (index($lines[$i], "\t") == 0)
+				{
+				$lines[$i]    = substr($lines[$i], 1);
+				$lines[$i]    = 'XSTARTCBX ' . $lines[$i] . 'XENDCBX';
 				$inACodeBlock = 2;
 				}
 			else
@@ -2314,16 +2331,16 @@ sub GetPrettyTextContents {
 				}
 			}
 
-		# Rmove _INDT_ for all lines, and count how many. These only come from .pod files.
+		# Rmove XINDTX for all lines, and count how many. These only come from .pod files.
 		my $indentClass = '';
-		if ($doingPOD && (my $indentPos = index($lines[$i], '_INDT_')) >= 0)
+		if ($doingPOD && (my $indentPos = index($lines[$i], 'XINDTX')) >= 0)
 			{
 			my $indentLevel = 0;
 			while ($indentPos >= 0)
 				{
 				++$indentLevel;
 				$lines[$i] = substr($lines[$i], 0, $indentPos) . substr($lines[$i], $indentPos + 6);
-				$indentPos = index($lines[$i], '_INDT_');
+				$indentPos = index($lines[$i], 'XINDTX');
 				}
 			if ($indentLevel == 1)
 				{
@@ -2345,19 +2362,19 @@ sub GetPrettyTextContents {
 
 		AddEmphasis(\$lines[$i], $doingPOD);
 
-		# After fooling AddEmphasis() with a one or more of _NBS_ placeholder in place of
+		# After fooling AddEmphasis() with a one or more of XNBSX placeholder in place of
 		# any trailing space, we can put the space back. Pod only.
 		if ($doingPOD)
 			{
-			$lines[$i] =~ s!_NBS_! !g;
+			$lines[$i] =~ s!XNBSX! !g;
 			}
 
 		if (!$inATable)
 			{
-			# Special <pre> starts and ends _SPRE_ _EPRE_ from html2gloss.pm for POD files.
+			# Special <pre> starts and ends XSPREX XEPREX from html2gloss.pm for POD files.
 			# These are just horizontal rules, marking the start and end of <pre> sections.
 			my $didPodPreRule = 0;
-			if ($doingPOD && $lines[$i] =~ m!^\s*(_[SE]PR_)\s*$!)
+			if ($doingPOD && $lines[$i] =~ m!^\s*(X[SE]PRX)\s*$!)
 				{
 				my $preSignal = $1;
 				if (index($preSignal, 'S') > 0)
@@ -2385,13 +2402,13 @@ sub GetPrettyTextContents {
 
 			if ($doingPOD)
 				{
-				# Translate __A__ (an asterisk standin from POD) to *. We've waited until
+				# Translate XXAXX (an asterisk standin from POD) to *. We've waited until
 				# here because '*' is important in AddEmphasis() and UnorderedList().
-				$lines[$i] =~ s!__A__!\*!g;
+				$lines[$i] =~ s!XXAXX!\*!g;
 
-				# And remove _POLB_ (Pod Ordered List Blocker), that was blocking the interpretation
+				# And remove XPOLBX (Pod Ordered List Blocker), that was blocking the interpretation
 				# of a line starting with a number as being a Gloss ordered list item.
-				$lines[$i] =~ s!_POLB_!!g;
+				$lines[$i] =~ s!XPOLBX!!g;
 				}
 
 			if (!$didPodPreRule)
@@ -2429,7 +2446,7 @@ sub GetPrettyTextContents {
 					$justDidHeadingOrHr = 1;
 					}
 				# Anchors, gotta put them in all the way down so links to them work.
-				elsif (index($lines[$i], '_ALB_') >= 0)
+				elsif (index($lines[$i], 'XALBX') >= 0)
 					{
 					Anchor(\$lines[$i]);
 					my $rowID     = 'R' . $lineNum;
@@ -2586,6 +2603,11 @@ sub GetPrettyTextContents {
 										$lines[$i - 1] = '';
 										}
 
+									RememberLineNumberCorrecton($i, $lineNum, $i - $iInitial);
+									# my $firstLine = $lineNum;
+									# my $lastLine  = $lineNum + $i - $iInitial - 1;
+									# $lines[$i] .=
+									# 	" data-first-line='$firstLine' data-last-line='$lastLine'";
 									$lineNum += $i - $iInitial;
 									}
 								}
@@ -2652,70 +2674,20 @@ sub GetPrettyTextContents {
 
 	# Gutter diff marks,
 	#my $numLines         = @lines;
-	my @changedLines     = (0) x ($numLines + 1);
-	my @lineTypes        = (0) x ($numLines + 1);
-	my $haveChangedLines = GetChangedLinesArray($filePath, \@changedLines, \@lineTypes);
-	my $diffMouseHandlersShrunkRow =
-"onclick='diffMarkerClickedShrunkRow(event)' onmouseover='overDiffMarker(event)' onmouseout='outOfDiffMarker(event)'";
-	my $diffMouseHandlers =
-"onclick='diffMarkerClicked(event)' onmouseover='overDiffMarker(event)' onmouseout='outOfDiffMarker(event)'";
+	# 	my @changedLines     = (0) x ($numLines + 1);
+	# 	my @lineTypes        = (0) x ($numLines + 1);
+	# 	my $haveChangedLines = GetChangedLinesArray($filePath, \@changedLines, \@lineTypes);
+	# 	my $diffMouseHandlersShrunkRow =
+	# "onclick='diffMarkerClickedShrunkRow(event)' onmouseover='overDiffMarker(event)' onmouseout='outOfDiffMarker(event)'";
+	# 	my $diffMouseHandlers =
+	# "onclick='diffMarkerClicked(event)' onmouseover='overDiffMarker(event)' onmouseout='outOfDiffMarker(event)'";
 
 	if (!$isGlossaryFile)
 		{
 		# Put in internal links that reference headers within the current document.
-
-		#PutChangedArrayInPageSource();
-
 		for (my $i = 0 ; $i < @lines ; ++$i)
 			{
 			AddInternalLinksToLine(\${lines [$i]});
-
-			if ($haveChangedLines)
-				{
-				my $lineNumber = $i + 1;
-				# Put git diff HEAD change markers in the line numbers.
-				if ($changedLines[$lineNumber] != 0)
-					{
-					my $spacer = '';
-					if ($lineNumber < 10)
-						{
-						$spacer = '   ';
-						}
-					elsif ($lineNumber < 100)
-						{
-						$spacer = '  ';
-						}
-					elsif ($lineNumber < 1000)
-						{
-						$spacer = ' ';
-						}
-					my $lineType = $lineTypes[$lineNumber];
-					if ($lineType eq 'N')    # New/changed
-						{
-						$lines[$i] =~
-							s!<td\s+n=['"](\d+)['"]!<td n='$1$spacer|' $diffMouseHandlers!;
-						}
-					elsif ($lineType eq 'D')    # Deleted
-						{
-						# Watch out for tr class="shrunkrow", can't put a marker in
-						# the line numbers for that, need to put it on the row before.
-						if (index($lines[$i], 'shrunkrow') > 0
-							&& $lines[$i] =~ m!<tr\s+class\=['"]shrunkrow['"]>!)
-							{
-							if ($i > 0)
-								{
-								$lines[$i - 1] =~
-s!<td\s+n=['"](\d+)['"]!<td n='$1$spacer▶' $diffMouseHandlersShrunkRow!;
-								}
-							}
-						else
-							{
-							$lines[$i] =~
-								s!<td\s+n=['"](\d+)['"]!<td n='$1$spacer▶' $diffMouseHandlers!;
-							}
-						}
-					}
-				}
 			}
 		}
 	else    # a glossary file, add anchors (well id's actually).
@@ -2723,41 +2695,11 @@ s!<td\s+n=['"](\d+)['"]!<td n='$1$spacer▶' $diffMouseHandlersShrunkRow!;
 		for (my $i = 0 ; $i < @lines ; ++$i)
 			{
 			AddGlossaryAnchor(\${lines [$i]});
-
-			if ($haveChangedLines)
-				{
-				my $lineNumber = $i + 1;
-				# Put git diff HEAD change markers in the line numbers.
-				if ($changedLines[$lineNumber] != 0)
-					{
-					my $spacer = '';
-					if ($lineNumber < 10)
-						{
-						$spacer = '   ';
-						}
-					elsif ($lineNumber < 100)
-						{
-						$spacer = '  ';
-						}
-					elsif ($lineNumber < 1000)
-						{
-						$spacer = ' ';
-						}
-					my $lineType = $lineTypes[$lineNumber];
-					if ($lineType eq 'N')    # New/changed
-						{
-						$lines[$i] =~
-							s!<td\s+n=['"](\d+)['"]!<td n='$1$spacer|' $diffMouseHandlers!;
-						}
-					elsif ($lineType eq 'D')    # Deleted
-						{
-						$lines[$i] =~
-							s!<td\s+n=['"](\d+)['"]!<td n='$1$spacer▶' $diffMouseHandlers!;
-						}
-					}
-				}
 			}
 		}
+
+	# Git Diff markers.
+	DoGitDiffsForTextView(\@lines, $filePath);
 
 	# Put in GFM-style reference links and images.
 	my $numPotentialReferenceLines = NumRefLines();
@@ -2825,6 +2767,8 @@ s!<td\s+n=['"](\d+)['"]!<td n='$1$spacer▶' $diffMouseHandlersShrunkRow!;
 		{
 		$$contentsR = encode_utf8($$contentsR);
 		}
+
+	#DumpCorrections();
 
 	return ($includeMathJax, $includeMermaid);
 }
@@ -3234,8 +3178,8 @@ sub BlockQuote {
 
 			# Wrap the line in its own table, with a div to extend background color to the right.
 			# Light green, but gray for CODE blocks (at this point signalled by
-			# _STARTCB at the start of actual text).
-			my $codeStart = index($line, '_STARTCB', $tdPos + 13) - $tdPos - 13;
+			# XSTARTCB at the start of actual text).
+			my $codeStart = index($line, 'XSTARTCB', $tdPos + 13) - $tdPos - 13;
 			if ($codeStart >= 0 && $codeStart <= 5)
 				{
 				$line =
@@ -3381,62 +3325,6 @@ sub GetContentFromOneEditorInstance {
 	return ($result);
 }
 
-# If using MathJax, we have to add start and end delimiters on each line
-# because MathJax is confused by IntraMine's table approach to line display.
-# (This version is a bust because I have things like $$linesA all over
-# my log file. So we require start delimiter to be on a line by itself.)
-sub xDelimitMathJaxLines {
-	my ($lines_A, $numLines) = @_;
-
-	for (my $i = 0 ; $i < $numLines ; ++$i)
-		{
-		if (index($lines_A->[$i], '$$') >= 0 || index($lines_A->[$i], '\[') >= 0)
-			{
-			# Check if there's an end delimiter on the same line.
-			my $startPos   = index($lines_A->[$i], '$$');
-			my $endPos     = -1;
-			my $startDelim = '';
-			my $endDelim   = '';
-			if ($startPos < 0)
-				{
-				$startPos   = index($lines_A->[$i], '\[');
-				$endPos     = index($lines_A->[$i], '\]', $startPos + 1);
-				$startDelim = '\[';
-				$endDelim   = '\]';
-				}
-			else
-				{
-				$endPos     = index($lines_A->[$i], '$$', $startPos + 1);
-				$startDelim = '$$';
-				$endDelim   = '$$';
-				}
-
-			# Done current line if there's an end delimiter on the same line.
-			if ($endPos > 0)
-				{
-				next;
-				}
-
-			# Put a delimiter at end of current line, and keep looking through
-			# following lines, putting start and end delimiters on each line,
-			# until an end delimiter is seen (put a start delim but not
-			# an end delim on that line).
-			$lines_A->[$i] .= $endDelim;
-			++$i;
-			while ($i < $numLines && index($lines_A->[$i], $endDelim) < 0)
-				{
-				$lines_A->[$i] = $startDelim . $lines_A->[$i] . $endDelim;
-				++$i;
-				}
-			# We're on the last line of the math, add a start delimiter.
-			if ($i < $numLines)
-				{
-				$lines_A->[$i] = $startDelim . $lines_A->[$i];
-				}
-			}
-		}
-}
-
 sub DelimitMathJaxLines {
 	my ($lines_A, $numLines) = @_;
 
@@ -3480,9 +3368,21 @@ sub DelimitMathJaxLines {
 
 { ##### git diff HEAD changed lines for .txt Views, array for JavaScript
 my @DiffChangedLinesForJS;
+my @LineNumberForCorrection;
+my @Adjustment;
+my %LineNumberIsInHtmlOrFootnote;
+my @CorrectedLineNumbers;
+my @CorrectedLineTypes;
+my %FootnoteLineAttributes;
+my %ThisIsADiffLineNumber;
 
-sub InitDiffChangedLinesForJS {
-	@DiffChangedLinesForJS = ();
+my @changedLines;
+my @lineTypes;
+
+sub InitDiffChangedLinesForJSAndFootnoteTracking {
+	@DiffChangedLinesForJS  = ();
+	%FootnoteLineAttributes = ();
+	%ThisIsADiffLineNumber  = ();
 }
 
 sub JsDiffChangedLinesEntry {
@@ -3505,8 +3405,80 @@ sub JsDiffChangedLinesEntry {
 	return ($result);
 }
 
+sub DoGitDiffsForTextView {
+	my ($linesA, $filePath) = @_;
+	my $numLines = @$linesA;
+	@changedLines         = (0) x ($numLines + 1);
+	@lineTypes            = (0) x ($numLines + 1);
+	@CorrectedLineNumbers = ();
+	@CorrectedLineTypes   = ();
+	my $diffMouseHandlers =
+"onclick='diffMarkerClicked(event)' onmouseover='overDiffMarker(event)' onmouseout='outOfDiffMarker(event)'";
+
+	# TEST ONLY
+	#print("\$numLines: |$numLines|\n");
+
+	my $haveChangedLines = GetChangedLinesArray($filePath);
+	if ($haveChangedLines)
+		{
+		my $numChangedLines = @CorrectedLineNumbers;
+		for (my $i = 0 ; $i < $numChangedLines ; ++$i)
+			{
+			my $correctedNumber   = $CorrectedLineNumbers[$i];
+			my $correctedLineType = $CorrectedLineTypes[$i];
+			my $correctedI        = $correctedNumber - 1;
+			if ($correctedI >= 0 && ($correctedLineType eq 'N' || $correctedLineType eq 'D'))
+				{
+				while (index($linesA->[$correctedI], 'shrunkrow') > 0
+					&& $linesA->[$correctedI] =~ m!<tr\s+class\=['"]shrunkrow['"]>!)
+					{
+					--$correctedI;
+					}
+				if ($correctedI < 0)
+					{
+					$correctedI = 0;
+					}
+
+				my $spacer = '';
+				if ($correctedNumber < 10)
+					{
+					$spacer = '   ';
+					}
+				elsif ($correctedNumber < 100)
+					{
+					$spacer = '  ';
+					}
+				elsif ($correctedNumber < 1000)
+					{
+					$spacer = ' ';
+					}
+
+				if ($correctedLineType eq 'N')    # New/changed
+					{
+					$linesA->[$correctedI] =~
+						s!<td\s+n=['"](\d+)['"]!<td n='$1$spacer|' $diffMouseHandlers!;
+					# AppendToTextFileWide("C:/perlprogs/IntraMine/temp/DiffNew.txt",
+					# 	"$linesA->[$correctedI]\n");
+					}
+				elsif ($correctedLineType eq 'D')    # Deleted
+					{
+					$linesA->[$correctedI] =~
+						s!<td\s+n=['"](\d+)['"]!<td n='$1$spacer▶' $diffMouseHandlers!;
+					}
+				}
+			}
+		}
+}
+
+sub ChangedLine {
+	my ($ln) = @_;
+	my $result =
+		(defined($changedLines[$ln]) && $changedLines[$ln] ne '' && $changedLines[$ln] > 0);
+	return ($result);
+}
+
 sub GetChangedLinesArray {
-	my ($path, $changedLinesA, $lineTypesA) = @_;
+	my ($path) = @_;
 	my $haveChanges = 0;
 	$path =~ s!\\!/!g;
 	# This is important, git relative path is cAsE sEnsITiVe (true).
@@ -3525,18 +3497,10 @@ sub GetChangedLinesArray {
 	my $relativePath = substr($path, length($gitDir) + 1);
 	chdir($gitDir);
 	# Adding --unified=0 to suppress context, we just want line numbers.
-	my $gitCmd = "git diff  --unified=0 -- \"$relativePath\" 2>NUL";
-	# my $gitCmd = "git diff HEAD -- \"$relativePath\" 2>NUL";
-
+	my $gitCmd = "git diff HEAD --unified=0 -- \"$relativePath\" 2>NUL";
 	# Call git for a list of differences between current saved version
 	# and last committed version. Note git might not even be installed.
 	my $diffs = `$gitCmd`;
-
-	my $shortDiff = "";
-	if ($diffs ne '')
-		{
-		$shortDiff = substr($diffs, 0, 30);
-		}
 
 	if ($diffs ne '')
 		{
@@ -3547,40 +3511,118 @@ sub GetChangedLinesArray {
 		if ($numLineNumbers)
 			{
 			# Fill @DiffChangedLinesForJS with zeroes.
-			@DiffChangedLinesForJS = @$changedLinesA;
-
-			$haveChanges = 1;
+			@DiffChangedLinesForJS = @changedLines;
+			$haveChanges           = 1;
 			for (my $i = 0 ; $i < $numLineNumbers ; ++$i)
 				{
-				my $testNum = $changedLineNumbers[$i];
-				$changedLinesA->[$testNum]       = $changedLineNumbers[$i];
-				$lineTypesA->[$testNum]          = $lineTypes[$i];
-				$DiffChangedLinesForJS[$testNum] = $lineTypes[$i] . $changedLineNumbers[$i];
-				# TEST ONLY
-				#print("LOAD $lineTypes[$i]$changedLineNumbers[$i]\n");
+				my $unCorrectedLineNumber = $changedLineNumbers[$i];
+				$changedLines[$unCorrectedLineNumber] = $changedLineNumbers[$i];
+				$lineTypes[$unCorrectedLineNumber]    = $lineTypes[$i];
+				my $correctedLineNumber = CorrectedLineNumber($unCorrectedLineNumber);
+				if ($correctedLineNumber > 0)
+					{
+					push @CorrectedLineNumbers, $correctedLineNumber;
+					push @CorrectedLineTypes,   $lineTypes[$i];
+					}
+				$DiffChangedLinesForJS[$unCorrectedLineNumber] =
+					$lineTypes[$i] . $unCorrectedLineNumber;
+				$ThisIsADiffLineNumber{$unCorrectedLineNumber} = 1;
 				}
 			}
 		}
 
 	return ($haveChanges);
 }
-}    ##### git diff HEAD changed lines for .txt Views, array for JavaScript
 
-sub GetGitDirectoryFromPath {
-	my ($filePath) = @_;
-	my $copyPath   = $filePath;
-	my $result     = '';
-	$copyPath =~ s!\\!/!g;
-	my $slashPos = rindex($filePath, "/");
-	while ($slashPos > 0)
+sub InitLineNumberCorrections {
+	@LineNumberForCorrection      = ();
+	@Adjustment                   = ();
+	%LineNumberIsInHtmlOrFootnote = ();
+}
+
+sub RememberLineNumberCorrecton {
+	my ($lineI, $unadjustedLineNumber, $adjustment) = @_;
+	push @LineNumberForCorrection, $unadjustedLineNumber;
+	push @Adjustment,              $adjustment;
+	my $lineNum     = $lineI + 1;
+	my $lastLineNum = $lineNum + $adjustment - 1;
+	for (my $i = $lineNum ; $i <= $lastLineNum ; ++$i)
 		{
-		my $testDir = substr($filePath, 0, $slashPos + 1) . '.git';
-		if (FileOrDirExistsWide($testDir) == 2)
+		$LineNumberIsInHtmlOrFootnote{$i} = 1;
+		}
+}
+
+sub UncorrectedLineNumberIsInHTMLorFootnote {
+	my ($lineNumber) = @_;
+	my $result = (defined($LineNumberIsInHtmlOrFootnote{$lineNumber})) ? 1 : 0;
+	return ($result);
+}
+
+sub CorrectedLineIndex {
+	my ($uncorrectedI) = @_;
+	my $correctedI     = $uncorrectedI;
+	my $numCorrections = @LineNumberForCorrection;
+	if ($numCorrections)
+		{
+		my $wantedLineNumber = $uncorrectedI + 1;
+		my $corrIdx          = 0;
+		while ($LineNumberForCorrection[$corrIdx] < $wantedLineNumber)
 			{
-			$result = substr($filePath, 0, $slashPos);
+			$correctedI -= $Adjustment[$corrIdx] - 1;
+			++$corrIdx;
+			}
+		}
+	if ($correctedI < 0)
+		{
+		$correctedI = 0;
+		}
+	return ($correctedI);
+}
+
+sub CorrectedLineNumber {
+	my ($unCorrectedLineNumber) = @_;
+	if (UncorrectedLineNumberIsInHTMLorFootnote($unCorrectedLineNumber))
+		{
+		return (-1);
+		}
+	my $correctedLineNumber = $unCorrectedLineNumber;
+	my $corrIdx             = 0;
+	while (defined($LineNumberForCorrection[$corrIdx])
+		&& $LineNumberForCorrection[$corrIdx] < $unCorrectedLineNumber)
+		{
+		$correctedLineNumber -= $Adjustment[$corrIdx] - 1;
+		++$corrIdx;
+		}
+	if ($correctedLineNumber < 1)
+		{
+		$correctedLineNumber = 1;
+		}
+
+	return ($correctedLineNumber);
+}
+
+sub RememberFootnoteLines {
+	my ($key, $firstLine, $lastLine) = @_;
+	$FootnoteLineAttributes{$key} = " data-first-line='$firstLine' data-last-line='$lastLine'";
+}
+
+sub FootnoteLineNumbers {
+	my ($key) = @_;
+	my $result = (defined($FootnoteLineAttributes{$key})) ? $FootnoteLineAttributes{$key} : '';
+	return ($result);
+}
+
+sub AtLeastOneLineHasChanged {
+	my ($firstLineNumber, $lastLineNumber) = @_;
+	my $result = 0;
+
+	for (my $testNum = $firstLineNumber ; $testNum <= $lastLineNumber ; ++$testNum)
+		{
+		if (defined($ThisIsADiffLineNumber{$testNum}))
+			{
+			$result = 1;
 			last;
 			}
-		$slashPos = rindex($filePath, "/", $slashPos - 1);
 		}
 
 	return ($result);
@@ -3595,6 +3637,7 @@ sub ReloadDiffs {
 		{
 		return ($result);
 		}
+
 	my @diffChangedLinesForJS;
 	my $haveChangedLines = GetChangedLinesAndTypesForReload($filePath, \@diffChangedLinesForJS);
 
@@ -3604,12 +3647,6 @@ sub ReloadDiffs {
 		}
 
 	return ($result);
-
-	# 	my $haveChangedLines = GetChangedLinesArray($filePath, \@changedLines, \@lineTypes);
-	# 	my $diffMouseHandlersShrunkRow =
-	# "onclick='diffMarkerClickedShrunkRow(event)' onmouseover='overDiffMarker(event)' onmouseout='outOfDiffMarker(event)'";
-	# 	my $diffMouseHandlers =
-	# "onclick='diffMarkerClicked(event)' onmouseover='overDiffMarker(event)' onmouseout='outOfDiffMarker(event)'";
 }
 
 # NOTE @$diffChangedLinesForJSA is sparse, contains only entries for changed lines.
@@ -3633,7 +3670,7 @@ sub GetChangedLinesAndTypesForReload {
 	my $relativePath = substr($path, length($gitDir) + 1);
 	chdir($gitDir);
 	# Adding --unified=0 to suppress context, we just want line numbers.
-	my $gitCmd = "git diff  --unified=0 -- \"$relativePath\" 2>NUL";
+	my $gitCmd = "git diff HEAD --unified=0 -- \"$relativePath\" 2>NUL";
 
 	# Call git for a list of differences between current saved version
 	# and last committed version. Note git might not even be installed.
@@ -3658,82 +3695,6 @@ sub GetChangedLinesAndTypesForReload {
 		}
 
 	return ($haveChanges);
-}
-
-# An extra character is added to the start of the line number:
-# N: new/changed
-# D: deleted
-# C: context
-sub xGetLineNumbersForChangedLines {
-	my ($diffs, $changedLineNumsArr, $lineTypesArr) = @_;
-	my @lines               = split(/\n/, $diffs);
-	my $atatLineStart       = -1;
-	my $plusSeen            = 0;
-	my $negSeen             = 0;
-	my $negLine             = 0;
-	my $consecutiveNegCount = 0;
-	my $numLines            = @lines;
-	my $line                = '';
-
-	for (my $i = 0 ; $i < $numLines ; ++$i)
-		{
-		my $line = $lines[$i];
-		# Eg @@ -27,7 +27,7 @@...
-		# or @@ -665,8 +668,15
-		if (index($line, '@@') == 0
-			&& ($line =~ m!^@@\s+\-\d+,\d+\s+\+(\d+),(\d+)! || $line =~ m!^@@\s+\-\d+\s+\+(\d+)!))
-			#if (index($line, '@@') == 0 && $line =~ m!^@@\s+\-\d+,\d+\s+\+(\d+),(\d+)!)
-			{
-			# Push any neg line if saw neg but no positive.
-			if ($negSeen && !$plusSeen)
-				{
-				push @$changedLineNumsArr, $negLine;
-				push @$lineTypesArr,       'D';
-				}
-			$plusSeen      = 0;
-			$negSeen       = 0;
-			$negLine       = 0;
-			$atatLineStart = $1 - 1;
-			}
-		elsif ($atatLineStart > 0)
-			{
-			++$atatLineStart;
-			if (index($line, '+') == 0)
-				{
-				if ($consecutiveNegCount)
-					{
-					$atatLineStart -= $consecutiveNegCount;
-					}
-				$plusSeen = 1;
-				push @$changedLineNumsArr, $atatLineStart;
-				push @$lineTypesArr,       'N';
-				$consecutiveNegCount = 0;
-				}
-			elsif (index($line, '-') == 0)
-				{
-				++$consecutiveNegCount;
-				$negSeen = 1;
-				$negLine = $atatLineStart;
-				#--$atatLineStart;
-				}
-			else    # "Context" line, no + or - at start
-				{
-				if ($consecutiveNegCount)
-					{
-					$atatLineStart -= $consecutiveNegCount;
-					}
-				push @$changedLineNumsArr, $atatLineStart;
-				push @$lineTypesArr,       'C';
-				$consecutiveNegCount = 0;
-				}
-			}
-		}
-
-	if ($negSeen && !$plusSeen)
-		{
-		push @$changedLineNumsArr, $negLine;
-		push @$lineTypesArr,       'D';
-		}
 }
 
 # Fill $changedLineNumsArr with line numbers, 1 based.
@@ -3814,12 +3775,41 @@ sub GetLineNumbersForChangedLines {
 				}
 			}
 		}
+}
 
-	# if ($negSeen && !$plusSeen && $previousAtatLineStart > 0)
-	# 	{
-	# 	push @$changedLineNumsArr, $previousAtatLineStart;
-	# 	push @$lineTypesArr,       'D';
-	# 	}
+# TEST ONLY
+sub DumpCorrections {
+	my $numCorrections = @LineNumberForCorrection;
+	if ($numCorrections)
+		{
+		for (my $i = 0 ; $i < $numCorrections ; ++$i)
+			{
+			my $entry = "$LineNumberForCorrection[$i], $Adjustment[$i]\n";
+			AppendToTextFileWide("C:/perlprogs/IntraMine/temp/LineNumberCorrections.txt", $entry);
+			}
+		}
+}
+
+}    ##### git diff HEAD changed lines for .txt Views, array for JavaScript
+
+sub GetGitDirectoryFromPath {
+	my ($filePath) = @_;
+	my $copyPath   = $filePath;
+	my $result     = '';
+	$copyPath =~ s!\\!/!g;
+	my $slashPos = rindex($filePath, "/");
+	while ($slashPos > 0)
+		{
+		my $testDir = substr($filePath, 0, $slashPos + 1) . '.git';
+		if (FileOrDirExistsWide($testDir) == 2)
+			{
+			$result = substr($filePath, 0, $slashPos);
+			last;
+			}
+		$slashPos = rindex($filePath, "/", $slashPos - 1);
+		}
+
+	return ($result);
 }
 
 { ##### HTML hash and footnotes
@@ -3866,13 +3856,13 @@ qr/p|div|h[1-6]|blockquote|pre|table|dl|ol|ul|script|noscript|form|fieldset|ifra
 					(?=\n+|\Z)			# followed by a newline or end of document
 				)
 			}{
-				my $key = '__HH__' . $index++;
+				my $key = 'XXHHXX' . $index++;
 				$g_html_blocks{$key} = $1;
 				my $nr_of_lines = $1 =~ tr/\n//;
 				++$nr_of_lines; # num lines == num newlines + 1
 				# Return key with number of lines in original appended
 				# so we can adjust Viewer line count to match Editor.
-				$key . '_L_' . $nr_of_lines;
+				$key . 'XLX' . $nr_of_lines;
 			}egmx;
 		}
 	else
@@ -3890,13 +3880,13 @@ qr/p|div|h[1-6]|blockquote|pre|table|dl|ol|ul|script|noscript|form|fieldset|ifra
 					(?=\n+|\Z)			# followed by a newline or end of document
 				)
 			}{
-				my $key = '__HH__' . $index++;
+				my $key = 'XXHHXX' . $index++;
 				$g_html_blocks{$key} = $1;
 				my $nr_of_lines = $1 =~ tr/\n//;
 				++$nr_of_lines; # num lines == num newlines + 1
 				# Return key with number of lines in original appended
 				# so we can adjust Viewer line count to match Editor.
-				$key . '_L_' . $nr_of_lines;
+				$key . 'XLX' . $nr_of_lines;
 			}egmx;
 		}
 
@@ -3909,11 +3899,11 @@ qr/p|div|h[1-6]|blockquote|pre|table|dl|ol|ul|script|noscript|form|fieldset|ifra
 		(?=\n+|\Z)			# followed by a newline or end of document
 		)
 		}{
-		my $key = '__HH__' . $index++;
+		my $key = 'XXHHXX' . $index++;
 		$g_html_blocks{$key} = $1;
 		my $nr_of_lines = $1 =~ tr/\n//;
 		++$nr_of_lines; # num lines == num newlines + 1
-		$key . '_L_' . $nr_of_lines;
+		$key . 'XLX' . $nr_of_lines;
 		}egmx;
 
 	# Pick up footnote text, put in link to where footnote will be mentioned.
@@ -3932,11 +3922,11 @@ qr/p|div|h[1-6]|blockquote|pre|table|dl|ol|ul|script|noscript|form|fieldset|ifra
 		my $idProper = $2;
 		my $nr_of_lines = $note =~ tr/\n//;
 		++$nr_of_lines;
-		my $key = '__FN__' . $idProper . '_L_' . $nr_of_lines . '_IND_' . $index++;
+		my $key = 'XXFNXX' . $idProper . 'XLX' . $nr_of_lines . 'XINDX' . $index++;
 		
 		my $backLink = "<a href=\"#fnref_BACKREF_\" onclick=\"scrollBackToFootnoteRef(this); return(false);\"" . " class=\"footnote-backref\">↩</a>";
 		chomp($note);
-		$popupFootnotes{'__FNP__' . $idProper} = $note;
+		$popupFootnotes{'XXFNPXX' . $idProper} = $note;
 		# Add a blank line if it looks like a toothpick [caption] ends the note.
 		# Otherwise the footnote backref doesn't show.
 		# (How's that for attention to detail? Took me two hours to figure this one out.)
@@ -3966,18 +3956,39 @@ sub ReplaceKeysWithHTMLAndFootnotes {
 	for (my $i = 0 ; $i < $numLines ; ++$i)
 		{
 		# Inline HTML. Either a key by itself on the line or a key in a <td> cell by itself.
-		my $key = '';
+		my $key                = '';
+		my $lineAttributes     = '';
+		my $gitDiffMarkerClass = '';    #' diffGutterMarker';
+		my $diffMouseHandlers  = '';
 		if (
-			   (index($linesA->[$i], '__HH__') == 0)
-			|| (index($linesA->[$i], '__HH__') > 0 && $linesA->[$i] =~ m!__HH__\d+_L_\d+</td></tr>!)
+			   (index($linesA->[$i], 'XXHHXX') == 0)
+			|| (index($linesA->[$i], 'XXHHXX') > 0 && $linesA->[$i] =~ m!XXHHXX\d+XLX\d+</td></tr>!)
 			)
 			{
 
 			my $lpos = -1;
-			if (($lpos = index($linesA->[$i], '_L_')) > 0)
+			if (($lpos = index($linesA->[$i], 'XLX')) > 0)
 				{
-				my $hhPos = index($linesA->[$i], '__HH__');
-				$key = substr($linesA->[$i], $hhPos, $lpos - $hhPos);
+				my $hhPos = index($linesA->[$i], 'XXHHXX');
+				$key  = substr($linesA->[$i], $hhPos, $lpos - $hhPos);
+				$lpos = -1;
+				if (($lpos = index($linesA->[$i], ' data')) > 0)
+					{
+					# Eg data-first-line="70" data-last-line="72"
+					$lineAttributes = substr($linesA->[$i], $lpos);
+					if ($lineAttributes =~
+						m!data-first-line=['"](\d+)['"]\s+data-last-line=['"](\d+)['"]!)
+						{
+						my $firstLineNumber = $1;
+						my $lastLineNumber  = $2;
+						if (AtLeastOneLineHasChanged($firstLineNumber, $lastLineNumber))
+							{
+							$gitDiffMarkerClass = ' diffGutterMarker';
+							$diffMouseHandlers =
+" onclick='nonBodyMarkerClicked(event)' onmouseover='overNonBodyMarker(event)' onmouseout='outOfNonBodyMarker(event)'";
+							}
+						}
+					}
 				}
 			}
 
@@ -4007,8 +4018,8 @@ sub ReplaceKeysWithHTMLAndFootnotes {
 
 			# Check for a following chunk.
 			if (   $i < $numLines - 1
-				&& index($linesA->[$i + 1], '__HH__') == 0
-				&& index($linesA->[$i + 1], '_L_') > 0)
+				&& index($linesA->[$i + 1], 'XXHHXX') == 0
+				&& index($linesA->[$i + 1], 'XLX') > 0)
 				{
 				$putStartTable = 0;
 				}
@@ -4016,19 +4027,30 @@ sub ReplaceKeysWithHTMLAndFootnotes {
 			if ($putEndTable && $putStartTable)
 				{
 				$linesA->[$i] =
-					"</table><div class='rawHTML'>" . $rep . "</div><table class='imt'>";
+"</table><div class='rawHTML$gitDiffMarkerClass'$lineAttributes$diffMouseHandlers>"
+					. $rep
+					. "</div><table class='imt'>";
 				}
 			elsif (!$putEndTable && !$putStartTable)
 				{
-				$linesA->[$i] = "<div class='rawHTML'>" . $rep . "</div>";
+				$linesA->[$i] =
+					  "<div class='rawHTML$gitDiffMarkerClass'$lineAttributes$diffMouseHandlers>"
+					. $rep
+					. "</div>";
 				}
 			elsif (!$putEndTable)
 				{
-				$linesA->[$i] = "<div class='rawHTML'>" . $rep . "</div><table class='imt'>";
+				$linesA->[$i] =
+					  "<div class='rawHTML$gitDiffMarkerClass'$lineAttributes$diffMouseHandlers>"
+					. $rep
+					. "</div><table class='imt'>";
 				}
 			elsif (!$putStartTable)    # possibly redundant:)
 				{
-				$linesA->[$i] = "</table><div class='rawHTML'>" . $rep . "</div>";
+				$linesA->[$i] =
+"</table><div class='rawHTML$gitDiffMarkerClass'$lineAttributes$diffMouseHandlers>"
+					. $rep
+					. "</div>";
 				}
 
 			$previousLineForChunk = $i;
@@ -4040,7 +4062,7 @@ sub ReplaceKeysWithHTMLAndFootnotes {
 			$linesA->[$i] =~ s{
 				(\[\^(\w+)](?=[^:]|$))
 				}{
-					if (defined($popupFootnotes{'__FNP__' . $2}))
+					if (defined($popupFootnotes{'XXFNPXX' . $2}))
 						{
 						if (!defined($referenceSeen{$2}))
 							{
@@ -4090,7 +4112,7 @@ sub ReplaceKeysWithHTMLAndFootnotes {
 		foreach my $key (sort {FootnoteIndexComp($a, $b)} keys %footnotes)
 			{
 			my $isReferenced = 0;
-			if ($key =~ m!__FN__(\w+?)_L_!)
+			if ($key =~ m!XXFNXX(\w+?)XLX!)
 				{
 				my $idProper = $1;
 				if (defined($newIdForOld{$idProper}))
@@ -4102,7 +4124,7 @@ sub ReplaceKeysWithHTMLAndFootnotes {
 			if ($isReferenced)
 				{
 				my $footnote = $footnotes{$key};
-				$footnote = GlossedFootnote($footnote, $filePath, $includeMermaid);
+				$footnote = GlossedFootnote($key, $footnote, $filePath, $includeMermaid);
 				push(@{$linesA}, $footnote);
 				}
 			}
@@ -4129,10 +4151,10 @@ sub ReplaceKeysWithHTMLInsideFootnotes {
 		# Inline HTML.
 		my $key  = '';
 		my $hpos = -1;
-		if (($hpos = index($linesA->[$i], '__HH__')) >= 0)
+		if (($hpos = index($linesA->[$i], 'XXHHXX')) >= 0)
 			{
 			my $lpos = -1;
-			if (($lpos = index($linesA->[$i], '_L_')) > $hpos)
+			if (($lpos = index($linesA->[$i], 'XLX')) > $hpos)
 				{
 				$key = substr($linesA->[$i], $hpos, $lpos - $hpos);
 				}
@@ -4153,8 +4175,8 @@ sub ReplaceKeysWithHTMLInsideFootnotes {
 			my $rep = $g_html_blocks{$key};
 			if ($rep =~ m!<div class\="mermaid">!)
 				{
-				$rep =~ s!<div class\="mermaid">!__START_MERMAID__!;
-				$rep =~ s!</div>!__END_MERMAID__!;
+				$rep =~ s!<div class\="mermaid">!XXSTART_MERMAIDXX!;
+				$rep =~ s!</div>!XXEND_MERMAIDXX!;
 				}
 
 			# Check for a preceding chunk.
@@ -4165,8 +4187,8 @@ sub ReplaceKeysWithHTMLInsideFootnotes {
 
 			# Check for a following chunk.
 			if (   $i < $numLines - 1
-				&& index($linesA->[$i + 1], '__HH__') >= 0
-				&& index($linesA->[$i + 1], '_L_') > 0)
+				&& index($linesA->[$i + 1], 'XXHHXX') >= 0
+				&& index($linesA->[$i + 1], 'XLX') > 0)
 				{
 				$putStartTable = 0;
 				}
@@ -4204,7 +4226,7 @@ sub ReplaceKeysWithHTMLInsideFootnotes {
 		}
 }
 
-# Used to skip user-entered instances of __HH__... at a line start.
+# Used to skip user-entered instances of XXHHXX... at a line start.
 sub InlineHTMLKeyIsDefined {
 	my ($key) = @_;
 	my $result = defined($g_html_blocks{$key}) ? 1 : 0;
@@ -4218,7 +4240,7 @@ sub FootNoteIsDefined {
 }
 
 sub GlossedFootnote {
-	my ($footnote, $filePath, $includeMermaid) = @_;
+	my ($key, $footnote, $filePath, $includeMermaid) = @_;
 	my @footnoteLines = split(/\n/, $footnote);
 	my $oldIndex      = '';
 	my $newIndex      = '';
@@ -4239,8 +4261,27 @@ sub GlossedFootnote {
 			}
 		}
 
-	$footnoteLines[0] =~
-		s!^<div\s+id=(['"])fn(\w+)['"]>\[\^(\w+)]:!<div id=$1fn$newIndex$1>\*\*$newIndex\*\*\.!;
+	my $footLineNumbers    = FootnoteLineNumbers($key);
+	my $gitDiffMarkerClass = '';
+	if ($footLineNumbers =~ m!data-first-line=['"](\d+)['"]\s+data-last-line=['"](\d+)['"]!)
+		{
+		my $firstLine = $1;
+		my $lastLine  = $2;
+		# TEST ONLY
+		#print("Checking $firstLine through $lastLine.\n");
+		for (my $ln = $firstLine ; $ln <= $lastLine ; ++$ln)
+			{
+			if (ChangedLine($ln))
+				{
+				$gitDiffMarkerClass = " class='diffGutterMarkerForFootnotes'";
+				my $diffMouseHandlers =
+" onclick='nonBodyMarkerClicked(event)' onmouseover='overNonBodyMarker(event)' onmouseout='outOfNonBodyMarker(event)'";
+				$footnoteLines[0] =~
+s!^<div\s+id=(['"])fn(\w+)['"]>\[\^(\w+)]:!<div$gitDiffMarkerClass$diffMouseHandlers id=$1fn$newIndex$1$footLineNumbers> \*\*$newIndex\*\*\.!;
+				last;
+				}
+			}
+		}
 
 	# Fix the backref too, on the last line. Look for #fnref_BACKREF_
 	my $lastLine = @footnoteLines;
@@ -4302,7 +4343,7 @@ sub GlossedPopupForFootnote {
 	my ($idProper, $newIndex, $filePath, $includeMermaid) = @_;
 	my $gloss = '';
 
-	my $key = '__FNP__' . $idProper;
+	my $key = 'XXFNPXX' . $idProper;
 	if (defined($popupFootnotes{$key}))
 		{
 		my $footnote = $popupFootnotes{$key};
@@ -4350,7 +4391,7 @@ sub GlossedPopupForFootnote {
 	return ($gloss);
 }
 
-# Key: my $key = '__FN__' . $2 . '_L_' . $nr_of_lines . '_IND_' . $index++;
+# Key: my $key = 'XXFNXX' . $2 . 'XLX' . $nr_of_lines . 'XINDX' . $index++;
 # Compare NEW index values to order by new index.
 sub FootnoteIndexComp {
 	my ($keyA, $keyB) = @_;
@@ -4359,8 +4400,8 @@ sub FootnoteIndexComp {
 	my $pos    = -1;
 	my $rpos   = -1;
 
-	if (   ($pos = index($keyA, '__FN__')) == 0
-		&& ($rpos = index($keyA, '_L_')) > 0)
+	if (   ($pos = index($keyA, 'XXFNXX')) == 0
+		&& ($rpos = index($keyA, 'XLX')) > 0)
 		{
 		my $oldIndex = substr($keyA, $pos + 6, $rpos - $pos - 6);
 		if (defined($newIdForOld{$oldIndex}))
@@ -4369,8 +4410,8 @@ sub FootnoteIndexComp {
 			}
 		}
 
-	if (   ($pos = index($keyB, '__FN__')) == 0
-		&& ($rpos = index($keyB, '_L_')) > 0)
+	if (   ($pos = index($keyB, 'XXFNXX')) == 0
+		&& ($rpos = index($keyB, 'XLX')) > 0)
 		{
 		my $oldIndex = substr($keyB, $pos + 6, $rpos - $pos - 6);
 		if (defined($newIdForOld{$oldIndex}))
@@ -4384,9 +4425,6 @@ sub FootnoteIndexComp {
 
 sub AddFlashLinksToFootnote {
 	my ($contentsR, $contextDir, $inFootnotePopup) = @_;
-
-	# TEST ONLY
-	return;
 
 	$inFootnotePopup ||= 0;
 
@@ -4406,7 +4444,7 @@ sub AddFlashLinksToFootnote {
 	my $result = RequestLinkMarkupWithPort($linkerPort, \%LinkerArguments);
 	#$result =~ s!%25!%!g;
 	$result = decode_utf8(uri_unescape($result));
-	# nope $result =~ s! !__SPCE__!g;
+	# nope $result =~ s! !XXSPCEXX!g;
 	#$result = uri_unescape_utf8($result); - sub does not exist!?
 
 	if (index($result, '***ERROR') != 0 && $result ne '')
@@ -4546,9 +4584,9 @@ sub AddEmphasis {
 	# to prevent bolding "*this, but *this doesn't always" etc.
 	$$lineR =~ s!\*\*(.*?[^\s])\*\*!<strong>$1</strong>!g;
 	$$lineR =~ s!\*(.*?[^\s\*])\*!<em>$1</em>!g;
-	# $$lineR =~ s{(?<!\w)___([^\s_](?:.*?_?[^\s_])?)___(?!\w)}{<strong><em>$1</em></strong>}g;
-	# $$lineR =~ s{(?<!\w)__([^\s_](?:.*?_?[^\s_])?)__(?!\w)}{<strong>$1</strong>}g;
-	# $$lineR =~ s{(?<!\w)_([^\s_](?:.*?[^\s_])?)_(?!\w)}{<em>$1</em>}g;
+	$$lineR =~ s{(?<!\w)___([^\s_](?:.*?_?[^\s_])?)___(?!\w)}{<strong><em>$1</em></strong>}g;
+	$$lineR =~ s{(?<!\w)__([^\s_](?:.*?_?[^\s_])?)__(?!\w)}{<strong>$1</strong>}g;
+	$$lineR =~ s{(?<!\w)_([^\s_](?:.*?[^\s_])?)_(?!\w)}{<em>$1</em>}g;
 
 	# Somewhat experimental, loosen requirements to just *.+?\S* and **.+?\S**
 	#$$lineR =~ s!\*\*(.+?\S)\*\*!<strong>$1</strong>!g;
@@ -4718,16 +4756,16 @@ sub UnorderedList {
 # "ol-2" = ordered list - two digits top level, no second level, first paragraph.
 #
 # Ordered lists from Pod files start with
-# '_OLN_. ' or '_OLN_._OLN_ ' for main or sub items, and numbering starts at 1.
+# 'XOLNX. ' or 'XOLNX.XOLNX ' for main or sub items, and numbering starts at 1.
 sub OrderedList {
 	my ($lineR, $listNumberR, $subListNumberR, $indentClass) = @_;
 
 	# A major list item, eg "3.":
-	if ($$lineR =~ m!^\s*(\d+|\#)\. +(.+?)$! || $$lineR =~ m!^\s*(_OLN_)\. +(.+?)$!)
+	if ($$lineR =~ m!^\s*(\d+|\#)\. +(.+?)$! || $$lineR =~ m!^\s*(XOLNX)\. +(.+?)$!)
 		{
 		my $suggestedNum = $1;
 		my $trailer      = $2;
-		if ($suggestedNum eq '#' || $suggestedNum eq '_OLN_')
+		if ($suggestedNum eq '#' || $suggestedNum eq 'XOLNX')
 			{
 			$suggestedNum = 0;
 			}
@@ -4747,7 +4785,7 @@ sub OrderedList {
 		}
 	# A minor entry, eg "3.1":
 	elsif ($$lineR =~ m!^\s*(\d+|\#)\.(\d+|\#) +(.+?)$!
-		|| $$lineR =~ m!^\s*(_OLN_)\.(_OLN_) +(.+?)$!)
+		|| $$lineR =~ m!^\s*(XOLNX)\.(XOLNX) +(.+?)$!)
 		{
 		my $suggestedNum       = $1;    # not used
 		my $secondSuggestedNum = $2;    # not used
@@ -4799,8 +4837,8 @@ sub OrderedList {
 		}
 	else
 		{
-		# A blank line or line that doesn't start with a space or tab restarts the auto numbering.
-		if ($$lineR =~ m!^\s*$! || $$lineR !~ m!^\s!)
+		# A blank line or line that doesn't start with a space or tab restarts the auto numbering. Revision, no restart for an immediate unordered list item.
+		if ($$lineR =~ m!^\s*$! || $$lineR !~ m!^\s! || $$lineR !~ m!^\s*([-+*][-+*]*)\s+([^-].+)$!)
 			{
 			$$listNumberR    = 0;
 			$$subListNumberR = 0;
@@ -5023,8 +5061,8 @@ sub GFMSectionLink {
 # Turn anchor eg
 # _ALB_C<code> -- code text    _ARB__ALP_id=C%3Ccode%3E_--_code_text_ARP_
 # into a real anchor <a id='C%3Ccode%3E_--_code_text'>C<code> -- code text    </a>
-# Anchor requires all four of _ALB_ _ARB_ _ALP_ _ARP_
-# and also the 'id=' just after _ALP_.
+# Anchor requires all four of XALBX XARBX XALPX XARPX
+# and also the 'id=' just after XALPX.
 # This is mainly for POD files, but you can your own to a .txt
 # file, eg _ALB_Text for anchor_ARB__ALP_id=uniqueid_ARP_
 #  - just be aware there is no checking that the id
@@ -5033,13 +5071,13 @@ sub Anchor {
 	my ($lineR) = @_;
 
 	my $anchorStartPosition = 0;
-	while (($anchorStartPosition = index($$lineR, '_ALB_')) >= 0)
+	while (($anchorStartPosition = index($$lineR, 'XALBX')) >= 0)
 		{
 		my $leftIdx = $anchorStartPosition;
 		# Extract text.
 		my $startRepPosition = $leftIdx;
-		$leftIdx += length('_ALB_');
-		my $rightIdx = index($$lineR, '_ARB_');
+		$leftIdx += length('XALBX');
+		my $rightIdx = index($$lineR, 'XARBX');
 		if ($rightIdx < 0)
 			{
 			return;
@@ -5047,24 +5085,24 @@ sub Anchor {
 		my $displayedText = substr($$lineR, $leftIdx, $rightIdx - $leftIdx);
 
 		# Extract id.
-		$leftIdx = index($$lineR, '_ALP_');
+		$leftIdx = index($$lineR, 'XALPX');
 		if ($leftIdx < 0)
 			{
 			return;
 			}
-		$leftIdx += length('_ALP_');
+		$leftIdx += length('XALPX');
 		my $idIndex = index($$lineR, 'id=', $leftIdx);
 		if ($idIndex != $leftIdx)    # No 'id=', no link. Abort the whole process here.
 			{
 			return;
 			}
 		$leftIdx += 3;               # Skip 'id='
-		$rightIdx = index($$lineR, '_ARP_');
+		$rightIdx = index($$lineR, 'XARPX');
 		if ($rightIdx < 0)
 			{
 			return;
 			}
-		my $endRepPosition = $rightIdx + length('_ARP_');
+		my $endRepPosition = $rightIdx + length('XARPX');
 		my $id             = substr($$lineR, $leftIdx, $rightIdx - $leftIdx);
 
 		my $anchor = "<a id='$id'>$displayedText</a>";
@@ -5951,7 +5989,7 @@ sub GetFlourishImageLink {
 }
 }    ##### Special handling for contents.txt table of CONTENTS files
 
-# Get array contents for "let highlightItems = [_HIGHLIGHTITEMS_];" in FullFile().
+# Get array contents for "let highlightItems = [XHIGHLIGHTITEMSX];" in FullFile().
 # Mark only the first few hits. For now, 50.
 sub GetCodeMirrorSearchHitPositions {
 	my ($formH, $hitsA, $hitArrayContentsR) = @_;
@@ -6392,11 +6430,11 @@ sub VideoFileTemplate {
 <html lang="en">
 <head>
 <meta http-equiv="content-type" content="text/html; charset=utf-8">
-<title>_TITLE_</title>
+<title>XTITLEX</title>
 </head>
 <body>
-<h2>_TITLEHEADER_</h2>
-_FILECONTENTS_
+<h2>XTITLEHEADERX</h2>
+XFILECONTENTSX
 </body></html>
 FINIS
 
@@ -6409,20 +6447,20 @@ sub VideoElement {
 
 	my $theBody = <<'FINIS';
 <video controls>
-  <source src="_FILEPATH_"_MIMETYPE_ />
+  <source src="XFILEPATHX"XMIMETYPEX />
   <p>Sorry, your browser doesn't support this video.</p>
 </video>
 FINIS
 
 	$filePath =~ s!\\!/!g;
-	$theBody  =~ s!_FILEPATH_!$filePath!;
+	$theBody  =~ s!XFILEPATHX!$filePath!;
 	my $mimeType    = VideoMimeTypeForPath($filePath);
 	my $mimeTypeAtt = '';
 	if ($mimeType ne '')
 		{
 		$mimeTypeAtt = " type='$mimeType'";
 		}
-	$theBody =~ s!_MIMETYPE_!$mimeTypeAtt!;
+	$theBody =~ s!XMIMETYPEX!$mimeTypeAtt!;
 
 	return ($theBody);
 }

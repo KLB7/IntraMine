@@ -69,8 +69,27 @@ function lineNumberForFirstTD(elem) {
     return(lineNum);
 }
 
-async function showDiffsWithPort(clickedLineNumber, port) {
-    let theAction = 'http://' + mainIP + ':' + port + '/?req=specificgitdiffs&first=' + clickedLineNumber + '&last=0' + '&path=' + encodeURIComponent(thePath);
+async function showNonBodyDetails(elem) {
+    const first = elem.getAttribute('data-first-line');
+    const last = elem.getAttribute('data-last-line');
+    if (first !== null && last !== null)
+        {
+        try {
+            const port = await fetchPort(mainIP, theMainPort, linkerShortName, '');
+            if (port !== "")
+                {
+                showDiffsWithPort(first, port, last);
+                }
+        }
+        catch(error) {
+            return;
+        }
+    }
+}
+
+async function showDiffsWithPort(clickedLineNumber, port, lastLine = "0") {
+ 
+    let theAction = 'http://' + mainIP + ':' + port + '/?req=specificgitdiffs&first=' + clickedLineNumber + '&last=' + lastLine + '&path=' + encodeURIComponent(thePath);
 
      try {
 		const response = await fetch(theAction);

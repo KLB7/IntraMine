@@ -2,7 +2,7 @@
 
 /* Block quotes */
 /*
-.gloss_div table:not(:first-child) tbody tr:first-child.FOOTNOTE_, .gloss_div table:not(:first-child) tbody tr:first-child._FOOTNOTE_, .gloss_div table tbody tr:not(first-child)._FOOTNOTE_ {
+.gloss_div table:not(:first-child) tbody tr:first-child.FOOTNOTE_, .gloss_div table:not(:first-child) tbody tr:first-child.XFOOTNOTEX, .gloss_div table tbody tr:not(first-child).XFOOTNOTEX {
 	padding: 6px 0 0 4px !important;
 }
 
@@ -12,7 +12,7 @@
 }
 */
 
-table.imt tbody tr._FOOTNOTE_ {
+table.imt tbody tr.XFOOTNOTEX {
 	padding-left: 4px !important;
 }
 
@@ -83,37 +83,37 @@ table.imt tbody tr._FOOTNOTE_ {
 }
 
 /* Blockquoted ordinary footnote rows. */
-.bq_fn_div table.imt tr._FOOTNOTE_, .bq_icb table.imt tr._FOOTNOTE_ {
+.bq_fn_div table.imt tr.XFOOTNOTEX, .bq_icb table.imt tr.XFOOTNOTEX {
 	padding-top: 0;
 	margin: 0;
 	border-top: 6px solid #F2F8F2;
 }
 
-.bq1_fn_div table.imt tr._FOOTNOTE_, .bq1_icb table.imt tr._FOOTNOTE_ {
+.bq1_fn_div table.imt tr.XFOOTNOTEX, .bq1_icb table.imt tr.XFOOTNOTEX {
 	padding-top: 0;
 	margin: 0;
 	border-top: 6px solid #F2F8F2;
 }
 
-.bq2_fn_div table.imt tr._FOOTNOTE_, .bq2_icb table.imt tr._FOOTNOTE_ {
+.bq2_fn_div table.imt tr.XFOOTNOTEX, .bq2_icb table.imt tr.XFOOTNOTEX {
 	padding-top: 0;
 	margin: 0;
 	border-top: 6px solid #F2F8F2;
 }
 
-.bq3_fn_div table.imt tr._FOOTNOTE_, .bq3_icb table.imt tr._FOOTNOTE_ {
+.bq3_fn_div table.imt tr.XFOOTNOTEX, .bq3_icb table.imt tr.XFOOTNOTEX {
 	padding-top: 0;
 	margin: 0;
 	border-top: 6px solid #F2F8F2;
 }
 
-.bq4_fn_div table.imt tr._FOOTNOTE_, .bq4_icb table.imt tr._FOOTNOTE_ {
+.bq4_fn_div table.imt tr.XFOOTNOTEX, .bq4_icb table.imt tr.XFOOTNOTEX {
 	padding-top: 0;
 	margin: 0;
 	border-top: 6px solid #F2F8F2;
 }
 
-.bq5_fn_div table.imt tr._FOOTNOTE_, .bq5_icb table.imt tr._FOOTNOTE_ {
+.bq5_fn_div table.imt tr.XFOOTNOTEX, .bq5_icb table.imt tr.XFOOTNOTEX {
 	padding-top: 0;
 	margin: 0;
 	border-top: 6px solid #F2F8F2;
@@ -124,12 +124,12 @@ table.imt tbody tr._FOOTNOTE_ {
 	padding-bottom: 2px !important;
 }
 
-table.imt tr._FOOTNOTE_ td h1, table.imt tr._FOOTNOTE_ td h2, table.imt tr._FOOTNOTE_ td h3, table.imt tr._FOOTNOTE_ td h4 {
+table.imt tr.XFOOTNOTEX td h1, table.imt tr.XFOOTNOTEX td h2, table.imt tr.XFOOTNOTEX td h3, table.imt tr.XFOOTNOTEX td h4 {
 	background-color: #F2F8F2;      /* Light green */
 }
 
 
-tr._FOOTNOTE_ td {
+tr.XFOOTNOTEX td {
 	padding-left: 4px !important;
 	padding-right: 4px !important;
 }
@@ -146,37 +146,37 @@ tr._FOOTNOTE_ td {
 	padding-right: 4px !important;
 }
 
-tr._FOOTNOTE_ td.bq_fn, table.imt tr td.bq_fn, .gloss_div table :nth-child(1) td.bq_fn p {
+tr.XFOOTNOTEX td.bq_fn, table.imt tr td.bq_fn, .gloss_div table :nth-child(1) td.bq_fn p {
 	background-color: #F2F8F2 !important;      /* Light green */
 	/*padding-left: 40px;
 	border-left: 1px solid #bbb;*/
 }
 
-tr._FOOTNOTE_ td.bq1_fn, table.imt tr td.bq1_fn, .gloss_div table :nth-child(1) td.bq1_fn p {
+tr.XFOOTNOTEX td.bq1_fn, table.imt tr td.bq1_fn, .gloss_div table :nth-child(1) td.bq1_fn p {
 	background-color: #F2F8F2 !important;      /* Light green */
 	/*padding-left: 60px;
 	border-left: 1px solid #bbb;*/
 }
 
-tr._FOOTNOTE_ td.bq2_fn, table.imt tr td.bq2_fn, .gloss_div table :nth-child(1) td.bq2_fn p {
+tr.XFOOTNOTEX td.bq2_fn, table.imt tr td.bq2_fn, .gloss_div table :nth-child(1) td.bq2_fn p {
 	background-color: #F2F8F2 !important;      /* Light green */
 	/*padding-left: 80px;
 	border-left: 1px solid #bbb;*/
 }
 
-tr._FOOTNOTE_ td.bq3_fn, table.imt tr td.bq3_fn, .gloss_div table :nth-child(1) td.bq3_fn p {
+tr.XFOOTNOTEX td.bq3_fn, table.imt tr td.bq3_fn, .gloss_div table :nth-child(1) td.bq3_fn p {
 	background-color: #F2F8F2 !important;      /* Light green */
 	/*padding-left: 100px;
 	border-left: 1px solid #bbb;*/
 }
 
-tr._FOOTNOTE_ td.bq4_fn, table.imt tr td.bq4_fn, .gloss_div table :nth-child(1) td.bq4_fn p {
+tr.XFOOTNOTEX td.bq4_fn, table.imt tr td.bq4_fn, .gloss_div table :nth-child(1) td.bq4_fn p {
 	background-color: #F2F8F2 !important;      /* Light green */
 	/*padding-left: 120px;
 	border-left: 1px solid #bbb;*/
 }
 
-tr._FOOTNOTE_ td.bq5_fn, table.imt tr td.bq5_fn, .gloss_div table :nth-child(1) td.bq5_fn p {
+tr.XFOOTNOTEX td.bq5_fn, table.imt tr td.bq5_fn, .gloss_div table :nth-child(1) td.bq5_fn p {
 	background-color: #F2F8F2 !important;      /* Light green */
 	/*padding-left: 140px;
 	border-left: 1px solid #bbb;*/
@@ -191,7 +191,7 @@ tr._FOOTNOTE_ td.bq5_fn, table.imt tr td.bq5_fn, .gloss_div table :nth-child(1) 
 	border-left: 1px solid #bbb;
 }
 
-tr._FOOTNOTE_ td::before {
+tr.XFOOTNOTEX td::before {
     content: none !important;
 }
 
@@ -463,11 +463,11 @@ table.bordered.imt tr th:first-child {
 	padding-left: 4px;
 }
 
-.INDENTED_TABLE_PLACEHOLDER table.bordered tr._FOOTNOTE_, .INDENTED_TABLE_PLACEHOLDER table.bordered tr._FOOTNOTE_ :nth-child(1) {
+.INDENTED_TABLE_PLACEHOLDER table.bordered tr.XFOOTNOTEX, .INDENTED_TABLE_PLACEHOLDER table.bordered tr.XFOOTNOTEX :nth-child(1) {
 	background-color: #F2F8F2 !important;      /* Light green */
 }
 
-.INDENTED_TABLE_PLACEHOLDER table.bordered tr._FOOTNOTE_ th:first-child {
+.INDENTED_TABLE_PLACEHOLDER table.bordered tr.XFOOTNOTEX th:first-child {
 	background-color: #dce9f9 !important;
 }
 

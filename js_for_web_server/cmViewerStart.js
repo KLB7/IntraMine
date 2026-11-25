@@ -150,6 +150,7 @@ function onWindowResize() {
 	location.hash = topLineForResize;
 	
 	restoreColumnWidths();
+	setCodeMirrorDimensions();
 	setTimeout(function() {
 		myCodeMirror.refresh();
 		}, 500);
@@ -157,9 +158,20 @@ function onWindowResize() {
     reJump();
 	lazyMouseUp();
 	repositionTocToggle();
+	//myCodeMirror.refresh();
+	resizing = false;
 }
 
 window.addEventListener("resize", onWindowResize);
+
+function setCodeMirrorDimensions() {
+	const div = document.getElementById(cmTextHolderName);
+	if (div !== null)
+		{
+		const rect = div.getBoundingClientRect();
+		myCodeMirror.setSize(rect.width, rect.height);
+		}
+}
 
 // Restore scrolled position after a refresh.
 function reJump() {

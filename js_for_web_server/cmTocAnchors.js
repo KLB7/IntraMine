@@ -107,7 +107,14 @@ function jumpToLine(lineNum, adjustToShowComment) {
 		line : lineNumToShow,
 		ch : 0
 	}, "local").top;
-	myCodeMirror.scrollTo(null, t);
+
+	const scroller = myCodeMirror.getScrollerElement();
+	scroller.scrollTop = t;
+	scroller.scrollLeft = 0;
+
+	// This doesn't work for JavaScript files.
+	//myCodeMirror.scrollTo(null, t);
+	
 	
 	let willScroll = true;
 	let currentFirstLineNumber = getFirstVisibleLineNumber();

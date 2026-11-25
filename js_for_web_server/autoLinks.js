@@ -166,7 +166,7 @@ async function requestLinkMarkupWithPort(visibleText, firstVisibleLineNum, lastV
 
 							if (typeof MathJax !== 'undefined')
 								{
-								repStr = repStr.replace(/_START_MATH_(.*?)_END_MATH_/g, (match) => {return mathit(match)});
+								repStr = repStr.replace(/XSTART_MATHX(.*?)XEND_MATHX/g, (match) => {return mathit(match)});
 								}
 							rowElem.innerHTML = repStr;
 							}
@@ -226,10 +226,10 @@ function putInLolightForGlossaryPopups(text) {
 		let onMousePosition = text.indexOf("onmouseover");
 		if (onMousePosition > 0 && text.indexOf("showhint") > onMousePosition)
 			{
-			text = text.replaceAll("_STARTCB_FL_", "");
+			text = text.replaceAll("XSTARTCB_FLX", "");
 			// Fancy approach: decodeURIComponent, apply lolight, encodeURIComponent
 			// See viewerStart.js#lolightit().
-			text = text.replace(/_STARTCB_(.*?)_ENDCB_/g, (match) => {return lolightit(match)});
+			text = text.replace(/XSTARTCBX(.*?)XENDCBX/g, (match) => {return lolightit(match)});
 			}
 		}
 	
@@ -520,7 +520,6 @@ function trimToLineNumbersNotSeenYet(firstVisibleLineNum, lastVisibleLineNum) {
 
 // Diff markup handlers.
 function diffMarkerClicked(event) {
-	//console.log("Diff marker clicked.");
 	if (typeof event.target !== 'undefined')
 		{
 		let tdElem = event.target;
@@ -553,6 +552,30 @@ function outOfDiffMarker(event) {
 		tdElem.style.backgroundColor = '#F7F7F7';
 		}
 }
+
+function nonBodyMarkerClicked(event) {
+	if (typeof event.target !== 'undefined')
+			{
+			showNonBodyDetails(event.target);
+			}
+}
+
+function overNonBodyMarker(event) {
+	if (typeof event.target !== 'undefined')
+		{
+		let el = event.target;
+		el.style.backgroundColor = '#E0E0FF';
+		}
+}
+
+function outOfNonBodyMarker(event) {
+	if (typeof event.target !== 'undefined')
+		{
+		let el = event.target;
+		el.style.backgroundColor = '#F7F7F7';
+		}
+}
+
 
 window.addEventListener("load", addScrollListenerAndSetMarkdown);
 
