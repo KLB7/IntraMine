@@ -408,6 +408,7 @@ sub FullFile {
 				# 	. '<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>'
 				# 	. "\n";
 				$customJS .= "\n"
+					. '<script>window.MathJax = {options: {enableMenu: false}};</script>' . "\n"
 					. '<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>'
 					. "\n";
 				}
@@ -693,7 +694,7 @@ XTEXTTABLECSSX
 <div id="indicatorPC"></div>
 XTOPNAVX
 <div id="title-block">
-<span id="viewEditTitle">XTITLEHEADERX</span><br /><span id="viewEditDateSize">XDATEANDSIZEX</span>
+XTITLEHEADERX<br /><span id="viewEditDateSize">XDATEANDSIZEX</span>
 </div>
 <div id="button-block">
 XEDITACTIONX XINITIALHITSACTIONX XTOGGLEPOSACTIONX XSEARCHX XTOGGLE_DIFFSX XHOVERINLINEX<span id="editor_error">&nbsp;</span> <span id='small-tip'>XMESSAGE_X</span>
@@ -1972,6 +1973,7 @@ sub GetPrettyTextContents {
 	my $doingPOD = 0;
 	my $inPre    = 0;    # POD only, are we in a <pre> element?
 	my $octets;
+	my $loadedFromEditor = 0;
 
 	# GetPrettyPod calls this sub with loaded source.
 	# Pod sends a lot of placeholders such as XAX, XPOLBX, XALBX etc
@@ -1994,6 +1996,11 @@ sub GetPrettyTextContents {
 					return (0);
 					}
 				}
+			else
+				{
+				$octets .= "\n\n";    # This helps with a footnote at the very bottom.
+				$loadedFromEditor = 1;
+				}
 			}
 		elsif (!LoadTextFileContents($filePath, $contentsR, \$octets))
 			{
@@ -2008,6 +2015,11 @@ sub GetPrettyTextContents {
 	$octets .= "\nx";
 	my @lines = split(/\n/, $octets);
 	pop @lines;
+	if ($loadedFromEditor)
+		{
+		pop @lines;
+		pop @lines;
+		}
 
 	my $numLines = @lines;
 
@@ -2098,6 +2110,9 @@ sub GetPrettyTextContents {
 	my %equationBqLevelForI;    # $equationBqLevelForI{$i} = 0..max indent level
 
 	InitLineNumberCorrections();
+
+	# For git diff markers in the left gutter.
+	my $haveChangedLines = GetChangedLinesArray($filePath);
 
 	for (my $i = 0 ; $i < $numLines ; ++$i)
 		{
@@ -2319,7 +2334,7 @@ sub GetPrettyTextContents {
 				$lines[$i]    = 'XSTARTCBX ' . $lines[$i] . 'XENDCBX';
 				$inACodeBlock = 2;
 				}
-			elsif (index($lines[$i], "\t") == 0)
+			elsif (index($lines[$i], "\t") == 0 && !$inATable)
 				{
 				$lines[$i]    = substr($lines[$i], 1);
 				$lines[$i]    = 'XSTARTCBX ' . $lines[$i] . 'XENDCBX';
@@ -2509,9 +2524,7 @@ sub GetPrettyTextContents {
 								# Now find the line with the end delimiter.
 								if (index($lines[$i], $endDelimiter, 2) > 0)
 									{
-									$lines[$i] =
-										"<tr id='$rowID'><td n='$lineNum'></td><td>" . $lines[$i];
-									$lines[$i] .= '</td></tr>';
+									MakeMathJaxFirstLine(\$lines[$i], $lineNum, $lineNum);
 									}
 								else
 									{
@@ -2534,7 +2547,8 @@ sub GetPrettyTextContents {
 										}
 
 									$lines[$i] =
-										"</tbody></table>$indentDivStartWithClass<table><tbody>\n"
+										  "</tbody></table>$indentDivStartWithClass<table><tbody>\n"
+										. "<div class='mathJaxWrapper'>"
 										. $lines[$i];
 
 									my $iInitial = $i;
@@ -2578,7 +2592,8 @@ sub GetPrettyTextContents {
 											}
 
 										$lines[$iInitial] .= "\n"
-											. $lines[$i] . "\n"
+											. $lines[$i]
+											. "</div>" . "\n"
 											. "</tbody></table>$indentDivEndWithClass<table class='imt'><tbody>";
 										$lines[$i] = '';
 										}
@@ -2598,16 +2613,16 @@ sub GetPrettyTextContents {
 											}
 
 										$lines[$iInitial] .= "\n"
-											. $lines[$i - 1] . "\n"
+											. $lines[$i - 1]
+											. "</div>" . "\n"
 											. "</tbody></table>$indentDivEndWithClass<table class='imt'><tbody>";
 										$lines[$i - 1] = '';
 										}
 
 									RememberLineNumberCorrecton($i, $lineNum, $i - $iInitial);
-									# my $firstLine = $lineNum;
-									# my $lastLine  = $lineNum + $i - $iInitial - 1;
-									# $lines[$i] .=
-									# 	" data-first-line='$firstLine' data-last-line='$lastLine'";
+									my $firstLine = $lineNum;
+									my $lastLine  = $lineNum + $i - $iInitial;
+									MakeMathJaxFirstLine(\$lines[$iInitial], $firstLine, $lastLine);
 									$lineNum += $i - $iInitial;
 									}
 								}
@@ -2658,6 +2673,8 @@ sub GetPrettyTextContents {
 			{
 			$lines[$i] =~ s!^<tr !<tr class='pre_line' !;
 			}
+
+		MarkBodyGitDiff(\$lines[$i], $lineNum);
 		++$lineNum;
 		}
 
@@ -2698,8 +2715,8 @@ sub GetPrettyTextContents {
 			}
 		}
 
-	# Git Diff markers.
-	DoGitDiffsForTextView(\@lines, $filePath);
+	# Git Diff markers. Revision, this is TOO LATE.
+	#DoGitDiffsForTextView(\@lines, $filePath);
 
 	# Put in GFM-style reference links and images.
 	my $numPotentialReferenceLines = NumRefLines();
@@ -3383,6 +3400,7 @@ sub InitDiffChangedLinesForJSAndFootnoteTracking {
 	@DiffChangedLinesForJS  = ();
 	%FootnoteLineAttributes = ();
 	%ThisIsADiffLineNumber  = ();
+	@changedLines           = ();
 }
 
 sub JsDiffChangedLinesEntry {
@@ -3403,6 +3421,73 @@ sub JsDiffChangedLinesEntry {
 		}
 
 	return ($result);
+}
+
+sub MarkBodyGitDiff {
+	my ($lineR, $lineNum) = @_;
+	if (defined($ThisIsADiffLineNumber{$lineNum}))
+		{
+		my $diffMouseHandlers =
+"onclick='diffMarkerClicked(event)' onmouseover='overDiffMarker(event)' onmouseout='outOfDiffMarker(event)'";
+		my $lineType = $ThisIsADiffLineNumber{$lineNum};
+		my $spacer   = '';
+		if ($lineNum < 10)
+			{
+			$spacer = '   ';
+			}
+		elsif ($lineNum < 100)
+			{
+			$spacer = '  ';
+			}
+		elsif ($lineNum < 1000)
+			{
+			$spacer = ' ';
+			}
+
+		if ($lineType eq 'N')    # New/changed
+			{
+			$$lineR =~
+s!<td\s+n=['"](\d+)['"]!<td n='$1$spacer|' $diffMouseHandlers class='diffRowGutterMarker'!;
+			# AppendToTextFileWide("C:/perlprogs/IntraMine/temp/DiffNew.txt",
+			# 	"$linesA->[$correctedI]\n");
+			}
+		elsif ($lineType eq 'D')    # Deleted
+			{
+			$$lineR =~
+s!<td\s+n=['"](\d+)['"]!<td n='$1$spacer▶' $diffMouseHandlers class='diffRowGutterMarker'!;
+			}
+		}
+}
+
+sub MakeMathJaxFirstLine {
+	my ($lineR, $lineNum, $lastLine) = @_;
+	my $divClass          = '';
+	my $diffMouseHandlers = '';
+	if (AtLeastOneLineHasChanged($lineNum, $lastLine))
+		{
+		$divClass = 'mathJaxWrapper diffGutterMarkerMathJax';
+		$diffMouseHandlers =
+" onclick='nonBodyMarkerClicked(event)' onmouseover='overNonBodyMarker(event)' onmouseout='outOfNonBodyMarker(event)'";
+		}
+	else
+		{
+		$divClass = 'mathJaxWrapper';
+		}
+
+	if ($lineNum == $lastLine)    # single line
+		{
+		my $rowID = 'R' . $lineNum;
+		$$lineR =
+			  "<tr id='$rowID'><td n='$lineNum'></td><td>"
+			. "<div class='$divClass' data-first-line='$lineNum' data-last-line='$lineNum'$diffMouseHandlers>"
+			. $$lineR
+			. "</div></td></tr>";
+		}
+	else
+		{
+		$$lineR =~
+s!<div class='mathJaxWrapper'>!<div class='$divClass' data-first-line='$lineNum' data-last-line='$lastLine'$diffMouseHandlers>!;
+		}
 }
 
 sub DoGitDiffsForTextView {
@@ -3526,7 +3611,7 @@ sub GetChangedLinesArray {
 					}
 				$DiffChangedLinesForJS[$unCorrectedLineNumber] =
 					$lineTypes[$i] . $unCorrectedLineNumber;
-				$ThisIsADiffLineNumber{$unCorrectedLineNumber} = 1;
+				$ThisIsADiffLineNumber{$unCorrectedLineNumber} = $lineTypes[$i];
 				}
 			}
 		}
@@ -3554,7 +3639,8 @@ sub RememberLineNumberCorrecton {
 
 sub UncorrectedLineNumberIsInHTMLorFootnote {
 	my ($lineNumber) = @_;
-	my $result = (defined($LineNumberIsInHtmlOrFootnote{$lineNumber})) ? 1 : 0;
+	my $correctedLN  = CorrectedLineNumber($lineNumber);
+	my $result       = (defined($LineNumberIsInHtmlOrFootnote{$correctedLN})) ? 1 : 0;
 	return ($result);
 }
 
@@ -3581,21 +3667,28 @@ sub CorrectedLineIndex {
 
 sub CorrectedLineNumber {
 	my ($unCorrectedLineNumber) = @_;
-	if (UncorrectedLineNumberIsInHTMLorFootnote($unCorrectedLineNumber))
-		{
-		return (-1);
-		}
+
 	my $correctedLineNumber = $unCorrectedLineNumber;
 	my $corrIdx             = 0;
 	while (defined($LineNumberForCorrection[$corrIdx])
 		&& $LineNumberForCorrection[$corrIdx] < $unCorrectedLineNumber)
 		{
+		if (   $unCorrectedLineNumber >= $LineNumberForCorrection[$corrIdx]
+			&& $unCorrectedLineNumber <= $LineNumberForCorrection[$corrIdx] + $Adjustment[$corrIdx])
+			{
+			return (-1);
+			}
 		$correctedLineNumber -= $Adjustment[$corrIdx] - 1;
 		++$corrIdx;
 		}
 	if ($correctedLineNumber < 1)
 		{
 		$correctedLineNumber = 1;
+		}
+
+	if (defined($LineNumberIsInHtmlOrFootnote{$correctedLineNumber}))
+		{
+		$correctedLineNumber = -1;
 		}
 
 	return ($correctedLineNumber);
@@ -3688,8 +3781,6 @@ sub GetChangedLinesAndTypesForReload {
 			for (my $i = 0 ; $i < $numLineNumbers ; ++$i)
 				{
 				push @{$diffChangedLinesForJSA}, $lineTypes[$i] . $changedLineNumbers[$i];
-				# TEST ONLY
-				#print("$lineTypes[$i]$changedLineNumbers[$i]\n");
 				}
 			}
 		}
@@ -3739,11 +3830,6 @@ sub GetLineNumbersForChangedLines {
 			$plusSeen      = 0;
 			$negSeen       = 0;
 
-			# if ($negSeen && !$plusSeen && $previousAtatLineStart > 0)
-			# 	{
-			# 	push @$changedLineNumsArr, $previousAtatLineStart;
-			# 	push @$lineTypesArr,       'D';
-			# 	}
 			$previousAtatLineStart = $atatLineStart;
 			}
 		elsif ($atatLineStart >= 0)
@@ -3757,6 +3843,7 @@ sub GetLineNumbersForChangedLines {
 					pop(@$changedLineNumsArr);
 					pop(@$lineTypesArr);
 					}
+
 				push @$changedLineNumsArr, $right;
 				push @$lineTypesArr,       'N';
 				$plusSeen = 1;
@@ -4265,10 +4352,10 @@ sub GlossedFootnote {
 	my $gitDiffMarkerClass = '';
 	if ($footLineNumbers =~ m!data-first-line=['"](\d+)['"]\s+data-last-line=['"](\d+)['"]!)
 		{
-		my $firstLine = $1;
-		my $lastLine  = $2;
-		# TEST ONLY
-		#print("Checking $firstLine through $lastLine.\n");
+		my $firstLine      = $1;
+		my $lastLine       = $2;
+		my $sawChangedLine = 0;
+
 		for (my $ln = $firstLine ; $ln <= $lastLine ; ++$ln)
 			{
 			if (ChangedLine($ln))
@@ -4277,10 +4364,23 @@ sub GlossedFootnote {
 				my $diffMouseHandlers =
 " onclick='nonBodyMarkerClicked(event)' onmouseover='overNonBodyMarker(event)' onmouseout='outOfNonBodyMarker(event)'";
 				$footnoteLines[0] =~
-s!^<div\s+id=(['"])fn(\w+)['"]>\[\^(\w+)]:!<div$gitDiffMarkerClass$diffMouseHandlers id=$1fn$newIndex$1$footLineNumbers> \*\*$newIndex\*\*\.!;
+s!<div\s+id=(['"])fn(\w+)['"]>\[\^(\w+)]:!<div$gitDiffMarkerClass$diffMouseHandlers id=$1fn$newIndex$1$footLineNumbers> \*\*$newIndex\*\*\.!;
+
+				$sawChangedLine = 1;
 				last;
 				}
 			}
+
+		if (!$sawChangedLine)
+			{
+			$footnoteLines[0] =~
+s!<div\s+id=(['"])fn(\w+)['"]>\[\^(\w+)]:!<div id=$1fn$newIndex$1>\*\*$newIndex\*\*\.!;
+			}
+		}
+	else
+		{
+		$footnoteLines[0] =~
+			s!<div\s+id=(['"])fn(\w+)['"]>\[\^(\w+)]:!<div id=$1fn$newIndex$1>\*\*$newIndex\*\*\.!;
 		}
 
 	# Fix the backref too, on the last line. Look for #fnref_BACKREF_
@@ -5199,8 +5299,8 @@ sub GetMaxColumns {
 	my $rowsChecked = 0;
 	while ($idx < $numLines && $lines_A->[$idx] =~ m!\t! && ++$rowsChecked <= 4)
 		{
-		$lines_A->[$idx] =~ m!^<tr id='R\d+'><td\s+n\=['"](\d+)['"]></td><td>(.+?)</td></tr>!;
-		my $content           = $2;
+		$lines_A->[$idx] =~ m!^<tr id='R\d+'><td[^>]+></td><td>(.+?)</td></tr>!;
+		my $content           = $1;
 		my @contentFields     = split(/\t+/, $content);
 		my $currentNumColumns = @contentFields;
 		if ($$numColumnsR < $currentNumColumns)
@@ -5282,8 +5382,16 @@ sub DoTableRows {
 		{
 		# Grab line number and content.
 		$lines_A->[$idx] =~ m!^<tr id='R\d+'><td\s+n\=['"](\d+)['"]></td><td>(.+?)</td></tr>!;
-		my $lineNum = $1;
-		my $content = $2;
+		my $lineNum           = $1;
+		my $content           = defined($2) ? $2 : '';
+		my $gutterMarkerStuff = '';
+		if (!defined($2))
+			{
+			$lines_A->[$idx] =~ m!^<tr id='R\d+'><td\s+n\=['"](\d+)(.+?)</td><td>(.+?)</td></tr>!;
+			$lineNum           = $1;
+			$gutterMarkerStuff = $2;
+			$content           = $3;
+			}
 
 		# Break content into cells. Separator is one or more tabs.
 		my @contentFields     = split(/\t+/, $content);
@@ -5362,7 +5470,14 @@ sub DoTableRows {
 			{
 			# Leftmost cell is for line number.
 			my $rowID = 'R' . $lineNum;
-			$newLine = "<tr id='$rowID'><$cellName n='$lineNum'></$cellName>";
+			if (defined($gutterMarkerStuff) && $gutterMarkerStuff ne '')
+				{
+				$newLine = "<tr id='$rowID'><$cellName n='$lineNum$gutterMarkerStuff</$cellName>";
+				}
+			else
+				{
+				$newLine = "<tr id='$rowID'><$cellName n='$lineNum'></$cellName>";
+				}
 			for (my $j = 0 ; $j <= $lastUsableFieldIndex ; ++$j)
 				{
 				# A single non-word char such as a space or period is taken as a signal for
@@ -5452,7 +5567,7 @@ sub PutToothpickTablesInText {
 		# Num columns in header and alignment must agree or no table.
 		if (   $i < $numLines - 1
 			&& $lines_A->[$i + 1] =~
-			m!^<tr id='R\d+'><td\s+n\=['"](\d+)['"]></td><td>([+= |:\-]+)</td></tr>!
+			m!^<tr id='R\d+'><td\s+n\=['"](\d+)[^>]+></td><td>([+= |:\-]+)</td></tr>!
 			&& index($lines_A->[$i + 1], '|') >= 0
 			&& index($lines_A->[$i],     '|') >= 0)
 			{
@@ -5556,7 +5671,7 @@ sub JustOneBlankLine {
 	my ($lines_A, $dataIdx, $numLines) = @_;
 	my $result             = 0;
 	my $currentLineIsBlank = 0;
-	if ($lines_A->[$dataIdx] =~ m!^<tr id='R\d+'><td\s+n\=['"](\d+)['"]></td><td>(.*?)</td></tr>!)
+	if ($lines_A->[$dataIdx] =~ m!^<tr id='R\d+'><td\s+n\=['"](\d+)[^>]+></td><td>(.*?)</td></tr>!)
 		{
 		my $content = $2;
 		if ($content eq '')
@@ -5580,7 +5695,7 @@ sub JustOneBlankLine {
 		if ($dataIdx < $numLines - 1)
 			{
 			if ($lines_A->[$dataIdx + 1] =~
-				m!^<tr id='R\d+'><td\s+n\=['"](\d+)['"]></td><td>(.+?)</td></tr>!)
+				m!^<tr id='R\d+'><td\s+n\=['"](\d+)[^>]+></td><td>(.+?)</td></tr>!)
 				{
 				# Check that table syntax continues and it's not the start
 				# of another table.
@@ -5599,7 +5714,7 @@ sub JustOneBlankLine {
 						while ($lookAheadIdx < $numLines && $linesChecked <= 3)
 							{
 							if ($lines_A->[$lookAheadIdx] =~
-m!^<tr id='R\d+'><td\s+n\=['"](\d+)['"]></td><td>([+= |:\-]+)</td></tr>!
+m!^<tr id='R\d+'><td\s+n\=['"](\d+)[^>]+></td><td>([+= |:\-]+)</td></tr>!
 								)
 								{
 								$foundAlignmentLine = 1;
@@ -5624,13 +5739,15 @@ m!^<tr id='R\d+'><td\s+n\=['"](\d+)['"]></td><td>([+= |:\-]+)</td></tr>!
 sub PutToothpickTableRow {
 	my ($lines_A, $idx, $cellName, $numColumns, $alignmentStringH, $colAlignmentA) = @_;
 	# Grab line number and content.
-	my $lineNum = 0;
-	my $content = '';
+	my $lineNum           = 0;
+	my $content           = '';
+	my $gutterMarkerStuff = '';    # Can be gutter diff stuff or just a single quote
 
-	if ($lines_A->[$idx] =~ m!^<tr id='R\d+'><td\s+n\=['"](\d+)['"]></td><td>(.+?)</td></tr>!)
+	if ($lines_A->[$idx] =~ m!^<tr id='R\d+'><td\s+n\=['"](\d+)(.+?)</td><td>(.+?)</td></tr>!)
 		{
-		$lineNum = $1;
-		$content = $2;
+		$lineNum           = $1;
+		$gutterMarkerStuff = $2;
+		$content           = $3;
 		}
 	else
 		{
@@ -5648,7 +5765,7 @@ sub PutToothpickTableRow {
 	my @cellSpans;
 	GetToothpickCells($content, \@cells, \@cellSpans);
 	my $rowID              = 'R' . $lineNum;
-	my $newLine            = "<tr id='$rowID'><$cellName n='$lineNum'></$cellName>";
+	my $newLine            = "<tr id='$rowID'><$cellName n='$lineNum$gutterMarkerStuff</$cellName>";
 	my $totalColumnsWanted = 0;
 	for (my $j = 0 ; $j < @cells ; ++$j)
 		{
@@ -5736,22 +5853,18 @@ sub GetNumToothpickColsAndAlignment {
 	my $count = -1;
 	if (index($line, '|') >= 0)
 		{
-		$line =~ m!^<tr id='R\d+'><td\s+n\=['"](\d+)['"]></td><td>(.+?)</td></tr>!;
+		$line =~ m!^<tr id='R\d+'><td\s+n\=['"](\d+)[^>]+></td><td>(.+?)</td></tr>!;
 		my $content = $2;
-		# TEST ONLY
-		#print("Content: <$content>\n");
 		$content =~ s!^\s*\|\s*!!;
 		$content =~ s!\s*\|\s*$!!;
-		#print("Trimmed: <<$content>>\n");
 		$count = ($content =~ tr/\|//);
-		#print("\$count: $count\n");
 		}
 
 	$line = $lines_A->[$idx + 1];
 	my $count2 = -1;
 	if (index($line, '|') >= 0)
 		{
-		$line =~ m!^<tr id='R\d+'><td\s+n\=['"](\d+)['"]></td><td>(.+?)</td></tr>!;
+		$line =~ m!^<tr id='R\d+'><td\s+n\=['"](\d+)[^>]+></td><td>(.+?)</td></tr>!;
 		my $content = $2;
 		$content =~ s!^\s*\|\s*!!;
 		$content =~ s!\s*\|\s*$!!;

@@ -23,19 +23,19 @@ TABLE GFM support in Gloss
 "Mermaid diagrams"						HBAR(100, 100, 200px, 12px, green) 10
 "HTML blocks" 							HBAR(90, 100, 200px, 12px, green) 9
 "Table of contents"						HBAR(100, 100, 200px, 12px, green) 10 (auto generated)
-"Footnotes"								HBAR(100, 100, 200px, 12px, green) 10
+"Footnotes"								HBAR(100, 100, 200px, 12px, green) 10 (enhanced)
 "Headings, ATX and Setext"				HBAR(100, 100, 200px, 12px, green) 10
 "Code blocks" (indented)				HBAR(100, 100, 200px, 12px, green) 10
 "Code fences"							HBAR(80, 100, 200px, 12px, green) 8
 "Block quotes"							HBAR(100, 100, 200px, 12px, green) 10
 "Lists"									HBAR(100, 100, 200px, 12px, green) 10
-"Thematic breaks" (hr, underlines)		HBAR(100, 100, 200px, 12px, green)10
+"Thematic breaks" (hr, underlines)		HBAR(100, 100, 200px, 12px, green) 10
 "Paragraphs"							HBAR(100, 100, 200px, 12px, green) 10 (different definition)
 "Section links"							HBAR(100, 100, 200px, 12px, green) 10 (and better approach)
 "Custom anchors"						HBAR(90, 100, 200px, 12px, green) 9
 "Character references"					HBAR(0, 100, 200px, 12px, green) 0 (shown verbatim)
 "Character escapes"						HBAR(10, 100, 200px, 12px, green) 1
-"Task lists"							HBAR(0, 100, 200px, 12px, green) 0 (really wanted?)
+"Task lists"							HBAR(0, 100, 200px, 12px, green) 0 (separate ToDo service)
 (That's a simple Gloss table, and the "progress bars" are done with HBAR as described in "Gloss.txt#Emphasis".)
 
 
@@ -234,7 +234,7 @@ Full support, ordered and bullet (including putting a bulleted list in an ordere
 
 Thematic breaks
 ---------------
-Full support.
+Full support. Otherwise called a horizontal rule. See "Gloss.txt#Horizontal rules".
 
 Paragraphs
 -------------
@@ -291,6 +291,8 @@ FLASH links
 FLASH links ("FLASH Links.html") in IntraMine's Viewer and Editor are typically as simple as typing a file name such as main.go and it becomes the link you want: from a list of all full paths of interest to you, it's the main.go that's nearest to the file where you're typing. You can even link directly to a function, class, or heading, such as main.go#worker() or "IntraMine May 4 2024.txt#Installer stage tracking". Available for all indexed files when using the Viewer or Editor.
 
 In standalone HTML, FLASH links need to be in quotes and are limited to html files in the same folder, or an adjacent folder. If you supply a link to a txt file it will end up being a link to the html version. You'll spot many such links in this document (there's one at the start of the paragraph just above).
+
+As an exception, when you use IntraMine's Viewer to display a .txt file and the folder containing it also has a glossary.txt file at the same level, then the assumption is that you are using the .txt version as the basis for converting to standalone HTML. So the FLASH links are limited in the same way as for standalone HTML, to avoid surprises.
 
 Go2
 -----

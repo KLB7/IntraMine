@@ -585,7 +585,7 @@ sub GetPrettyText {
 				$lines[$i]    = 'XSTARTCBX ' . $lines[$i];
 				$inACodeBlock = 2;
 				}
-			elsif (index($lines[$i], "\t") == 0)
+			elsif (index($lines[$i], "\t") == 0 && !$inATable)
 				{
 				$lines[$i]    = substr($lines[$i], 1);
 				$lines[$i]    = 'XSTARTCBX ' . $lines[$i] . 'XENDCBX';
@@ -1799,7 +1799,9 @@ sub ReplaceKeysWithHTMLInsideFootnotes {
 
 			# Pull out any trailing back reference anchor
 			my $backRef = '';
-			if ($linesA->[$i] =~ m!(\s*<a\s+href="#fnref[^"]+"\s+onclick.+?</a>)!)
+			if ($linesA->[$i] =~
+				m!(\s*(<|&#60;)a\s+href=["']#fnref[^"']+["']\s+onclick.+?(<|&#60;)/a>)!)
+				#if ($linesA->[$i] =~ m!(\s*<a\s+href="#fnref[^"]+"\s+onclick.+?</a>)!)
 				{
 				$backRef = $1;
 				}

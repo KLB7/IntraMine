@@ -317,6 +317,8 @@ sub GetData {
 			my $ih   = $arr->[$i];
 			my $desc = $ih->{"description"};
 
+			$desc = horribleUnescapeOldAndNew($desc);
+
 			# Generate html version of text, with Gloss markdown.
 			my $gloss;
 			# Context directory, does not apply and so is''.
@@ -344,6 +346,48 @@ sub GetData {
 		#print("GetaData JSON string: |$result|\n");
 		}
 	return ($result);
+}
+
+sub horribleUnescapeOldAndNew {
+	my ($text) = @_;
+
+	$text =~ s!XXEQUALSIGN_REPXX!=!g;
+	$text =~ s!XXDQUOTE_REPXX!"!g;
+	$text =~ s!XXONEQUOTE_REPXX!'!g;
+	$text =~ s!XXPLUSSIGN_REPXX!+!g;
+	$text =~ s!XXPERCENTSIGN_REPXX!%!g;
+	$text =~ s!XXAMPERSANDSIGN_REPXX!&!g;
+	$text =~ s!XXTABERINOXX!\t!g;
+	$text =~ s!XXBSINOXX!\\!g;
+
+	$text =~ s!XEQRX!=!g;
+	$text =~ s!XDQRX!"!g;
+	$text =~ s!XSQRX!'!g;
+	$text =~ s!XPSRX!+!g;
+	$text =~ s!XPCRX!%!g;
+	$text =~ s!XAMRX!&!g;
+	$text =~ s!XTRX!\t!g;
+	$text =~ s!XBSRX!\\!g;
+
+	$text =~ s!__EQUALSIGN_REP__!=!g;
+	$text =~ s!__DQUOTE_REP__!"!g;
+	$text =~ s!__ONEQUOTE_REP__!'!g;
+	$text =~ s!__PLUSSIGN_REP__!+!g;
+	$text =~ s!__PERCENTSIGN_REP__!%!g;
+	$text =~ s!__AMPERSANDSIGN_REP__!&g!;
+	$text =~ s!__TABERINO__!\t!g;
+	$text =~ s!__BSINO__!\\!g;
+
+	$text =~ s!_EQR_!=!g;
+	$text =~ s!_DQR_!"!g;
+	$text =~ s!_SQR_!'!g;
+	$text =~ s!_PSR_!+!g;
+	$text =~ s!_PCR_!%!g;
+	$text =~ s!_AMR_!&!g;
+	$text =~ s!_TR_!\t!g;
+	$text =~ s!_BSR_!\\!g;
+
+	return ($text);
 }
 
 # data=...

@@ -108,6 +108,11 @@ async function showDiffsWithPort(clickedLineNumber, port, lastLine = "0") {
                     text = decodeURIComponent(text);
 					//text = text.replace(/__IMSPC__/g, " ");
                     let diffPopupElement = document.getElementById('uniqueDiffSpecificsOverlay');
+                    if (diffPopupElement === null)
+                        {
+                        makeDiffPopupElement();
+                        diffPopupElement = document.getElementById('uniqueDiffSpecificsOverlay');
+                        }
                     if (diffPopupElement !== null)
                         {
                         let diffActualContentElement = document.getElementById('theActualDiffs');
@@ -121,6 +126,10 @@ async function showDiffsWithPort(clickedLineNumber, port, lastLine = "0") {
 							// TEST ONLY
 							//console.log("text: |" + text + "|");
                             }
+                        }
+                    else
+                        {
+                        ;//console.log("NO POPUP!");
                         }
                     
 					// Show the definition links via tooltip.js#showhint().
@@ -147,6 +156,15 @@ async function showDiffsWithPort(clickedLineNumber, port, lastLine = "0") {
 
 		return;
 	}
+}
+
+function makeDiffPopupElement() {
+    let popupElementText = '<div id="uniqueDiffSpecificsOverlay" class="diffOverlay"><div class="diffContent" id="diffContentId"><button id="closeDiffsButtonId" onclick="closeDiffPopup();">X</button><div id="theActualDiffs"></div></div></div>';
+
+    let newElement = document.createElement("div");
+    newElement.innerHTML = popupElementText;
+    const innerDiv = newElement.firstElementChild;
+    document.body.append(innerDiv);
 }
 
 function setPopupDetails() {

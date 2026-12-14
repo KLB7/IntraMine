@@ -36,3 +36,6 @@ The Perl code you paste should be copied from a file that passes a Perl syntax c
 
 And if you want something returned from your new sub you'll most likely have to touch up the code a bit after it's extracted since EM won't add a "return" for you.
 
+---
+contents.txt
+---

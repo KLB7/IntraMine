@@ -835,10 +835,10 @@ async function reloadNonCM(shortServerName, port, useEditorCache) {
 					{
 					if (typeof MathJax.typesetPromise !== 'undefined')
 						{
-						MathJax.typesetPromise([contentDiv]).then(() => {
-							;//console.log('Typesetting complete');
-						}).catch((err) => console.log(err.message));
-	
+						MathJax.startup.promise.then(() => {
+							return MathJax.typesetPromise([contentDiv]);
+						});
+						
 						setTimeout(doPopupMath, 100);
 						}
 					}
@@ -934,7 +934,7 @@ function finishReload() {
 
 	addToggleScrollListener();
 
-	reloadDiffs(diffScrollMarkerClass);
+	delayedReloadDiffs(diffScrollMarkerClass);
 
 	forgetLinesSeen();
 	addScrollListenerAndSetMarkdown();
@@ -1145,6 +1145,8 @@ function doPopupMath() {
 						putInMathForPopups(el);
 					});
 				}
+
+			putGutterDiffMarksForMathJax();
 			}
 		}
 }
@@ -1191,7 +1193,15 @@ function mathit(text) {
 	return(text);
 }
 
-
+function putGutterDiffMarksForMathJax() {
+	return;
+	document.querySelectorAll('.mathJaxWrapper').forEach((el) => {
+		//console.log("mathJaxWrapper");
+		let first = el.getAttribute('data-first-line');
+		let last = el.getAttribute('data-last-line');
+		console.log("F,L: |" + first + "|, |" + last + "|");
+	});
+}
 
 function doFootnoteMermaidDiagrams() {
 	if (thePath.match(/\.(txt|log|bat)$/))
@@ -1832,7 +1842,7 @@ function markHitsInScrollbar(textClassName, scrollHitClassName) {
 		}
 }
 
-function markDiffsInScrollbar(scrollHitClassName) {
+function delayedMarkDiffsInScrollbar(scrollHitClassName) {	
 	// Remove any current scroll markers (for when we are reloading).
 	removeElementsByClass(scrollHitClassName);
 
@@ -1936,6 +1946,13 @@ function markDiffsInScrollbar(scrollHitClassName) {
 	maintainShowHideDiffs();
 }
 
+// Delayed, to allow MathJax and Mermaid to finish rendering.
+function markDiffsInScrollbar(scrollHitClassName) {
+	setTimeout(function() {
+		delayedMarkDiffsInScrollbar(scrollHitClassName);
+		}, 3000);
+}
+
 // For raw HTML chunks and footnote bodies, retrieve elements based on having
 // custom data-first-line and data-last-line attributes.
 // Check if lineNum is in that range, return found element or null.
@@ -1962,9 +1979,44 @@ function getNonBodyElementForLineNum(lineNum) {
 	return(null);
 }
 
+async function delayedReloadDiffs(scrollHitClassName) {
+	setTimeout(function() {
+		reloadDiffs(scrollHitClassName);
+		}, 500);
+}
+
 async function reloadDiffs(scrollHitClassName) {
 	let theAction = 'http://' + mainIP + ':' + ourServerPort + '/?req=reloadDiffs' + '&FULLPATH=' + encodeURIComponent(thePath);
 
+	document.querySelectorAll('.diffRowGutterMarker').forEach(el => {
+		let nAttr = el.getAttribute('n');
+		if (nAttr !== null)
+			{
+			let strippedN = nAttr.split(" ")[0];
+			el.setAttribute('n', strippedN);
+			}
+		el.removeEventListener('click', diffMarkerClicked);
+		el.removeEventListener('mouseover', overDiffMarker);
+		el.removeEventListener('mouseout', outOfDiffMarker);
+		el.classList.remove('diffRowGutterMarker');
+	  });
+
+
+	document.querySelectorAll('.diffGutterMarker').forEach(el => {
+		el.classList.remove('diffGutterMarker');
+	  });
+	document.querySelectorAll('.diffGutterMarkerForFootnotes').forEach(el => {
+		el.classList.remove('diffGutterMarkerForFootnotes');
+	  });
+	  document.querySelectorAll('.diffGutterMarkerMathJax').forEach(el => {
+		el.classList.remove('diffGutterMarkerMathJax');
+	  });
+
+	if (typeof textDiffChangedLines === 'undefined')
+		{
+		console.log("textDiffChangedLines is undefined!");
+		return;
+		}
 	textDiffChangedLines.length = 0;
 
 	try {
@@ -2015,6 +2067,7 @@ async function reloadDiffs(scrollHitClassName) {
 								firstTD.addEventListener("click", diffMarkerClicked);
 								firstTD.addEventListener("mouseover", overDiffMarker);
 								firstTD.addEventListener("mouseout", outOfDiffMarker);
+								firstTD.classList.add("diffRowGutterMarker");
 								}
 							else if (type === 'D')
 								{
@@ -2022,6 +2075,7 @@ async function reloadDiffs(scrollHitClassName) {
 								firstTD.addEventListener("click", diffMarkerClicked);
 								firstTD.addEventListener("mouseover", overDiffMarker);
 								firstTD.addEventListener("mouseout", outOfDiffMarker);
+								firstTD.classList.add("diffRowGutterMarker");
 								}
 							}
 
@@ -2033,7 +2087,7 @@ async function reloadDiffs(scrollHitClassName) {
 				let elements = document.querySelectorAll('[data-first-line]');
 				if (elements.length > 0)
 					{
-					for (let element of elements)
+					elements.forEach((element) => 
 						{
 						let first = element.getAttribute('data-first-line');
 						let last = element.getAttribute('data-last-line');
@@ -2048,36 +2102,25 @@ async function reloadDiffs(scrollHitClassName) {
 								let lnum = parseInt(lineNum, 10);
 								if (lnum >= first && lnum <= last)
 									{
-									let spacer = '';
-									if (lnum < 10)
-										{
-										spacer = '   ';
-										}
-									else if (lnum < 100)
-										{
-										spacer = '  ';
-										}
-									else if (lnum < 1000)
-										{
-										spacer = ' ';
-										}
-									let isFootnote = true;
+									let gutterClass = 'diffGutterMarkerForFootnotes';
 									if (hasClass(element, 'rawHTML'))
 										{
-										isFootnote = false;
+										gutterClass = 'diffGutterMarker';
 										}
-									let gutterClass = isFootnote ? 'diffGutterMarkerForFootnotes': 'diffGutterMarker';
-									addClass(element, gutterClass);
+									else if (hasClass(element, 'mathJaxWrapper'))
+										{
+										gutterClass = 'diffGutterMarkerMathJax';
+										}
+									element.classList.add(gutterClass);
 									element.addEventListener("click", nonBodyMarkerClicked);
 									element.addEventListener("mouseover", overNonBodyMarker);
 									element.addEventListener("mouseout", outOfNonBodyMarker);
+									textDiffChangedLines.push(diffs[i]);
 									}
 								}
 							}
-						}
+						});
 					}
-
-				markDiffsInScrollbar(scrollHitClassName);
 				}
 			}
 		else

@@ -39,6 +39,23 @@
 	font: normal 10pt Consolas, Lucida Console, Lucida Sans Unicode, Lucida Grande, monospace;
 }
 
+.mathJaxWrapper {
+	position: relative;
+	border-left: 120px solid #F7F7F7;
+}
+
+.diffGutterMarkerMathJax::before {
+	content: "";
+	 position: absolute;
+	 left: -80px;
+	 top: 4px;
+	 width: 2px;
+	 height: 12px;
+	 background-color: #007bff;
+	 /*border-radius: 50%;  Makes a small circle */
+	 opacity: 0.5;
+}
+
 /*Git diff marker for raw HTML. */
 .diffGutterMarker::before {
 	content: "";
@@ -192,6 +209,10 @@
 	padding: 0;
 	z-index:1000;
 	pointer-events: none;
+}
+
+.diffRowGutterMarker {
+	background-color: white;
 }
 
 .initial-hits-highlight {

@@ -920,9 +920,59 @@ a.embedded_image {
 	font: normal 10pt Consolas, Lucida Console, Lucida Sans Unicode, Lucida Grande, monospace;
 }
 
+.mathJaxWrapper {
+	position: relative;
+	border-left: 120px solid #F7F7F7;
+}
+
+.diffGutterMarkerMathJax::before {
+	content: "";
+	 position: absolute;
+	 left: -80px;
+	 top: 4px;
+	 width: 2px;
+	 height: 12px;
+	 background-color: #007bff;
+	 /*border-radius: 50%;  Makes a small circle */
+	 opacity: 0.5;
+}
+
+/*Git diff marker for raw HTML. */
+.diffGutterMarker::before {
+	content: "";
+	 position: absolute;
+	 left: 40px;
+	 top: 4px;
+	 width: 2px;
+	 height: 12px;
+	 background-color: #007bff;
+	 /*border-radius: 50%;  Makes a small circle */
+	 opacity: 0.5;
+ }
+
+ /*Git diff marker for footnote bodies. */
+ .diffGutterMarkerForFootnotes::before {
+	content: "";
+	 position: absolute;
+	 left: 1px;
+	 top: 4px;
+	 width: 2px;
+	 height: 12px;
+	 background-color: #007bff;
+	 /*border-radius: 50%;  Makes a small circle */
+	 opacity: 0.5;
+
+ }
+ 
 .gloss_div {
 	margin-bottom: 6px;
 }
+
+/* For footnotes with git diff markers (which are absolute). */
+.gloss_div {
+	position: relative;
+}
+
 
 /* footnote tables proper: */
 
@@ -935,7 +985,7 @@ a.embedded_image {
 	padding-left: 26px !important;
 }
 
-.gloss_div table:not(:first-child) tbody tr:first-child._FOOTNOTE_ {
+.gloss_div table:not(:first-child) tbody tr:first-child.XFOOTNOTEX {
 	padding-left: 4px !important;
 }
 
@@ -1040,6 +1090,10 @@ a.embedded_image {
 	padding: 0;
 	z-index:1000;
 	pointer-events: none;
+}
+
+.diffRowGutterMarker {
+	background-color: white;
 }
 
 .initial-hits-highlight {
@@ -1206,7 +1260,12 @@ code {
 	padding-left: 60px;
 }
 
-/* Footnoe inline HTML, less indent because there are no line numbers. */
+/* For git diff marker display for raw HTML. */
+.rawHTML {
+	position: relative;
+}
+
+/* Footnote inline HTML, less indent because there are no line numbers. */
 .gloss_div .rawHTML {
 	padding-left: 26px;
 }
@@ -1223,7 +1282,7 @@ p {
 }
 
 /*  Horizontal rule */
-tr._FOOTNOTE_ td .divhr {
+tr.XFOOTNOTEX td .divhr {
 	/*border-top: 1px solid #ccc; */
 	border: none;
 	margin: 0;
@@ -1232,7 +1291,7 @@ tr._FOOTNOTE_ td .divhr {
 	/*width: 600px;*/
 }
 
-tr._FOOTNOTE_ td .divhrThick {
+tr.XFOOTNOTEX td .divhrThick {
 	/*border-top: 2px solid #ccc; */
 	border: none;
 	margin: 0;
@@ -1280,7 +1339,7 @@ hr {
 
 /* Block quotes */
 /*
-.gloss_div table:not(:first-child) tbody tr:first-child.FOOTNOTE_, .gloss_div table:not(:first-child) tbody tr:first-child._FOOTNOTE_, .gloss_div table tbody tr:not(first-child)._FOOTNOTE_ {
+.gloss_div table:not(:first-child) tbody tr:first-child.FOOTNOTE_, .gloss_div table:not(:first-child) tbody tr:first-child.XFOOTNOTEX, .gloss_div table tbody tr:not(first-child).XFOOTNOTEX {
 	padding: 6px 0 0 4px !important;
 }
 
@@ -1290,7 +1349,7 @@ hr {
 }
 */
 
-table.imt tbody tr._FOOTNOTE_ {
+table.imt tbody tr.XFOOTNOTEX {
 	padding-left: 4px !important;
 }
 
@@ -1361,37 +1420,37 @@ table.imt tbody tr._FOOTNOTE_ {
 }
 
 /* Blockquoted ordinary footnote rows. */
-.bq_fn_div table.imt tr._FOOTNOTE_, .bq_icb table.imt tr._FOOTNOTE_ {
+.bq_fn_div table.imt tr.XFOOTNOTEX, .bq_icb table.imt tr.XFOOTNOTEX {
 	padding-top: 0;
 	margin: 0;
 	border-top: 6px solid #F2F8F2;
 }
 
-.bq1_fn_div table.imt tr._FOOTNOTE_, .bq1_icb table.imt tr._FOOTNOTE_ {
+.bq1_fn_div table.imt tr.XFOOTNOTEX, .bq1_icb table.imt tr.XFOOTNOTEX {
 	padding-top: 0;
 	margin: 0;
 	border-top: 6px solid #F2F8F2;
 }
 
-.bq2_fn_div table.imt tr._FOOTNOTE_, .bq2_icb table.imt tr._FOOTNOTE_ {
+.bq2_fn_div table.imt tr.XFOOTNOTEX, .bq2_icb table.imt tr.XFOOTNOTEX {
 	padding-top: 0;
 	margin: 0;
 	border-top: 6px solid #F2F8F2;
 }
 
-.bq3_fn_div table.imt tr._FOOTNOTE_, .bq3_icb table.imt tr._FOOTNOTE_ {
+.bq3_fn_div table.imt tr.XFOOTNOTEX, .bq3_icb table.imt tr.XFOOTNOTEX {
 	padding-top: 0;
 	margin: 0;
 	border-top: 6px solid #F2F8F2;
 }
 
-.bq4_fn_div table.imt tr._FOOTNOTE_, .bq4_icb table.imt tr._FOOTNOTE_ {
+.bq4_fn_div table.imt tr.XFOOTNOTEX, .bq4_icb table.imt tr.XFOOTNOTEX {
 	padding-top: 0;
 	margin: 0;
 	border-top: 6px solid #F2F8F2;
 }
 
-.bq5_fn_div table.imt tr._FOOTNOTE_, .bq5_icb table.imt tr._FOOTNOTE_ {
+.bq5_fn_div table.imt tr.XFOOTNOTEX, .bq5_icb table.imt tr.XFOOTNOTEX {
 	padding-top: 0;
 	margin: 0;
 	border-top: 6px solid #F2F8F2;
@@ -1402,12 +1461,12 @@ table.imt tbody tr._FOOTNOTE_ {
 	padding-bottom: 2px !important;
 }
 
-table.imt tr._FOOTNOTE_ td h1, table.imt tr._FOOTNOTE_ td h2, table.imt tr._FOOTNOTE_ td h3, table.imt tr._FOOTNOTE_ td h4 {
+table.imt tr.XFOOTNOTEX td h1, table.imt tr.XFOOTNOTEX td h2, table.imt tr.XFOOTNOTEX td h3, table.imt tr.XFOOTNOTEX td h4 {
 	background-color: #F2F8F2;      /* Light green */
 }
 
 
-tr._FOOTNOTE_ td {
+tr.XFOOTNOTEX td {
 	padding-left: 4px !important;
 	padding-right: 4px !important;
 }
@@ -1424,37 +1483,37 @@ tr._FOOTNOTE_ td {
 	padding-right: 4px !important;
 }
 
-tr._FOOTNOTE_ td.bq_fn, table.imt tr td.bq_fn, .gloss_div table :nth-child(1) td.bq_fn p {
+tr.XFOOTNOTEX td.bq_fn, table.imt tr td.bq_fn, .gloss_div table :nth-child(1) td.bq_fn p {
 	background-color: #F2F8F2 !important;      /* Light green */
 	/*padding-left: 40px;
 	border-left: 1px solid #bbb;*/
 }
 
-tr._FOOTNOTE_ td.bq1_fn, table.imt tr td.bq1_fn, .gloss_div table :nth-child(1) td.bq1_fn p {
+tr.XFOOTNOTEX td.bq1_fn, table.imt tr td.bq1_fn, .gloss_div table :nth-child(1) td.bq1_fn p {
 	background-color: #F2F8F2 !important;      /* Light green */
 	/*padding-left: 60px;
 	border-left: 1px solid #bbb;*/
 }
 
-tr._FOOTNOTE_ td.bq2_fn, table.imt tr td.bq2_fn, .gloss_div table :nth-child(1) td.bq2_fn p {
+tr.XFOOTNOTEX td.bq2_fn, table.imt tr td.bq2_fn, .gloss_div table :nth-child(1) td.bq2_fn p {
 	background-color: #F2F8F2 !important;      /* Light green */
 	/*padding-left: 80px;
 	border-left: 1px solid #bbb;*/
 }
 
-tr._FOOTNOTE_ td.bq3_fn, table.imt tr td.bq3_fn, .gloss_div table :nth-child(1) td.bq3_fn p {
+tr.XFOOTNOTEX td.bq3_fn, table.imt tr td.bq3_fn, .gloss_div table :nth-child(1) td.bq3_fn p {
 	background-color: #F2F8F2 !important;      /* Light green */
 	/*padding-left: 100px;
 	border-left: 1px solid #bbb;*/
 }
 
-tr._FOOTNOTE_ td.bq4_fn, table.imt tr td.bq4_fn, .gloss_div table :nth-child(1) td.bq4_fn p {
+tr.XFOOTNOTEX td.bq4_fn, table.imt tr td.bq4_fn, .gloss_div table :nth-child(1) td.bq4_fn p {
 	background-color: #F2F8F2 !important;      /* Light green */
 	/*padding-left: 120px;
 	border-left: 1px solid #bbb;*/
 }
 
-tr._FOOTNOTE_ td.bq5_fn, table.imt tr td.bq5_fn, .gloss_div table :nth-child(1) td.bq5_fn p {
+tr.XFOOTNOTEX td.bq5_fn, table.imt tr td.bq5_fn, .gloss_div table :nth-child(1) td.bq5_fn p {
 	background-color: #F2F8F2 !important;      /* Light green */
 	/*padding-left: 140px;
 	border-left: 1px solid #bbb;*/
@@ -1469,7 +1528,7 @@ tr._FOOTNOTE_ td.bq5_fn, table.imt tr td.bq5_fn, .gloss_div table :nth-child(1) 
 	border-left: 1px solid #bbb;
 }
 
-tr._FOOTNOTE_ td::before {
+tr.XFOOTNOTEX td::before {
     content: none !important;
 }
 
@@ -1741,11 +1800,11 @@ table.bordered.imt tr th:first-child {
 	padding-left: 4px;
 }
 
-.INDENTED_TABLE_PLACEHOLDER table.bordered tr._FOOTNOTE_, .INDENTED_TABLE_PLACEHOLDER table.bordered tr._FOOTNOTE_ :nth-child(1) {
+.INDENTED_TABLE_PLACEHOLDER table.bordered tr.XFOOTNOTEX, .INDENTED_TABLE_PLACEHOLDER table.bordered tr.XFOOTNOTEX :nth-child(1) {
 	background-color: #F2F8F2 !important;      /* Light green */
 }
 
-.INDENTED_TABLE_PLACEHOLDER table.bordered tr._FOOTNOTE_ th:first-child {
+.INDENTED_TABLE_PLACEHOLDER table.bordered tr.XFOOTNOTEX th:first-child {
 	background-color: #dce9f9 !important;
 }
 
@@ -2708,11 +2767,11 @@ span.ll-com { /* comments */
 <li class='h2' im-text-ln='78'><a href='#running-the-powershell-installer'>Running the PowerShell installer</a></li></ul></div><div id='scrollTextRightOfContents'><span id='top-of-document'></span><table class='imt'><tr id='R1'><td n='1'></td><td><h1 id="1-read-me-first-how-to-install-intramine">1 READ ME FIRST how to install IntraMine</h1></td></tr>
 <tr class='shrunkrow'><td></td><td></td></tr>
 <tr id='R3'><td n='3'></td><td></td></tr>
-<tr id='R4'><td n='4'></td><td>Hover your cursor over terms with a <a class='glossary' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EDotted%20underline%3C%2Fstrong%3E%3A%20a%20dotted%20underline%20signals%20a%20glossary%20popup.%20Pause%20your%20cursor%20over%20an%20underlined%20word%20or%20phrase%20to%20see%20a%20definition%20or%20process.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">dotted underline</a> to see more.</td></tr>
+<tr id='R4'><td n='4'></td><td>Hover your cursor over terms with a <a class='glossary' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EDotted%20underline%3C%2Fstrong%3E%3A%20a%20dotted%20underline%20signals%20a%20glossary%20popup.%20Pause%20your%20cursor%20over%20an%20underlined%20word%20or%20phrase%20to%20see%20a%20definition%20or%20process.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">dotted underline</a> to see more.</td></tr>
 <tr id='R5'><td n='5'></td><td></td></tr>
 <tr id='R6'><td n='6'></td><td><h2 id="key-requirements">Key requirements</h2></td></tr>
 <tr class='shrunkrow'><td></td><td></td></tr>
-<tr id='R8'><td n='8'></td><td><a class='glossary' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EElasticsearch%3C%2Fstrong%3E%3A%20Arguably%20the%20best%20free%20search%20engine.%20IntraMine%20uses%20Elasticsearch%20for%20indexing%20source%20and%20text%20files%2C%20and%20searching%20them.%20It_SQR_s%20a%20bit%20huge%2C%20details%20can%20be%20found%20at%20%3Ca%20href_EQR__SQR_https%3A%2F%2Fwww.elastic.co%2Felasticsearch%2F_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_https%3A%2F%2Fwww.elastic.co%2Felas%3Cspan%20class_EQR__DQR_noshow_DQR_%3E%3C%2Fspan%3Eticsearch%2F_DQR_%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Elasticsearch</a> 8.8.1 will be installed by the quick install below. If this would conflict with a version of Elasticsearch that you've already installed, please use the installation approach described in the "DETAILED MORE FLEXIBLE INSTALL" section of <a href='../Documentation/contents.html' target='_blank'>Documentation/contents.html</a>.</td></tr>
+<tr id='R8'><td n='8'></td><td><a class='glossary' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EElasticsearch%3C%2Fstrong%3E%3A%20Arguably%20the%20best%20free%20search%20engine.%20IntraMine%20uses%20Elasticsearch%20for%20indexing%20source%20and%20text%20files%2C%20and%20searching%20them.%20ItXSQRXs%20a%20bit%20huge%2C%20details%20can%20be%20found%20at%20%3Ca%20hrefXEQRXXSQRXhttps%3A%2F%2Fwww.elastic.co%2Felasticsearch%2FXSQRX%20targetXEQRXXSQRX_blankXSQRX%3EXDQRXhttps%3A%2F%2Fwww.elastic.co%2Felas%3Cspan%20classXEQRXXDQRXnoshowXDQRX%3E%3C%2Fspan%3Eticsearch%2FXDQRX%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Elasticsearch</a> 8.8.1 will be installed by the quick install below. If this would conflict with a version of Elasticsearch that you've already installed, please use the installation approach described in the "DETAILED MORE FLEXIBLE INSTALL" section of <a href='../Documentation/contents.html' target='_blank'>Documentation/contents.html</a>.</td></tr>
 <tr id='R9'><td n='9'></td><td></td></tr>
 <tr id='R10'><td n='10'></td><td>IPv4 must be enabled (this is overwhelmingly the default), IPv6 can be on or off.</td></tr>
 <tr id='R11'><td n='11'></td><td></td></tr>
@@ -4826,7 +4885,7 @@ cepUqwBLWmFMA9uYNJtailANwUhcCnLcTee4ggY8Bffgpg5iPOtcPgHLK26fPTjcaE6zAJNWfp7T
 POdp6RUS8v8BOV0tBXVVAs0AAAAASUVORK5CYII=
 "  /></p></td></tr>
 <tr id='R22'><td n='22'></td><td><p class="ol-1-1">1.2 For Windows 10: bring up Settings -> Update &amp; Security -> For developers, scroll down to the PowerShell section, click on "Change execution policy...", and (<span class='importantabene'>&#10071;IMPORTANT</span>) click the Apply button if you see one.</p></td></tr>
-<tr id='R23'><td n='23'></td><td><p class="ol-1">2. <a class='glossary' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EOpen%20a%20powershell%20terminal%3C%2Fstrong%3E%3A%20search%20for%20_DQR_Windows%20PowerShell_DQR_%20in%20the%20task%20bar%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3Esearch%20field%2C%20and%20select%20_DQR_Run%20as%20administrator_DQR_.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cimg%20src_EQR__DQR_data%3Aimage%2Fpng%3Bbase64%2C__img__cache__00001_DQR_%20%20%2F%3E%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Open a PowerShell terminal</a> using "Run as administrator": using the task bar search, search for "Windows PowerShell" and over on the right side of the results click on "Run as Administrator"</p></td></tr>
+<tr id='R23'><td n='23'></td><td><p class="ol-1">2. <a class='glossary' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EOpen%20a%20powershell%20terminal%3C%2Fstrong%3E%3A%20search%20for%20XDQRXWindows%20PowerShellXDQRX%20in%20the%20task%20bar%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3Esearch%20field%2C%20and%20select%20XDQRXRun%20as%20administratorXDQRX.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cimg%20srcXEQRXXDQRXdata%3Aimage%2Fpng%3Bbase64%2C__img__cache__00001XDQRX%20%20%2F%3E%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Open a PowerShell terminal</a> using "Run as administrator": using the task bar search, search for "Windows PowerShell" and over on the right side of the results click on "Run as Administrator"</p></td></tr>
 <tr id='R24'><td n='24'></td><td><p class="ol-1-c"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAwwAAALoCAIAAABav+UMAAAAAXNSR0IArs4c6QAAAARnQU1BAACx
 jwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAASdEVYdFNvZnR3YXJlAEdyZWVuc2hvdF5VCAUA
 AP+HSURBVHhe7P0JvG7ZVd2H1nu//PIS/3DsOMHY4MQ4cSM/5yV5zw2YxHEcWzh2bEQrcHA605oY
@@ -11969,8 +12028,8 @@ LX/8j771O5963eu/6etf83WvcsZpjDHGGGP25uu+7uuefPLJ97znPX/tr/21T33qU5/5zGc++9nP
 "  /></p></td></tr>
 <tr id='R27'><td n='27'></td><td><p class="ol-1-c"><em>An example result just above, yours will differ in the paths</em></p></td></tr>
 <tr id='R28'><td n='28'></td><td><p class="ol-1">4. Copy the indicated five lines from that window, Paste into your PowerShell window, and press Enter.</p></td></tr>
-<tr id='R29'><td n='29'></td><td><p class="ol-1">5. The installer will first ask you to specify which directories you want IntraMine to index for searching and monitor for changes. After roughly 20 minutes you might be asked to type a "y" and hit Enter to agree to a license for a Perl module. A few minutes later you will be asked to set <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EElasticsearch%3C%2Fstrong%3E%3A%20Arguably%20the%20best%20free%20search%20engine.%20IntraMine%20uses%20Elasticsearch%20for%20indexing%20source%20and%20text%20files%2C%20and%20searching%20them.%20It_SQR_s%20a%20bit%20huge%2C%20details%20can%20be%20found%20at%20%3Ca%20href_EQR__SQR_https%3A%2F%2Fwww.elastic.co%2Felasticsearch%2F_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_https%3A%2F%2Fwww.elastic.co%2Felas%3Cspan%20class_EQR__DQR_noshow_DQR_%3E%3C%2Fspan%3Eticsearch%2F_DQR_%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Elasticsearch</a> to start automatically, by changing a setting in a dialog that will appear (after doing that and closing the dialog, installation will continue)</p></td></tr>
-<tr id='R30'><td n='30'></td><td><p class="ol-1">6. As the second-last step, a new window will open, and you'll see progress messages as your <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EElasticsearch%3C%2Fstrong%3E%3A%20Arguably%20the%20best%20free%20search%20engine.%20IntraMine%20uses%20Elasticsearch%20for%20indexing%20source%20and%20text%20files%2C%20and%20searching%20them.%20It_SQR_s%20a%20bit%20huge%2C%20details%20can%20be%20found%20at%20%3Ca%20href_EQR__SQR_https%3A%2F%2Fwww.elastic.co%2Felasticsearch%2F_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_https%3A%2F%2Fwww.elastic.co%2Felas%3Cspan%20class_EQR__DQR_noshow_DQR_%3E%3C%2Fspan%3Eticsearch%2F_DQR_%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Elasticsearch</a> index is built. Note the index build can take from five minutes to one hour, depending on how many files there are in the folders that you selected for indexing in step 5 above.</p></td></tr>
+<tr id='R29'><td n='29'></td><td><p class="ol-1">5. The installer will first ask you to specify which directories you want IntraMine to index for searching and monitor for changes. After roughly 20 minutes you might be asked to type a "y" and hit Enter to agree to a license for a Perl module. A few minutes later you will be asked to set <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EElasticsearch%3C%2Fstrong%3E%3A%20Arguably%20the%20best%20free%20search%20engine.%20IntraMine%20uses%20Elasticsearch%20for%20indexing%20source%20and%20text%20files%2C%20and%20searching%20them.%20ItXSQRXs%20a%20bit%20huge%2C%20details%20can%20be%20found%20at%20%3Ca%20hrefXEQRXXSQRXhttps%3A%2F%2Fwww.elastic.co%2Felasticsearch%2FXSQRX%20targetXEQRXXSQRX_blankXSQRX%3EXDQRXhttps%3A%2F%2Fwww.elastic.co%2Felas%3Cspan%20classXEQRXXDQRXnoshowXDQRX%3E%3C%2Fspan%3Eticsearch%2FXDQRX%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Elasticsearch</a> to start automatically, by changing a setting in a dialog that will appear (after doing that and closing the dialog, installation will continue)</p></td></tr>
+<tr id='R30'><td n='30'></td><td><p class="ol-1">6. As the second-last step, a new window will open, and you'll see progress messages as your <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EElasticsearch%3C%2Fstrong%3E%3A%20Arguably%20the%20best%20free%20search%20engine.%20IntraMine%20uses%20Elasticsearch%20for%20indexing%20source%20and%20text%20files%2C%20and%20searching%20them.%20ItXSQRXs%20a%20bit%20huge%2C%20details%20can%20be%20found%20at%20%3Ca%20hrefXEQRXXSQRXhttps%3A%2F%2Fwww.elastic.co%2Felasticsearch%2FXSQRX%20targetXEQRXXSQRX_blankXSQRX%3EXDQRXhttps%3A%2F%2Fwww.elastic.co%2Felas%3Cspan%20classXEQRXXDQRXnoshowXDQRX%3E%3C%2Fspan%3Eticsearch%2FXDQRX%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Elasticsearch</a> index is built. Note the index build can take from five minutes to one hour, depending on how many files there are in the folders that you selected for indexing in step 5 above.</p></td></tr>
 <tr id='R31'><td n='31'></td><td><p class="ol-1">7. Now IntraMine will start. That new window that was showing you the index build progress will be minimized, and a new tab called "Mon" will open in your default browser showing startup progress. You'll see a hummingbird and "UP!" in the Mon tab when IntraMine is fully started.</p></td></tr>
 <tr id='R32'><td n='32'></td><td><p class="ol-1">8. And you're done!</p></td></tr>
 <tr id='R33'><td n='33'></td><td></td></tr>
@@ -11980,11 +12039,11 @@ LX/8j771O5963eu/6etf83WvcsZpjDHGGGP25uu+7uuefPLJ97znPX/tr/21T33qU5/5zGc++9nP
 <tr class='shrunkrow'><td></td><td></td></tr>
 <tr id='R38'><td n='38'></td><td>The installer will ask for your input at various times, so don't wander too far away. Installation will take roughly half an hour to an hour, and will proceed in several stages. Along the way, here's what you'll be asked to do:</td></tr>
 <tr id='R39'><td n='39'></td><td><p class="ol-1">1. You'll be advised by the script that your input will be required now and then</p></td></tr>
-<tr id='R40'><td n='40'></td><td><p class="ol-1">2. Right after that you'll be asked to edit your list of directories for <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EElasticsearch%3C%2Fstrong%3E%3A%20Arguably%20the%20best%20free%20search%20engine.%20IntraMine%20uses%20Elasticsearch%20for%20indexing%20source%20and%20text%20files%2C%20and%20searching%20them.%20It_SQR_s%20a%20bit%20huge%2C%20details%20can%20be%20found%20at%20%3Ca%20href_EQR__SQR_https%3A%2F%2Fwww.elastic.co%2Felasticsearch%2F_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_https%3A%2F%2Fwww.elastic.co%2Felas%3Cspan%20class_EQR__DQR_noshow_DQR_%3E%3C%2Fspan%3Eticsearch%2F_DQR_%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Elasticsearch</a> indexing. The file to edit is IntraMine\data\search_directories.txt, and it will be opened for you in your default text editor. There are instructions at the top of the file, and if you want slightly more detail you can take a look at <a href='../Documentation/Configuring folders to index and monitor.html' target='_blank'>"Documentation/Configuring folders to index and monitor.txt"</a></p></td></tr>
+<tr id='R40'><td n='40'></td><td><p class="ol-1">2. Right after that you'll be asked to edit your list of directories for <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EElasticsearch%3C%2Fstrong%3E%3A%20Arguably%20the%20best%20free%20search%20engine.%20IntraMine%20uses%20Elasticsearch%20for%20indexing%20source%20and%20text%20files%2C%20and%20searching%20them.%20ItXSQRXs%20a%20bit%20huge%2C%20details%20can%20be%20found%20at%20%3Ca%20hrefXEQRXXSQRXhttps%3A%2F%2Fwww.elastic.co%2Felasticsearch%2FXSQRX%20targetXEQRXXSQRX_blankXSQRX%3EXDQRXhttps%3A%2F%2Fwww.elastic.co%2Felas%3Cspan%20classXEQRXXDQRXnoshowXDQRX%3E%3C%2Fspan%3Eticsearch%2FXDQRX%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Elasticsearch</a> indexing. The file to edit is IntraMine\data\search_directories.txt, and it will be opened for you in your default text editor. There are instructions at the top of the file, and if you want slightly more detail you can take a look at <a href='../Documentation/Configuring folders to index and monitor.html' target='_blank'>"Documentation/Configuring folders to index and monitor.txt"</a></p></td></tr>
 <tr id='R41'><td n='41'></td><td><p class="ol-1">3. After roughly 20 minutes you might be asked to type a "y" and hit Enter to agree to a license for a Perl module. Sorry about that, I think it's mostly gone these days.</p></td></tr>
-<tr id='R42'><td n='42'></td><td><p class="ol-1">4. A few minutes later you will be asked to set <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EElasticsearch%3C%2Fstrong%3E%3A%20Arguably%20the%20best%20free%20search%20engine.%20IntraMine%20uses%20Elasticsearch%20for%20indexing%20source%20and%20text%20files%2C%20and%20searching%20them.%20It_SQR_s%20a%20bit%20huge%2C%20details%20can%20be%20found%20at%20%3Ca%20href_EQR__SQR_https%3A%2F%2Fwww.elastic.co%2Felasticsearch%2F_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_https%3A%2F%2Fwww.elastic.co%2Felas%3Cspan%20class_EQR__DQR_noshow_DQR_%3E%3C%2Fspan%3Eticsearch%2F_DQR_%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Elasticsearch</a> to start automatically, by changing a setting in a dialog that will appear (after doing that and closing the dialog, installation will continue)</p></td></tr>
+<tr id='R42'><td n='42'></td><td><p class="ol-1">4. A few minutes later you will be asked to set <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EElasticsearch%3C%2Fstrong%3E%3A%20Arguably%20the%20best%20free%20search%20engine.%20IntraMine%20uses%20Elasticsearch%20for%20indexing%20source%20and%20text%20files%2C%20and%20searching%20them.%20ItXSQRXs%20a%20bit%20huge%2C%20details%20can%20be%20found%20at%20%3Ca%20hrefXEQRXXSQRXhttps%3A%2F%2Fwww.elastic.co%2Felasticsearch%2FXSQRX%20targetXEQRXXSQRX_blankXSQRX%3EXDQRXhttps%3A%2F%2Fwww.elastic.co%2Felas%3Cspan%20classXEQRXXDQRXnoshowXDQRX%3E%3C%2Fspan%3Eticsearch%2FXDQRX%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Elasticsearch</a> to start automatically, by changing a setting in a dialog that will appear (after doing that and closing the dialog, installation will continue)</p></td></tr>
 <tr id='R43'><td n='43'></td><td></td></tr>
-<tr id='R44'><td n='44'></td><td>As the last step, a new window will open, your <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EElasticsearch%3C%2Fstrong%3E%3A%20Arguably%20the%20best%20free%20search%20engine.%20IntraMine%20uses%20Elasticsearch%20for%20indexing%20source%20and%20text%20files%2C%20and%20searching%20them.%20It_SQR_s%20a%20bit%20huge%2C%20details%20can%20be%20found%20at%20%3Ca%20href_EQR__SQR_https%3A%2F%2Fwww.elastic.co%2Felasticsearch%2F_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_https%3A%2F%2Fwww.elastic.co%2Felas%3Cspan%20class_EQR__DQR_noshow_DQR_%3E%3C%2Fspan%3Eticsearch%2F_DQR_%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Elasticsearch</a> index will be built, and IntraMine will start: you'll see a hummingbird and "UP!" when that happens. This can take from five minutes to one hour, depending on how many files there are in the folders that you selecting for indexing in step 3 above.</td></tr>
+<tr id='R44'><td n='44'></td><td>As the last step, a new window will open, your <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EElasticsearch%3C%2Fstrong%3E%3A%20Arguably%20the%20best%20free%20search%20engine.%20IntraMine%20uses%20Elasticsearch%20for%20indexing%20source%20and%20text%20files%2C%20and%20searching%20them.%20ItXSQRXs%20a%20bit%20huge%2C%20details%20can%20be%20found%20at%20%3Ca%20hrefXEQRXXSQRXhttps%3A%2F%2Fwww.elastic.co%2Felasticsearch%2FXSQRX%20targetXEQRXXSQRX_blankXSQRX%3EXDQRXhttps%3A%2F%2Fwww.elastic.co%2Felas%3Cspan%20classXEQRXXDQRXnoshowXDQRX%3E%3C%2Fspan%3Eticsearch%2FXDQRX%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Elasticsearch</a> index will be built, and IntraMine will start: you'll see a hummingbird and "UP!" when that happens. This can take from five minutes to one hour, depending on how many files there are in the folders that you selecting for indexing in step 3 above.</td></tr>
 <tr id='R45'><td n='45'></td><td></td></tr>
 <tr id='R46'><td n='46'></td><td><h3 id="accessing-and-controlling-intramine">Accessing and controlling IntraMine</h3></td></tr>
 <tr class='shrunkrow'><td></td><td></td></tr>
@@ -12002,18 +12061,18 @@ LX/8j771O5963eu/6etf83WvcsZpjDHGGGP25uu+7uuefPLJ97znPX/tr/21T33qU5/5zGc++9nP
 <tr id='R59'><td n='59'></td><td><h2 id="what-will-be-installed">What will be installed</h2></td></tr>
 <tr class='shrunkrow'><td></td><td></td></tr>
 <tr id='R61'><td n='61'></td><td><p class="outdent-unordered">&nbsp;&bull; Strawberry Perl, and some needed Perl modules</p></td></tr>
-<tr id='R62'><td n='62'></td><td><p class="outdent-unordered">&nbsp;&bull; <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EElasticsearch%3C%2Fstrong%3E%3A%20Arguably%20the%20best%20free%20search%20engine.%20IntraMine%20uses%20Elasticsearch%20for%20indexing%20source%20and%20text%20files%2C%20and%20searching%20them.%20It_SQR_s%20a%20bit%20huge%2C%20details%20can%20be%20found%20at%20%3Ca%20href_EQR__SQR_https%3A%2F%2Fwww.elastic.co%2Felasticsearch%2F_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_https%3A%2F%2Fwww.elastic.co%2Felas%3Cspan%20class_EQR__DQR_noshow_DQR_%3E%3C%2Fspan%3Eticsearch%2F_DQR_%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Elasticsearch</a> version 8</p></td></tr>
-<tr id='R63'><td n='63'></td><td><p class="outdent-unordered">&nbsp;&bull; <a class='glossary' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EUniversal%20ctags%3C%2Fstrong%3E%3A%20IntraMine%20uses%20ctags%20to%20identify%20functions%20and%20classes%20etc%20in%20source%20files%2C%20in%20order%20to%20make%20entries%20for%20those%20in%20the%20file_SQR_s%20table%20of%20contents.%20See%20%3Ca%20href_EQR__SQR_https%3A%2F%2Fgithub.com%2Funiversal-ctags_SQR_%20target_EQR__SQR__blank_SQR_%3Ehttps%3A%2F%2Fgithub.com%2Funiversal%3Cspan%20class_EQR__DQR_noshow_DQR_%3E%3C%2Fspan%3E-ctags%3C%2Fa%3E%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Universal ctags</a></p></td></tr>
-<tr id='R64'><td n='64'></td><td><p class="outdent-unordered">&nbsp;&bull; <a class='glossary' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EFile%20Watcher%3C%2Fstrong%3E%3A%20a%20service%20that%20monitors%20folders%20for%20changes%20and%20logs%20details.%20Used%20by%20IntraMine%20as%20part%20of%20its%20file%20and%20folder%20monitoring.%20For%20details%20see%20%3Ca%20href_EQR__SQR_https%3A%2F%2Fsourceforge.net%2Fprojects%2Ffwutilities%2F_SQR_%20target_EQR__SQR__blank_SQR_%3Ehttps%3A%2F%2Fsourceforge.net%2Fproj%3Cspan%20class_EQR__DQR_noshow_DQR_%3E%3C%2Fspan%3Eects%2Ffwutilities%2F%3C%2Fa%3E%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">File Watcher</a> service (from a copy included with IntraMine)</p></td></tr>
+<tr id='R62'><td n='62'></td><td><p class="outdent-unordered">&nbsp;&bull; <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EElasticsearch%3C%2Fstrong%3E%3A%20Arguably%20the%20best%20free%20search%20engine.%20IntraMine%20uses%20Elasticsearch%20for%20indexing%20source%20and%20text%20files%2C%20and%20searching%20them.%20ItXSQRXs%20a%20bit%20huge%2C%20details%20can%20be%20found%20at%20%3Ca%20hrefXEQRXXSQRXhttps%3A%2F%2Fwww.elastic.co%2Felasticsearch%2FXSQRX%20targetXEQRXXSQRX_blankXSQRX%3EXDQRXhttps%3A%2F%2Fwww.elastic.co%2Felas%3Cspan%20classXEQRXXDQRXnoshowXDQRX%3E%3C%2Fspan%3Eticsearch%2FXDQRX%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Elasticsearch</a> version 8</p></td></tr>
+<tr id='R63'><td n='63'></td><td><p class="outdent-unordered">&nbsp;&bull; <a class='glossary' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EUniversal%20ctags%3C%2Fstrong%3E%3A%20IntraMine%20uses%20ctags%20to%20identify%20functions%20and%20classes%20etc%20in%20source%20files%2C%20in%20order%20to%20make%20entries%20for%20those%20in%20the%20fileXSQRXs%20table%20of%20contents.%20See%20%3Ca%20hrefXEQRXXSQRXhttps%3A%2F%2Fgithub.com%2Funiversal-ctagsXSQRX%20targetXEQRXXSQRX_blankXSQRX%3Ehttps%3A%2F%2Fgithub.com%2Funiversal%3Cspan%20classXEQRXXDQRXnoshowXDQRX%3E%3C%2Fspan%3E-ctags%3C%2Fa%3E%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Universal ctags</a></p></td></tr>
+<tr id='R64'><td n='64'></td><td><p class="outdent-unordered">&nbsp;&bull; <a class='glossary' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EFile%20Watcher%3C%2Fstrong%3E%3A%20a%20service%20that%20monitors%20folders%20for%20changes%20and%20logs%20details.%20Used%20by%20IntraMine%20as%20part%20of%20its%20file%20and%20folder%20monitoring.%20For%20details%20see%20%3Ca%20hrefXEQRXXSQRXhttps%3A%2F%2Fsourceforge.net%2Fprojects%2Ffwutilities%2FXSQRX%20targetXEQRXXSQRX_blankXSQRX%3Ehttps%3A%2F%2Fsourceforge.net%2Fproj%3Cspan%20classXEQRXXDQRXnoshowXDQRX%3E%3C%2Fspan%3Eects%2Ffwutilities%2F%3C%2Fa%3E%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">File Watcher</a> service (from a copy included with IntraMine)</p></td></tr>
 <tr id='R65'><td n='65'></td><td><p class="outdent-unordered">&nbsp;&bull; a /data/ folder at the top of your IntraMine folder, holding your copy of configuration values</p></td></tr>
 <tr id='R66'><td n='66'></td><td></td></tr>
 <tr id='R67'><td n='67'></td><td><h2 id="requirements">Requirements</h2></td></tr>
 <tr class='shrunkrow'><td></td><td></td></tr>
-<tr id='R69'><td n='69'></td><td><p class="outdent-unordered">&nbsp;&bull; allow 3-4 GB of RAM for IntraMine (including <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EElasticsearch%3C%2Fstrong%3E%3A%20Arguably%20the%20best%20free%20search%20engine.%20IntraMine%20uses%20Elasticsearch%20for%20indexing%20source%20and%20text%20files%2C%20and%20searching%20them.%20It_SQR_s%20a%20bit%20huge%2C%20details%20can%20be%20found%20at%20%3Ca%20href_EQR__SQR_https%3A%2F%2Fwww.elastic.co%2Felasticsearch%2F_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_https%3A%2F%2Fwww.elastic.co%2Felas%3Cspan%20class_EQR__DQR_noshow_DQR_%3E%3C%2Fspan%3Eticsearch%2F_DQR_%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Elasticsearch</a> etc)</p></td></tr>
+<tr id='R69'><td n='69'></td><td><p class="outdent-unordered">&nbsp;&bull; allow 3-4 GB of RAM for IntraMine (including <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EElasticsearch%3C%2Fstrong%3E%3A%20Arguably%20the%20best%20free%20search%20engine.%20IntraMine%20uses%20Elasticsearch%20for%20indexing%20source%20and%20text%20files%2C%20and%20searching%20them.%20ItXSQRXs%20a%20bit%20huge%2C%20details%20can%20be%20found%20at%20%3Ca%20hrefXEQRXXSQRXhttps%3A%2F%2Fwww.elastic.co%2Felasticsearch%2FXSQRX%20targetXEQRXXSQRX_blankXSQRX%3EXDQRXhttps%3A%2F%2Fwww.elastic.co%2Felas%3Cspan%20classXEQRXXDQRXnoshowXDQRX%3E%3C%2Fspan%3Eticsearch%2FXDQRX%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Elasticsearch</a> etc)</p></td></tr>
 <tr id='R70'><td n='70'></td><td><p class="outdent-unordered">&nbsp;&bull; Windows 11 is recommended, Windows 10 is fine if you're still using it</p></td></tr>
 <tr id='R71'><td n='71'></td><td><p class="outdent-unordered">&nbsp;&bull; you must leave "IntraMine" as the name of your IntraMine main folder</p></td></tr>
 <tr id='R72'><td n='72'></td><td><p class="outdent-unordered">&nbsp;&bull; if you already have Strawberry Perl installed, that's ok. Your Perl version will not be updated.</p></td></tr>
-<tr id='R73'><td n='73'></td><td><p class="outdent-unordered">&nbsp;&bull; if you have <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EElasticsearch%3C%2Fstrong%3E%3A%20Arguably%20the%20best%20free%20search%20engine.%20IntraMine%20uses%20Elasticsearch%20for%20indexing%20source%20and%20text%20files%2C%20and%20searching%20them.%20It_SQR_s%20a%20bit%20huge%2C%20details%20can%20be%20found%20at%20%3Ca%20href_EQR__SQR_https%3A%2F%2Fwww.elastic.co%2Felasticsearch%2F_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_https%3A%2F%2Fwww.elastic.co%2Felas%3Cspan%20class_EQR__DQR_noshow_DQR_%3E%3C%2Fspan%3Eticsearch%2F_DQR_%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Elasticsearch</a> installed, and it's version 8.x.x but not version 8.8.1, please either: open "installer.ps1" in an editor and do a global replace of 8.8.1 with your version number, or; follow the "manual" installation approach described in the first section of IntraMine's documentation (see <a href='..//Documentation/contents.html' target='_blank'>/Documentation/contents.html</a>). If you have a version of Elasticsearch installed that's not in the version 8 series, you should alas pass on installing IntraMine, it probably won't work, sorry.</p></td></tr>
+<tr id='R73'><td n='73'></td><td><p class="outdent-unordered">&nbsp;&bull; if you have <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EElasticsearch%3C%2Fstrong%3E%3A%20Arguably%20the%20best%20free%20search%20engine.%20IntraMine%20uses%20Elasticsearch%20for%20indexing%20source%20and%20text%20files%2C%20and%20searching%20them.%20ItXSQRXs%20a%20bit%20huge%2C%20details%20can%20be%20found%20at%20%3Ca%20hrefXEQRXXSQRXhttps%3A%2F%2Fwww.elastic.co%2Felasticsearch%2FXSQRX%20targetXEQRXXSQRX_blankXSQRX%3EXDQRXhttps%3A%2F%2Fwww.elastic.co%2Felas%3Cspan%20classXEQRXXDQRXnoshowXDQRX%3E%3C%2Fspan%3Eticsearch%2FXDQRX%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Elasticsearch</a> installed, and it's version 8.x.x but not version 8.8.1, please either: open "installer.ps1" in an editor and do a global replace of 8.8.1 with your version number, or; follow the "manual" installation approach described in the first section of IntraMine's documentation (see <a href='..//Documentation/contents.html' target='_blank'>/Documentation/contents.html</a>). If you have a version of Elasticsearch installed that's not in the version 8 series, you should alas pass on installing IntraMine, it probably won't work, sorry.</p></td></tr>
 <tr id='R74'><td n='74'></td><td><p class="outdent-unordered">&nbsp;&bull; IPv4 must be enabled (overwhelmingly the default), IPv6 can be on or off</p></td></tr>
 <tr id='R75'><td n='75'></td><td><p class="outdent-unordered">&nbsp;&bull; your own source and text files that can change should be attached directly to your IntraMine PC using SATA or USB (locally attached storage). NAS files can be indexed for search and FLASH linking, but changes to them won't be detected, so that's fine for library files but not your own work</p></td></tr>
 <tr id='R76'><td n='76'></td><td><p class="outdent-unordered">&nbsp;&bull; and you should limit the number of files you want to index to roughly at most 500,000. This is admittedly a guess, only 250,000 has been tested.</p></td></tr>
@@ -14125,7 +14184,7 @@ POdp6RUS8v8BOV0tBXVVAs0AAAAASUVORK5CYII=
 <tr id='R83'><td n='83'></td><td></td></tr>
 <tr id='R84'><td n='84'></td><td>If "For developers" doesn't appear under System -> Settings, most likely because you're running an older version of Windows 11 or Windows 10, try going to to  Settings -> Privacy &amp; security -> For developers (under Windows 11) or Settings -> Update &amp; Security -> For developers (under Windows 10), and look for the PowerShell setting there.</td></tr>
 <tr id='R85'><td n='85'></td><td></td></tr>
-<tr id='R86'><td n='86'></td><td><p class="ol-1">2. <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EOpen%20a%20powershell%20terminal%3C%2Fstrong%3E%3A%20search%20for%20_DQR_Windows%20PowerShell_DQR_%20in%20the%20task%20bar%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3Esearch%20field%2C%20and%20select%20_DQR_Run%20as%20administrator_DQR_.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cimg%20src_EQR__DQR_data%3Aimage%2Fpng%3Bbase64%2C__img__cache__00002_DQR_%20%20%2F%3E%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Open a PowerShell terminal</a> using "Run as administrator": using the task bar search, search for "Windows PowerShell" and over on the right side of the results click on "Run as Administrator"</p></td></tr>
+<tr id='R86'><td n='86'></td><td><p class="ol-1">2. <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EOpen%20a%20powershell%20terminal%3C%2Fstrong%3E%3A%20search%20for%20XDQRXWindows%20PowerShellXDQRX%20in%20the%20task%20bar%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3Esearch%20field%2C%20and%20select%20XDQRXRun%20as%20administratorXDQRX.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cimg%20srcXEQRXXDQRXdata%3Aimage%2Fpng%3Bbase64%2C__img__cache__00002XDQRX%20%20%2F%3E%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Open a PowerShell terminal</a> using "Run as administrator": using the task bar search, search for "Windows PowerShell" and over on the right side of the results click on "Run as Administrator"</p></td></tr>
 <tr id='R87'><td n='87'></td><td><p class="ol-1-c"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAwwAAALoCAIAAABav+UMAAAAAXNSR0IArs4c6QAAAARnQU1BAACx
 jwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAASdEVYdFNvZnR3YXJlAEdyZWVuc2hvdF5VCAUA
 AP+HSURBVHhe7P0JvG7ZVd2H1nu//PIS/3DsOMHY4MQ4cSM/5yV5zw2YxHEcWzh2bEQrcHA605oY
@@ -20785,8 +20844,8 @@ AAAAAElFTkSuQmCC
 "  /></p></td></tr>
 <tr id='R88'><td n='88'></td><td><p class="ol-1">3. Back to the folder where you found this file, and double-click on "2_Make_Install_Commands.bat" to bring up a window listing the five lines needed for installing IntraMine.</p></td></tr>
 <tr id='R89'><td n='89'></td><td><p class="ol-1">4. Copy the indicated five lines from that window, Paste into your PowerShell window, and press Enter.</p></td></tr>
-<tr id='R90'><td n='90'></td><td><p class="ol-1">5. The installer will immediately pause to let you read a message about specifying which directories you want IntraMine to index for searching and monitor for changes. After roughly 20 minutes you'll be asked to type a "y" and hit Enter to agree to a license for a Perl module. Sorry about that, I couldn't get rid of it. A few minutes later you will be asked to set <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EElasticsearch%3C%2Fstrong%3E%3A%20Arguably%20the%20best%20free%20search%20engine.%20IntraMine%20uses%20Elasticsearch%20for%20indexing%20source%20and%20text%20files%2C%20and%20searching%20them.%20It_SQR_s%20a%20bit%20huge%2C%20details%20can%20be%20found%20at%20%3Ca%20href_EQR__SQR_https%3A%2F%2Fwww.elastic.co%2Felasticsearch%2F_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_https%3A%2F%2Fwww.elastic.co%2Felas%3Cspan%20class_EQR__DQR_noshow_DQR_%3E%3C%2Fspan%3Eticsearch%2F_DQR_%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Elasticsearch</a> to start automatically, by changing a setting in a dialog that will appear (after doing that and closing the dialog, installation will continue)</p></td></tr>
-<tr id='R91'><td n='91'></td><td><p class="ol-1">6. As the second-last step, a new window will open, and you'll see progress messages as your <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EElasticsearch%3C%2Fstrong%3E%3A%20Arguably%20the%20best%20free%20search%20engine.%20IntraMine%20uses%20Elasticsearch%20for%20indexing%20source%20and%20text%20files%2C%20and%20searching%20them.%20It_SQR_s%20a%20bit%20huge%2C%20details%20can%20be%20found%20at%20%3Ca%20href_EQR__SQR_https%3A%2F%2Fwww.elastic.co%2Felasticsearch%2F_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_https%3A%2F%2Fwww.elastic.co%2Felas%3Cspan%20class_EQR__DQR_noshow_DQR_%3E%3C%2Fspan%3Eticsearch%2F_DQR_%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Elasticsearch</a> index is built. Note the index build can take from five minutes to one hour, depending on how many files there are in the folders that you selected for indexing in step 5 above.</p></td></tr>
+<tr id='R90'><td n='90'></td><td><p class="ol-1">5. The installer will immediately pause to let you read a message about specifying which directories you want IntraMine to index for searching and monitor for changes. After roughly 20 minutes you'll be asked to type a "y" and hit Enter to agree to a license for a Perl module. Sorry about that, I couldn't get rid of it. A few minutes later you will be asked to set <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EElasticsearch%3C%2Fstrong%3E%3A%20Arguably%20the%20best%20free%20search%20engine.%20IntraMine%20uses%20Elasticsearch%20for%20indexing%20source%20and%20text%20files%2C%20and%20searching%20them.%20ItXSQRXs%20a%20bit%20huge%2C%20details%20can%20be%20found%20at%20%3Ca%20hrefXEQRXXSQRXhttps%3A%2F%2Fwww.elastic.co%2Felasticsearch%2FXSQRX%20targetXEQRXXSQRX_blankXSQRX%3EXDQRXhttps%3A%2F%2Fwww.elastic.co%2Felas%3Cspan%20classXEQRXXDQRXnoshowXDQRX%3E%3C%2Fspan%3Eticsearch%2FXDQRX%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Elasticsearch</a> to start automatically, by changing a setting in a dialog that will appear (after doing that and closing the dialog, installation will continue)</p></td></tr>
+<tr id='R91'><td n='91'></td><td><p class="ol-1">6. As the second-last step, a new window will open, and you'll see progress messages as your <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EElasticsearch%3C%2Fstrong%3E%3A%20Arguably%20the%20best%20free%20search%20engine.%20IntraMine%20uses%20Elasticsearch%20for%20indexing%20source%20and%20text%20files%2C%20and%20searching%20them.%20ItXSQRXs%20a%20bit%20huge%2C%20details%20can%20be%20found%20at%20%3Ca%20hrefXEQRXXSQRXhttps%3A%2F%2Fwww.elastic.co%2Felasticsearch%2FXSQRX%20targetXEQRXXSQRX_blankXSQRX%3EXDQRXhttps%3A%2F%2Fwww.elastic.co%2Felas%3Cspan%20classXEQRXXDQRXnoshowXDQRX%3E%3C%2Fspan%3Eticsearch%2FXDQRX%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Elasticsearch</a> index is built. Note the index build can take from five minutes to one hour, depending on how many files there are in the folders that you selected for indexing in step 5 above.</p></td></tr>
 <tr id='R92'><td n='92'></td><td><p class="ol-1">7. Now IntraMine will start. That new window that was showing you the index build progress will be minimized, and a new tab called "Mon" will open in your default browser showing startup progress. You'll see a hummingbird and "UP!" in the Mon tab when IntraMine is fully started.</p></td></tr>
 <tr id='R93'><td n='93'></td><td><p class="ol-1">8. Done, enjoy!</p></td></tr>
 <tr id='R94'><td n='94'></td><td></td></tr>
@@ -20925,6 +20984,14 @@ const secondaryWrapperClass = 'popup-wrapper'; // wrapper is also called "target
 const secondaryContentClass = 'popup-content';
 const tertiaryWrapperClass = 'popup-wrapper3';
 const tertiaryContentClass = 'popup-content3';
+
+// Mouse move detection, no show if the mouse moves a lot.
+let shdefStartingX = 0;
+let shdefStartingY = 0;
+let shmaximumDeltaX = 30;
+let shmaximumDeltaY = 30;
+let shmouseHasMovedALot = false;
+let shdefinitionMouseMoveTimeout = 500; // milliseconds
 
 // Set the main IntraMine port, 81 by default.
 function setMainPort() {
@@ -21521,8 +21588,37 @@ function tipTopAndLeft(bestDirection, x, y, hintWidth, hintHeight, windowWidth, 
 }
 
 // The main event.
-async function showhint(hintContents, obj, e, tipwidth, isAnImage, shouldDecode) {
-	"use strict";
+async function showhint(hintContents, obj, e, tipwidth, isAnImage, shouldDecode, skipTimeouts=false) {
+	if (skipTimeouts)
+		{
+		shdefinitionMouseMoveTimeout = 10;
+		}
+	else
+		{
+		shdefinitionMouseMoveTimeout = 500;
+		}
+
+	// Note initial mouse position. We haven't moved much yet.
+	shdefStartingX = e.pageX;
+	shdefStartingY = e.pageY;
+	shmouseHasMovedALot = false;
+
+	// Install a temporary mousemove tracker.
+	window.addEventListener('mousemove', showhintMonitorMouseMoves);
+
+	setTimeout(function() {
+        showhintIfMouseDidNotMoveMuch(hintContents, obj, e, tipwidth, isAnImage, shouldDecode);
+		}, shdefinitionMouseMoveTimeout);
+	}
+
+async function showhintIfMouseDidNotMoveMuch(hintContents, obj, e, tipwidth, isAnImage, shouldDecode) {
+	// Remove temporary mousemove tracker.
+	window.removeEventListener('mousemove', showhintMonitorMouseMoves);
+
+	if (shmouseHasMovedALot)
+		{
+		return;
+		}
 
 	if (shouldDecode === undefined)
 		{
@@ -21553,25 +21649,19 @@ async function showhint(hintContents, obj, e, tipwidth, isAnImage, shouldDecode)
 			}
 		}
 	
-	// hintContents comes from <a onmouseover=showhint(hintContents)..., and has <table>, <div>
-	// etc elements that won't display properly as-is. So they are "de-natured" in
-	// gloss.pm#Gloss() at the end, replacing eg " with__DQUOTE_REP__and restored here
-	// by doing the opposite. See horrible.js.
-	////hintContents = horribleUnescape(hintContents);
-
 	if (shouldDecode)
 		{
 		setTimeout(function() {
 			showWithFreshPort(decodeHint(hintContents), obj, e, tipwidth, isAnImage);
-			}, 350);
+			}, 200);
 		}
 	else
 		{
 		setTimeout(function() {
 			showWithFreshPort(horribleUnescape(hintContents), obj, e, tipwidth, isAnImage);
-			}, 350);
+			}, 200);
 		}
-	}
+}
 
 function decodeHint(text) {
 	text = decodeURIComponent(text);
@@ -21579,7 +21669,33 @@ function decodeHint(text) {
 
 	text = putRealQuotes(text);
 
+	text = text.replace(/\%/g, '%25');
+
 	return(text);
+}
+
+function showhintMonitorMouseMoves(event) {
+	if (shmouseHasMovedALot)
+		{
+		return;
+		}
+	
+	let currentX = event.pageX;
+	let currentY = event.pageY;
+	let currentDeltaX = currentX - shdefStartingX;
+	if (currentDeltaX < 0)
+		{
+		currentDeltaX = -currentDeltaX;
+		}
+	let currentDeltaY = currentY - shdefStartingY;
+	if (currentDeltaY < 0)
+		{
+		currentDeltaY = -currentDeltaY;
+		}
+	if (currentDeltaX > shmaximumDeltaX || currentDeltaY > shmaximumDeltaY)
+		{
+			shmouseHasMovedALot = true;
+		}
 }
 
 // Special handling for some images: if hintContents looks like
@@ -21764,6 +21880,7 @@ function showhintAtferSettingHTML(hintContents, obj, e, tipwidth, isAnImage) {
 
 	// Horrible hack
 	hintContents = hintContents.replace(/__IMSPC__/g, "%20");
+	hintContents = hintContents.replace(/XXIMSPCXX/g, "%20");
 
 	hintParams.hintContents = hintContents;
 	hintParams.x = e.clientX;
@@ -23189,6 +23306,11 @@ function getTocWidthPixels() {
 		}
 	
 	let leftPaneWidthStr = localStorage.getItem(leftPaneWidthKey);
+	if (leftPaneWidthStr === null)
+		{
+		leftPaneWidthStr = "100.0";
+		}
+	
 	widthLeftPane = parseFloat(leftPaneWidthStr);
 	if (widthLeftPane < 50)
 		{
@@ -23299,33 +23421,51 @@ window.addEventListener("load", function() {
 // editing, and also in gloss.pm#Gloss() when applying Gloss to the
 // description.
 function horribleEscape(text) {
-	text = text.replace(/\=/g, '_EQR_');
-	text = text.replace(/\"/g, '_DQR_');
-	text = text.replace(/\'/g, '_SQR_');
-	text = text.replace(/\+/g, '_PSR_');
-	text = text.replace(/\%/g, '_PCR_');
-	text = text.replace(/\&/g, '_AMR_');
-	text = text.replace(/\\t/g, '_TR_');
-	text = text.replace(/\\/g, '_BSR_');
+	text = text.replace(/\=/g, 'XEQRX');
+	text = text.replace(/\"/g, 'XDQRX');
+	text = text.replace(/\'/g, 'XSQRX');
+	text = text.replace(/\+/g, 'XPSRX');
+	text = text.replace(/\%/g, 'XPCRX');
+	text = text.replace(/\&/g, 'XAMRX');
+	text = text.replace(/\\t/g, 'XTRX');
+	text = text.replace(/\\/g, 'XBSRX');
 
 	return(text);        
 }
 
 // Reverse of horribleEscape just above.
 function horribleUnescape(text) {
-	text = text.replace(/_EQR_/g, '=');
-	text = text.replace(/_DQR_/g, '\"');
-	text = text.replace(/_SQR_/g, '\'');
-	text = text.replace(/_PSR_/g, '+');
-	text = text.replace(/_PCR_/g, '%');
-	text = text.replace(/_AMR_/g, '&');
-	text = text.replace(/_TR_/g, '\\t');
-	text = text.replace(/_BSR_/g, '\\');
+	text = text.replace(/XEQRX/g, '=');
+	text = text.replace(/XDQRX/g, '\"');
+	text = text.replace(/XSQRX/g, '\'');
+	text = text.replace(/XPSRX/g, '+');
+	text = text.replace(/XPCRX/g, '%');
+	text = text.replace(/XAMRX/g, '&');
+	text = text.replace(/XTRX/g, '\\t');
+	text = text.replace(/XBSRX/g, '\\');
 
 	return(text);
 }
 
 function horribleUnescapeOldAndNew(text) {
+	text = text.replace(/XXEQUALSIGN_REPXX/g, '=');
+	text = text.replace(/XXDQUOTE_REPXX/g, '\"');
+	text = text.replace(/XXONEQUOTE_REPXX/g, '\'');
+	text = text.replace(/XXPLUSSIGN_REPXX/g, '+');
+	text = text.replace(/XXPERCENTSIGN_REPXX/g, '%');
+	text = text.replace(/XXAMPERSANDSIGN_REPXX/g, '&');
+	text = text.replace(/XXTABERINOXX/g, '\\t');
+	text = text.replace(/XXBSINOXX/g, '\\');
+
+	text = text.replace(/XEQRX/g, '=');
+	text = text.replace(/XDQRX/g, '\"');
+	text = text.replace(/XSQRX/g, '\'');
+	text = text.replace(/XPSRX/g, '+');
+	text = text.replace(/XPCRX/g, '%');
+	text = text.replace(/XAMRX/g, '&');
+	text = text.replace(/XTRX/g, '\\t');
+	text = text.replace(/XBSRX/g, '\\');
+	
 	text = text.replace(/__EQUALSIGN_REP__/g, '=');
 	text = text.replace(/__DQUOTE_REP__/g, '\"');
 	text = text.replace(/__ONEQUOTE_REP__/g, '\'');
@@ -23352,7 +23492,6 @@ function putRealQuotes(text) {
 
 	return(text);
 }
-
 </script>
 <script type="text/javascript">
 // viewerStart.js: used for non-CodeMirror views in intramine_viewer.pl.
@@ -24127,7 +24266,7 @@ function positionViewItems() {
 
 function finishStartup(reloading = false) {
 
-	if (thePath.match(/\.(txt|log|bat)$/))
+	if (thePath.match(/\.(txt|log|bat|pod)$/))
 		{
 		// use lolight highlighting, and process footnote popup math
 		putInLolightElements();
@@ -24192,10 +24331,10 @@ async function reloadNonCM(shortServerName, port, useEditorCache) {
 					{
 					if (typeof MathJax.typesetPromise !== 'undefined')
 						{
-						MathJax.typesetPromise([contentDiv]).then(() => {
-							;//console.log('Typesetting complete');
-						}).catch((err) => console.log(err.message));
-	
+						MathJax.startup.promise.then(() => {
+							return MathJax.typesetPromise([contentDiv]);
+						});
+						
 						setTimeout(doPopupMath, 100);
 						}
 					}
@@ -24291,7 +24430,7 @@ function finishReload() {
 
 	addToggleScrollListener();
 
-	reloadDiffs(diffScrollMarkerClass);
+	delayedReloadDiffs(diffScrollMarkerClass);
 
 	forgetLinesSeen();
 	addScrollListenerAndSetMarkdown();
@@ -24319,11 +24458,11 @@ function putInLolightElements() {
 		putInLolightPreAndClassForFootnoteRefs(el);
 	});
 
-	document.querySelectorAll('tr._FOOTNOTE_ td').forEach((el) => {
+	document.querySelectorAll('tr.XFOOTNOTEX td').forEach((el) => {
 		putInLolightPreAndClassForFootnoteRefsSTARTEND(el);
 	});
 
-	document.querySelectorAll('tr._FOOTNOTE_ td').forEach((el) => {
+	document.querySelectorAll('tr.XFOOTNOTEX td').forEach((el) => {
 		putInLolightPreAndClassForFootnoteRefs(el);
 	});
 
@@ -24343,7 +24482,7 @@ function putInLolightElements() {
 function putInLolightPreAndClass(el) {
 	let text = el.innerHTML;
 
-	let codeMarkerPosition = text.indexOf('X_STARTCB_X');
+	let codeMarkerPosition = text.indexOf('XSTARTCB');
 	if (codeMarkerPosition >= 0)
 		{
 		// FL = First/Last line of a code block. These are
@@ -24353,7 +24492,7 @@ function putInLolightPreAndClass(el) {
 		// them up when the document is ready.
 
 		let it = el.textContent;
-		if (it.indexOf('XX_STARTCB_XFL_X') == 0)
+		if (it.indexOf('XSTARTCB_FLX') == 0)
 			{
 			el.innerHTML = '';
 
@@ -24362,16 +24501,16 @@ function putInLolightPreAndClass(el) {
 
 			el.parentNode.firstElementChild.removeAttribute("n");
 			}
-		else if (it.indexOf('X_STARTCB_X') == 0)
+		else if (it.indexOf('XSTARTCBX') == 0)
 			{
 			//text = text.substring(9);
-			text = text.replace("X_STARTCB_X", "");
-			if (it.indexOf('X_STARTCB_XENDCODE') == 0)
+			text = text.replace("XSTARTCBX", "");
+			if (it.indexOf('_STARTCB_ENDCODE') == 0)
 				{
 				text = text.replace("ENDCODE", "");
 				}
 
-			text = text.replace("X_ENDCB_X", "");
+			text = text.replace("XENDCBX", "");
 			
 			el.innerHTML = '<pre class="lolight">' + text + '</pre>';
 			el.style.backgroundColor = "#f3f3f3";
@@ -24383,9 +24522,9 @@ function putInLolightPreAndClass(el) {
 function putInLolightPreAndClassForFootnoteRefsSIMPLE(el) {
 	let text = el.innerHTML;
 
-	text = text.replaceAll("XX_STARTCB_XFL_X", "");
-	text = text.replaceAll("X_STARTCB_X", "<pre class=&quot;lolight&quot; style=&quot;color: DarkRed; background-color: #f3f3f3;&quot;>");
-	text = text.replaceAll("X_ENDCB_X", "</pre>");
+	text = text.replaceAll("XSTARTCB_FLX", "");
+	text = text.replaceAll("XSTARTCBX", "<pre class=&quot;lolight&quot; style=&quot;color: DarkRed; background-color: #f3f3f3;&quot;>");
+	text = text.replaceAll("XENDCBX", "</pre>");
 	el.innerHTML = text;
 }
 
@@ -24404,12 +24543,12 @@ function putInLolightPreAndClassForFootnoteRefsSTARTEND(el) {
 	
 	let text = el.innerHTML;
 
-	text = text.replaceAll("XX_STARTCB_XFL_X", "");
+	text = text.replaceAll("XSTARTCB_FLX", "");
 
 	el.innerHTML = text;	
 }
 
-// repeatedly extract X_STARTCB_X...X_ENDCB_X chunks,
+// repeatedly extract XSTARTCBX...XENDCBX chunks,
 // "decode",
 // tokenize with lolight.tok(), get the innerHTML,
 // "encode",
@@ -24431,15 +24570,15 @@ function putInLolightPreAndClassForFootnoteRefs(el) {
 	let text = el.innerHTML;
 
 	// Fancy approach: decodeURIComponent, apply lolight, encodeURIComponent
-	text = text.replace(/X_STARTCB_X(.*?)X_ENDCB_X/g, (match) => {return lolightit(match)});
+	text = text.replace(/XSTARTCBX(.*?)XENDCBX/g, (match) => {return lolightit(match)});
 
 	el.innerHTML = text;
 }
 
 // Man, this one was fun.
 function lolightit(text) {
-	text = text.replace("X_STARTCB_X", "");
-	text = text.replace("X_ENDCB_X", "");
+	text = text.replace("XSTARTCBX", "");
+	text = text.replace("XENDCBX", "");
 	
 	text = decodeURIComponent(text);
 	text = horribleUnescape(text);
@@ -24502,6 +24641,8 @@ function doPopupMath() {
 						putInMathForPopups(el);
 					});
 				}
+
+			putGutterDiffMarksForMathJax();
 			}
 		}
 }
@@ -24524,15 +24665,15 @@ function putInMathForPopups(el) {
 	// Now MathJax.
 	if (typeof MathJax !== 'undefined')
 		{
-		text = text.replace(/_START_MATH_(.*?)_END_MATH_/g, (match) => {return mathit(match)});
+		text = text.replace(/XSTART_MATHX(.*?)XEND_MATHX/g, (match) => {return mathit(match)});
 		}
 	
 	el.innerHTML = text;
 }
 
 function mathit(text) {
-	text = text.replace("_START_MATH_", "");
-	text = text.replace("_END_MATH_", "");
+	text = text.replace("XSTART_MATHX", "");
+	text = text.replace("XEND_MATHX", "");
 	text = decodeURIComponent(text);
 	if (typeof text !== 'undefined' && text !== null)
 		{
@@ -24548,7 +24689,15 @@ function mathit(text) {
 	return(text);
 }
 
-
+function putGutterDiffMarksForMathJax() {
+	return;
+	document.querySelectorAll('.mathJaxWrapper').forEach((el) => {
+		//console.log("mathJaxWrapper");
+		let first = el.getAttribute('data-first-line');
+		let last = el.getAttribute('data-last-line');
+		console.log("F,L: |" + first + "|, |" + last + "|");
+	});
+}
 
 function doFootnoteMermaidDiagrams() {
 	if (thePath.match(/\.(txt|log|bat)$/))
@@ -24566,9 +24715,9 @@ async function putInMermaidForPopups() {
 			.replace(/&gt;/g, ">")
 			.replace(/&lt;/g, "<");
 
-		if (text.indexOf('__START_MERMAID__') >= 0)
+		if (text.indexOf('XXSTART_MERMAIDXX') >= 0)
 			{
-			const matches = [...text.matchAll(/__START_MERMAID__(.*?)__END_MERMAID__/gs)];
+			const matches = [...text.matchAll(/XXSTART_MERMAIDXX(.*?)XXEND_MERMAIDXX/gs)];
 			for (const match of matches)
 				{
 				const fullMatchText = match[0];
@@ -24595,9 +24744,9 @@ async function putInMermaidForFootnoteBodies(el) {
 	let text = el.innerHTML;
 
 
-	if (text.indexOf('__START_MERMAID__') >= 0) {
+	if (text.indexOf('XXSTART_MERMAIDXX') >= 0) {
 		// 1. Convert matchAll into a true array
-		const matches = [...text.matchAll(/__START_MERMAID__(.*?)__END_MERMAID__/gs)];
+		const matches = [...text.matchAll(/XXSTART_MERMAIDXX(.*?)XXEND_MERMAIDXX/gs)];
 		
 		for (const match of matches) {
 			// FIX: Extract index 0 to get the actual text string, not the match array object!
@@ -24615,8 +24764,8 @@ async function putInMermaidForFootnoteBodies(el) {
 }
 
 async function mermaidit(text) {
-	text = text.replace("__START_MERMAID__", "");
-	text = text.replace("__END_MERMAID__", "");
+	text = text.replace("XXSTART_MERMAIDXX", "");
+	text = text.replace("XXEND_MERMAIDXX", "");
 	text = decodeURIComponent(text);
 	if (typeof text !== 'undefined' && text !== null)
 		{
@@ -24639,8 +24788,8 @@ async function mermaidit(text) {
 }
 
 async function mermaiditForFootnoteBodies(text) {
-	text = text.replace("__START_MERMAID__", "");
-	text = text.replace("__END_MERMAID__", "");
+	text = text.replace("XXSTART_MERMAIDXX", "");
+	text = text.replace("XXEND_MERMAIDXX", "");
 	text = decodeURIComponent(text);
 	if (typeof text !== 'undefined' && text !== null)
 		{
@@ -25189,7 +25338,7 @@ function markHitsInScrollbar(textClassName, scrollHitClassName) {
 		}
 }
 
-function markDiffsInScrollbar(scrollHitClassName) {
+function delayedMarkDiffsInScrollbar(scrollHitClassName) {	
 	// Remove any current scroll markers (for when we are reloading).
 	removeElementsByClass(scrollHitClassName);
 
@@ -25257,7 +25406,7 @@ function markDiffsInScrollbar(scrollHitClassName) {
 	for (let i = 0; i < numDiffArrayEntries; ++i)
 		{
 		let lineTypeNum = textDiffChangedLines[i];
-		if (lineTypeNum === '0')
+		if (lineTypeNum === '0' || lineTypeNum === '')
 			{
 			continue;
 			}
@@ -25269,10 +25418,14 @@ function markDiffsInScrollbar(scrollHitClassName) {
 			continue;
 			}
 		
-		let rowElem = document.getElementById("R" + lineNum);
-		if (rowElem !== null)
+		let elem = document.getElementById("R" + lineNum);
+		if (elem === null)
 			{
-			let elementBoundRect = rowElem.getBoundingClientRect();
+			elem = getNonBodyElementForLineNum(lineNum);
+			}
+		if (elem !== null)
+			{
+			let elementBoundRect = elem.getBoundingClientRect();
 			let textHitY = elementBoundRect.top;
 			let positionInDoc = mainScrollY + textHitY - yTop;
 			let positionRatio = positionInDoc / mainScrolllHeight;
@@ -25289,9 +25442,77 @@ function markDiffsInScrollbar(scrollHitClassName) {
 	maintainShowHideDiffs();
 }
 
+// Delayed, to allow MathJax and Mermaid to finish rendering.
+function markDiffsInScrollbar(scrollHitClassName) {
+	setTimeout(function() {
+		delayedMarkDiffsInScrollbar(scrollHitClassName);
+		}, 3000);
+}
+
+// For raw HTML chunks and footnote bodies, retrieve elements based on having
+// custom data-first-line and data-last-line attributes.
+// Check if lineNum is in that range, return found element or null.
+function getNonBodyElementForLineNum(lineNum) {
+	let elements = document.querySelectorAll('[data-first-line]');
+	if (elements.length > 0)
+		{
+		for (let element of elements)
+			{
+			let first = element.getAttribute('data-first-line');
+			let last = element.getAttribute('data-last-line');
+			if (first !== null && last !== null)
+				{
+				first = parseInt(first, 10);
+				last = parseInt(last, 10);
+				if (lineNum >= first && lineNum <= last)
+					{
+					return(element);
+					}
+				}
+			}
+		}
+	
+	return(null);
+}
+
+async function delayedReloadDiffs(scrollHitClassName) {
+	setTimeout(function() {
+		reloadDiffs(scrollHitClassName);
+		}, 500);
+}
+
 async function reloadDiffs(scrollHitClassName) {
 	let theAction = 'http://' + mainIP + ':' + ourServerPort + '/?req=reloadDiffs' + '&FULLPATH=' + encodeURIComponent(thePath);
 
+	document.querySelectorAll('.diffRowGutterMarker').forEach(el => {
+		let nAttr = el.getAttribute('n');
+		if (nAttr !== null)
+			{
+			let strippedN = nAttr.split(" ")[0];
+			el.setAttribute('n', strippedN);
+			}
+		el.removeEventListener('click', diffMarkerClicked);
+		el.removeEventListener('mouseover', overDiffMarker);
+		el.removeEventListener('mouseout', outOfDiffMarker);
+		el.classList.remove('diffRowGutterMarker');
+	  });
+
+
+	document.querySelectorAll('.diffGutterMarker').forEach(el => {
+		el.classList.remove('diffGutterMarker');
+	  });
+	document.querySelectorAll('.diffGutterMarkerForFootnotes').forEach(el => {
+		el.classList.remove('diffGutterMarkerForFootnotes');
+	  });
+	  document.querySelectorAll('.diffGutterMarkerMathJax').forEach(el => {
+		el.classList.remove('diffGutterMarkerMathJax');
+	  });
+
+	if (typeof textDiffChangedLines === 'undefined')
+		{
+		console.log("textDiffChangedLines is undefined!");
+		return;
+		}
 	textDiffChangedLines.length = 0;
 
 	try {
@@ -25342,6 +25563,7 @@ async function reloadDiffs(scrollHitClassName) {
 								firstTD.addEventListener("click", diffMarkerClicked);
 								firstTD.addEventListener("mouseover", overDiffMarker);
 								firstTD.addEventListener("mouseout", outOfDiffMarker);
+								firstTD.classList.add("diffRowGutterMarker");
 								}
 							else if (type === 'D')
 								{
@@ -25349,6 +25571,7 @@ async function reloadDiffs(scrollHitClassName) {
 								firstTD.addEventListener("click", diffMarkerClicked);
 								firstTD.addEventListener("mouseover", overDiffMarker);
 								firstTD.addEventListener("mouseout", outOfDiffMarker);
+								firstTD.classList.add("diffRowGutterMarker");
 								}
 							}
 
@@ -25356,7 +25579,44 @@ async function reloadDiffs(scrollHitClassName) {
 						}
 					}
 
-				markDiffsInScrollbar(scrollHitClassName);
+				// Now look for raw HTML and footnote changes.
+				let elements = document.querySelectorAll('[data-first-line]');
+				if (elements.length > 0)
+					{
+					elements.forEach((element) => 
+						{
+						let first = element.getAttribute('data-first-line');
+						let last = element.getAttribute('data-last-line');
+						if (first !== null && last !== null)
+							{
+							first = parseInt(first, 10);
+							last = parseInt(last, 10);
+							for (let i = 0; i < diffsLen; ++i)
+								{
+								let type = diffs[i].substring(0, 1);
+								let lineNum = diffs[i].substring(1);
+								let lnum = parseInt(lineNum, 10);
+								if (lnum >= first && lnum <= last)
+									{
+									let gutterClass = 'diffGutterMarkerForFootnotes';
+									if (hasClass(element, 'rawHTML'))
+										{
+										gutterClass = 'diffGutterMarker';
+										}
+									else if (hasClass(element, 'mathJaxWrapper'))
+										{
+										gutterClass = 'diffGutterMarkerMathJax';
+										}
+									element.classList.add(gutterClass);
+									element.addEventListener("click", nonBodyMarkerClicked);
+									element.addEventListener("mouseover", overNonBodyMarker);
+									element.addEventListener("mouseout", outOfNonBodyMarker);
+									textDiffChangedLines.push(diffs[i]);
+									}
+								}
+							}
+						});
+					}
 				}
 			}
 		else
@@ -25931,7 +26191,6 @@ if (((typeof usingMathJax !== 'undefined') && usingMathJax) || ((typeof usingMer
 	{
 	ready(checkAndRunMathJaxAndMermaidForPopups);
 	}
-
 </script>
 <script type="text/javascript">
 /**

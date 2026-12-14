@@ -614,6 +614,11 @@ function getTocWidthPixels() {
 		}
 	
 	let leftPaneWidthStr = localStorage.getItem(leftPaneWidthKey);
+	if (leftPaneWidthStr === null)
+		{
+		leftPaneWidthStr = "100.0";
+		}
+	
 	widthLeftPane = parseFloat(leftPaneWidthStr);
 	if (widthLeftPane < 50)
 		{

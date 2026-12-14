@@ -920,9 +920,59 @@ a.embedded_image {
 	font: normal 10pt Consolas, Lucida Console, Lucida Sans Unicode, Lucida Grande, monospace;
 }
 
+.mathJaxWrapper {
+	position: relative;
+	border-left: 120px solid #F7F7F7;
+}
+
+.diffGutterMarkerMathJax::before {
+	content: "";
+	 position: absolute;
+	 left: -80px;
+	 top: 4px;
+	 width: 2px;
+	 height: 12px;
+	 background-color: #007bff;
+	 /*border-radius: 50%;  Makes a small circle */
+	 opacity: 0.5;
+}
+
+/*Git diff marker for raw HTML. */
+.diffGutterMarker::before {
+	content: "";
+	 position: absolute;
+	 left: 40px;
+	 top: 4px;
+	 width: 2px;
+	 height: 12px;
+	 background-color: #007bff;
+	 /*border-radius: 50%;  Makes a small circle */
+	 opacity: 0.5;
+ }
+
+ /*Git diff marker for footnote bodies. */
+ .diffGutterMarkerForFootnotes::before {
+	content: "";
+	 position: absolute;
+	 left: 1px;
+	 top: 4px;
+	 width: 2px;
+	 height: 12px;
+	 background-color: #007bff;
+	 /*border-radius: 50%;  Makes a small circle */
+	 opacity: 0.5;
+
+ }
+ 
 .gloss_div {
 	margin-bottom: 6px;
 }
+
+/* For footnotes with git diff markers (which are absolute). */
+.gloss_div {
+	position: relative;
+}
+
 
 /* footnote tables proper: */
 
@@ -935,7 +985,7 @@ a.embedded_image {
 	padding-left: 26px !important;
 }
 
-.gloss_div table:not(:first-child) tbody tr:first-child._FOOTNOTE_ {
+.gloss_div table:not(:first-child) tbody tr:first-child.XFOOTNOTEX {
 	padding-left: 4px !important;
 }
 
@@ -1040,6 +1090,10 @@ a.embedded_image {
 	padding: 0;
 	z-index:1000;
 	pointer-events: none;
+}
+
+.diffRowGutterMarker {
+	background-color: white;
 }
 
 .initial-hits-highlight {
@@ -1206,7 +1260,12 @@ code {
 	padding-left: 60px;
 }
 
-/* Footnoe inline HTML, less indent because there are no line numbers. */
+/* For git diff marker display for raw HTML. */
+.rawHTML {
+	position: relative;
+}
+
+/* Footnote inline HTML, less indent because there are no line numbers. */
 .gloss_div .rawHTML {
 	padding-left: 26px;
 }
@@ -1223,7 +1282,7 @@ p {
 }
 
 /*  Horizontal rule */
-tr._FOOTNOTE_ td .divhr {
+tr.XFOOTNOTEX td .divhr {
 	/*border-top: 1px solid #ccc; */
 	border: none;
 	margin: 0;
@@ -1232,7 +1291,7 @@ tr._FOOTNOTE_ td .divhr {
 	/*width: 600px;*/
 }
 
-tr._FOOTNOTE_ td .divhrThick {
+tr.XFOOTNOTEX td .divhrThick {
 	/*border-top: 2px solid #ccc; */
 	border: none;
 	margin: 0;
@@ -1280,7 +1339,7 @@ hr {
 
 /* Block quotes */
 /*
-.gloss_div table:not(:first-child) tbody tr:first-child.FOOTNOTE_, .gloss_div table:not(:first-child) tbody tr:first-child._FOOTNOTE_, .gloss_div table tbody tr:not(first-child)._FOOTNOTE_ {
+.gloss_div table:not(:first-child) tbody tr:first-child.FOOTNOTE_, .gloss_div table:not(:first-child) tbody tr:first-child.XFOOTNOTEX, .gloss_div table tbody tr:not(first-child).XFOOTNOTEX {
 	padding: 6px 0 0 4px !important;
 }
 
@@ -1290,7 +1349,7 @@ hr {
 }
 */
 
-table.imt tbody tr._FOOTNOTE_ {
+table.imt tbody tr.XFOOTNOTEX {
 	padding-left: 4px !important;
 }
 
@@ -1361,37 +1420,37 @@ table.imt tbody tr._FOOTNOTE_ {
 }
 
 /* Blockquoted ordinary footnote rows. */
-.bq_fn_div table.imt tr._FOOTNOTE_, .bq_icb table.imt tr._FOOTNOTE_ {
+.bq_fn_div table.imt tr.XFOOTNOTEX, .bq_icb table.imt tr.XFOOTNOTEX {
 	padding-top: 0;
 	margin: 0;
 	border-top: 6px solid #F2F8F2;
 }
 
-.bq1_fn_div table.imt tr._FOOTNOTE_, .bq1_icb table.imt tr._FOOTNOTE_ {
+.bq1_fn_div table.imt tr.XFOOTNOTEX, .bq1_icb table.imt tr.XFOOTNOTEX {
 	padding-top: 0;
 	margin: 0;
 	border-top: 6px solid #F2F8F2;
 }
 
-.bq2_fn_div table.imt tr._FOOTNOTE_, .bq2_icb table.imt tr._FOOTNOTE_ {
+.bq2_fn_div table.imt tr.XFOOTNOTEX, .bq2_icb table.imt tr.XFOOTNOTEX {
 	padding-top: 0;
 	margin: 0;
 	border-top: 6px solid #F2F8F2;
 }
 
-.bq3_fn_div table.imt tr._FOOTNOTE_, .bq3_icb table.imt tr._FOOTNOTE_ {
+.bq3_fn_div table.imt tr.XFOOTNOTEX, .bq3_icb table.imt tr.XFOOTNOTEX {
 	padding-top: 0;
 	margin: 0;
 	border-top: 6px solid #F2F8F2;
 }
 
-.bq4_fn_div table.imt tr._FOOTNOTE_, .bq4_icb table.imt tr._FOOTNOTE_ {
+.bq4_fn_div table.imt tr.XFOOTNOTEX, .bq4_icb table.imt tr.XFOOTNOTEX {
 	padding-top: 0;
 	margin: 0;
 	border-top: 6px solid #F2F8F2;
 }
 
-.bq5_fn_div table.imt tr._FOOTNOTE_, .bq5_icb table.imt tr._FOOTNOTE_ {
+.bq5_fn_div table.imt tr.XFOOTNOTEX, .bq5_icb table.imt tr.XFOOTNOTEX {
 	padding-top: 0;
 	margin: 0;
 	border-top: 6px solid #F2F8F2;
@@ -1402,12 +1461,12 @@ table.imt tbody tr._FOOTNOTE_ {
 	padding-bottom: 2px !important;
 }
 
-table.imt tr._FOOTNOTE_ td h1, table.imt tr._FOOTNOTE_ td h2, table.imt tr._FOOTNOTE_ td h3, table.imt tr._FOOTNOTE_ td h4 {
+table.imt tr.XFOOTNOTEX td h1, table.imt tr.XFOOTNOTEX td h2, table.imt tr.XFOOTNOTEX td h3, table.imt tr.XFOOTNOTEX td h4 {
 	background-color: #F2F8F2;      /* Light green */
 }
 
 
-tr._FOOTNOTE_ td {
+tr.XFOOTNOTEX td {
 	padding-left: 4px !important;
 	padding-right: 4px !important;
 }
@@ -1424,37 +1483,37 @@ tr._FOOTNOTE_ td {
 	padding-right: 4px !important;
 }
 
-tr._FOOTNOTE_ td.bq_fn, table.imt tr td.bq_fn, .gloss_div table :nth-child(1) td.bq_fn p {
+tr.XFOOTNOTEX td.bq_fn, table.imt tr td.bq_fn, .gloss_div table :nth-child(1) td.bq_fn p {
 	background-color: #F2F8F2 !important;      /* Light green */
 	/*padding-left: 40px;
 	border-left: 1px solid #bbb;*/
 }
 
-tr._FOOTNOTE_ td.bq1_fn, table.imt tr td.bq1_fn, .gloss_div table :nth-child(1) td.bq1_fn p {
+tr.XFOOTNOTEX td.bq1_fn, table.imt tr td.bq1_fn, .gloss_div table :nth-child(1) td.bq1_fn p {
 	background-color: #F2F8F2 !important;      /* Light green */
 	/*padding-left: 60px;
 	border-left: 1px solid #bbb;*/
 }
 
-tr._FOOTNOTE_ td.bq2_fn, table.imt tr td.bq2_fn, .gloss_div table :nth-child(1) td.bq2_fn p {
+tr.XFOOTNOTEX td.bq2_fn, table.imt tr td.bq2_fn, .gloss_div table :nth-child(1) td.bq2_fn p {
 	background-color: #F2F8F2 !important;      /* Light green */
 	/*padding-left: 80px;
 	border-left: 1px solid #bbb;*/
 }
 
-tr._FOOTNOTE_ td.bq3_fn, table.imt tr td.bq3_fn, .gloss_div table :nth-child(1) td.bq3_fn p {
+tr.XFOOTNOTEX td.bq3_fn, table.imt tr td.bq3_fn, .gloss_div table :nth-child(1) td.bq3_fn p {
 	background-color: #F2F8F2 !important;      /* Light green */
 	/*padding-left: 100px;
 	border-left: 1px solid #bbb;*/
 }
 
-tr._FOOTNOTE_ td.bq4_fn, table.imt tr td.bq4_fn, .gloss_div table :nth-child(1) td.bq4_fn p {
+tr.XFOOTNOTEX td.bq4_fn, table.imt tr td.bq4_fn, .gloss_div table :nth-child(1) td.bq4_fn p {
 	background-color: #F2F8F2 !important;      /* Light green */
 	/*padding-left: 120px;
 	border-left: 1px solid #bbb;*/
 }
 
-tr._FOOTNOTE_ td.bq5_fn, table.imt tr td.bq5_fn, .gloss_div table :nth-child(1) td.bq5_fn p {
+tr.XFOOTNOTEX td.bq5_fn, table.imt tr td.bq5_fn, .gloss_div table :nth-child(1) td.bq5_fn p {
 	background-color: #F2F8F2 !important;      /* Light green */
 	/*padding-left: 140px;
 	border-left: 1px solid #bbb;*/
@@ -1469,7 +1528,7 @@ tr._FOOTNOTE_ td.bq5_fn, table.imt tr td.bq5_fn, .gloss_div table :nth-child(1) 
 	border-left: 1px solid #bbb;
 }
 
-tr._FOOTNOTE_ td::before {
+tr.XFOOTNOTEX td::before {
     content: none !important;
 }
 
@@ -1741,11 +1800,11 @@ table.bordered.imt tr th:first-child {
 	padding-left: 4px;
 }
 
-.INDENTED_TABLE_PLACEHOLDER table.bordered tr._FOOTNOTE_, .INDENTED_TABLE_PLACEHOLDER table.bordered tr._FOOTNOTE_ :nth-child(1) {
+.INDENTED_TABLE_PLACEHOLDER table.bordered tr.XFOOTNOTEX, .INDENTED_TABLE_PLACEHOLDER table.bordered tr.XFOOTNOTEX :nth-child(1) {
 	background-color: #F2F8F2 !important;      /* Light green */
 }
 
-.INDENTED_TABLE_PLACEHOLDER table.bordered tr._FOOTNOTE_ th:first-child {
+.INDENTED_TABLE_PLACEHOLDER table.bordered tr.XFOOTNOTEX th:first-child {
 	background-color: #dce9f9 !important;
 }
 
@@ -2709,11 +2768,11 @@ span.ll-com { /* comments */
 <tr id='R7'><td n='7'></td><td></td></tr>
 <tr id='R8'><td n='8'></td><td><h2 id="viewing-files-on-the-ipad">Viewing files on the iPad</h2></td></tr>
 <tr class='shrunkrow'><td></td><td></td></tr>
-<tr id='R10'><td n='10'></td><td>This is for read-only views, mainly brought up by touching a link in Search hits or under the Files tab. They are displayed by IntraMine's <a class='glossary' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EViewer%3C%2Fstrong%3E%3A%20IntraMine_SQR_s%20read-only%20file%20viewer%20service%2C%20intramine_viewer.pl.%20The%20Viewer%20is%20used%20to%20show%20files%20when%20an%20ordinary%20link%20is%20clicked%20in%20Search%20page%20results%2C%20on%20the%20Files%20page%2C%20or%20any%20file%20link%20in%20a%20view.%20The%20Viewer%20puts%20in%20headings%2C%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3EFLASH%20links%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EFLASH%20links%3C%2Fstrong%3E%3A%20when%20you%20type%20a%20file%20specifier%20such%20as%20qtcpserver.cpp%20in%20a%20text%20or%20source%20file%2C%20IntraMine%20links%20it%20to%20the%20instance%20that_SQR_s%20closest%20to%20the%20context%20directory%20holding%20the%20file%20where%20you_SQR_re%20typing%2C%20based%20on%20directory%20hops%20up%20and%20down%20to%20go%20from%20one%20to%20the%20other.%20Instances%20are%20drawn%20from%20your%20list%20of%20full%20paths%20for%20files%20of%20interest%20to%20you.%20If%20needed%2C%20you%20can%20add%20some%20directory%20names%20or%20a%20drive%20letter%20to%20pin%20down%20the%20file%20you%20want%2C%20but%20mostly%20that_SQR_s%20not%20necessary.%20You%20can%20also%20link%20to%20headings%20within%20other%20files%2C%20such%20as%20%3Ca%20href_EQR__SQR_.%2Fgloss.html%23Gloss%20vs%20MultiMarkdown%20tables_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_Gloss.txt%23Gloss%20vs%20MultiMarkdown%20tables_DQR_%3C%2Fa%3E%20%28for%20heading%20links%2C%20quotes%20are%20recommended%20though%20not%20required%29.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3ESee%20%3Ca%20href_EQR__SQR_.%2Fflash%20links.html_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_FLASH%20links.html_DQR_%3C%2Fa%3E%20and%20also%20%3Ca%20href_EQR__SQR_.%2Fgloss.html_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_Gloss.html_DQR_%3C%2Fa%3E%20and%20%3Ca%20href_EQR__SQR_.%2Flinker.html_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_Linker.html_DQR_%3C%2Fa%3E%20in%20IntraMine_SQR_s%20Documentation%20folder%20for%20more%20details%20and%20some%20examples.%20And%20autolinking_demo.pl%20at%20the%20top%20of%20your%20IntraMine%20folder%20for%20a%20running%20example%20of%20the%20FLASH%20link%20algorithm.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EFLASH%20is%20short%20for%20Fast%20Local%20Automatic%20Source%20and%20text%20Hyperlinks.%20And%20yes%2C%20it%20does%20encourage%20_DQR_FLASH%20links_DQR_%20which%20suffers%20from%20RAS%20syndrome.%20I_SQR_ll%20fix%20that%20when%20we%20all%20stop%20saying%20_DQR_PIN%20number._DQR_%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EAlt%3A%20Autolinks%2C%20automatic%20links%2C%20automatic%20linking%2C%20autolinking%2C%20FLASH%20link%2C%20FLASH%20linking%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%2C%20syntax%20highlighting%20for%20source%20files%2C%20tables%20and%20lists%20etc%20for%20source%20and%20text%20files%2C%20and%20supports%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3EGo2%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EGo2%3C%2Fstrong%3E%3A%20select%20a%20word%20or%20short%20phrase%2C%20keep%20you%20cursor%20fairly%20still%2C%20and%20a%20popup%20will%20appear%20listing%20links%20to%20other%20files%20that%20mention%20the%20text.%20The%20less%20common%20the%20text%20is%2C%20the%20more%20useful%20the%20links%20will%20be.%20This%20works%20with%20all%20files%20displayed%20using%20IntraMine_SQR_s%20Viewer%20or%20Editor%2C%20but%20only%20links%20to%20files%20in%20indexed%20locations%20will%20be%20shown.%20For%20details%20see%20%3Ca%20href_EQR__SQR_.%2Fgo2.html_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_Go2.txt_DQR_%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cimg%20src_EQR__DQR_data%3Aimage%2Fgif%3Bbase64%2C__img__cache__00001_DQR_%20%20%2F%3E%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20for%20all%20files.%20Currently%20a%20table%20of%20contents%20is%20supported%20for%20.txt%2C%20Perl%2C%20Pod%2C%20C%20%2F%20C_PSR__PSR_%2C%20Go%2C%20JavaScript%2C%20CSS%2C%20Clojure%2C%20Erlang%2C%20OCaml%2C%20PHP%2C%20Python%2C%20Ruby%2C%20TypeScript%2C%20Rust%2C%20Java%2C%20C%23%2C%20VBScript%28.vb%29%2C%20VB.NET%28.vbs%29%2C%20Haskell%2C%20Julia%2C%20Fortran%2C%20COBOL.%20For%20more%20see%20%3Ca%20href_EQR__SQR_.%2Fviewer.html_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_Viewer.html_DQR_%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Viewer</a>, intramine_file_viewer.pl.</td></tr>
+<tr id='R10'><td n='10'></td><td>This is for read-only views, mainly brought up by touching a link in Search hits or under the Files tab. They are displayed by IntraMine's <a class='glossary' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EViewer%3C%2Fstrong%3E%3A%20IntraMineXSQRXs%20read-only%20file%20viewer%20service%2C%20intramine_viewer.pl.%20The%20Viewer%20is%20used%20to%20show%20files%20when%20an%20ordinary%20link%20is%20clicked%20in%20Search%20page%20results%2C%20on%20the%20Files%20page%2C%20or%20any%20file%20link%20in%20a%20view.%20The%20Viewer%20puts%20in%20headings%2C%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3EFLASH%20links%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EFLASH%20links%3C%2Fstrong%3E%3A%20when%20you%20type%20a%20file%20specifier%20such%20as%20qtcpserver.cpp%20in%20a%20text%20or%20source%20file%2C%20IntraMine%20links%20it%20to%20the%20instance%20thatXSQRXs%20closest%20to%20the%20context%20directory%20holding%20the%20file%20where%20youXSQRXre%20typing%2C%20based%20on%20directory%20hops%20up%20and%20down%20to%20go%20from%20one%20to%20the%20other.%20Instances%20are%20drawn%20from%20your%20list%20of%20full%20paths%20for%20files%20of%20interest%20to%20you.%20If%20needed%2C%20you%20can%20add%20some%20directory%20names%20or%20a%20drive%20letter%20to%20pin%20down%20the%20file%20you%20want%2C%20but%20mostly%20thatXSQRXs%20not%20necessary.%20You%20can%20also%20link%20to%20headings%20within%20other%20files%2C%20such%20as%20%3Ca%20hrefXEQRXXSQRX.%2Fgloss.html%23Gloss%20vs%20MultiMarkdown%20tablesXSQRX%20targetXEQRX_SQR__blank_SQR_%3EXDQRXGloss.txt%23Gloss%20vs%20MultiMarkdown%20tablesXDQRX%3C%2Fa%3E%20%28for%20heading%20links%2C%20quotes%20are%20recommended%20though%20not%20required%29.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3ESee%20%3Ca%20hrefXEQRXXSQRX.%2Fflash%20links.htmlXSQRX%20targetXEQRX_SQR__blank_SQR_%3EXDQRXFLASH%20links.htmlXDQRX%3C%2Fa%3E%20and%20also%20%3Ca%20hrefXEQRXXSQRX.%2Fgloss.htmlXSQRX%20targetXEQRX_SQR__blank_SQR_%3EXDQRXGloss.htmlXDQRX%3C%2Fa%3E%20and%20%3Ca%20hrefXEQRXXSQRX.%2Flinker.htmlXSQRX%20targetXEQRX_SQR__blank_SQR_%3EXDQRXLinker.htmlXDQRX%3C%2Fa%3E%20in%20IntraMineXSQRXs%20Documentation%20folder%20for%20more%20details%20and%20some%20examples.%20And%20autolinking_demo.pl%20at%20the%20top%20of%20your%20IntraMine%20folder%20for%20a%20running%20example%20of%20the%20FLASH%20link%20algorithm.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EFLASH%20is%20short%20for%20Fast%20Local%20Automatic%20Source%20and%20text%20Hyperlinks.%20And%20yes%2C%20it%20does%20encourage%20XDQRXFLASH%20linksXDQRX%20which%20suffers%20from%20RAS%20syndrome.%20IXSQRXll%20fix%20that%20when%20we%20all%20stop%20saying%20XDQRXPIN%20number.XDQRX%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EAlt%3A%20Autolinks%2C%20automatic%20links%2C%20automatic%20linking%2C%20autolinking%2C%20FLASH%20link%2C%20FLASH%20linking%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%2C%20syntax%20highlighting%20for%20source%20files%2C%20tables%20and%20lists%20etc%20for%20source%20and%20text%20files%2C%20and%20supports%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3EGo2%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EGo2%3C%2Fstrong%3E%3A%20select%20a%20word%20or%20short%20phrase%2C%20keep%20you%20cursor%20fairly%20still%2C%20and%20a%20popup%20will%20appear%20listing%20links%20to%20other%20files%20that%20mention%20the%20text.%20The%20less%20common%20the%20text%20is%2C%20the%20more%20useful%20the%20links%20will%20be.%20This%20works%20with%20all%20files%20displayed%20using%20IntraMineXSQRXs%20Viewer%20or%20Editor%2C%20but%20only%20links%20to%20files%20in%20indexed%20locations%20will%20be%20shown.%20For%20details%20see%20%3Ca%20hrefXEQRXXSQRX.%2Fgo2.htmlXSQRX%20targetXEQRX_SQR__blank_SQR_%3EXDQRXGo2.txtXDQRX%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cimg%20srcXEQRXXDQRXdata%3Aimage%2Fgif%3Bbase64%2C__img__cache__00001XDQRX%20%20%2F%3E%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20for%20all%20files.%20Currently%20a%20table%20of%20contents%20is%20supported%20for%20.txt%2C%20Perl%2C%20Pod%2C%20C%20%2F%20CXPSRXXPSRX%2C%20Go%2C%20JavaScript%2C%20CSS%2C%20Clojure%2C%20Erlang%2C%20OCaml%2C%20PHP%2C%20Python%2C%20Ruby%2C%20TypeScript%2C%20Rust%2C%20Java%2C%20C%23%2C%20VBScript%28.vb%29%2C%20VB.NET%28.vbs%29%2C%20Haskell%2C%20Julia%2C%20Fortran%2C%20COBOL.%20For%20more%20see%20%3Ca%20hrefXEQRXXSQRX.%2Fviewer.htmlXSQRX%20targetXEQRX_SQR__blank_SQR_%3EXDQRXViewer.htmlXDQRX%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Viewer</a>, intramine_file_viewer.pl.</td></tr>
 <tr id='R11'><td n='11'></td><td></td></tr>
 <tr id='R12'><td n='12'></td><td>Selecting text: use a double-tap to select a word, or drag to select any amount of text. Single tapping will highlight, but won't select any text.</td></tr>
 <tr id='R13'><td n='13'></td><td></td></tr>
-<tr id='R14'><td n='14'></td><td><a class='glossary' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EImage%20hovers%3C%2Fstrong%3E%3A%20In%20IntraMine_SQR_s%20file%20views%20and%20under%20the%20Files%20page%2C%20if%20you%20pause%20your%20cursor%20over%20a%20linked%20image%20name%20a%20view%20of%20the%20image%20will%20pop%20up.%20It%20goes%20away%20when%20you%20move%20your%20mouse%20away.%20In%20the%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3EViewer%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EViewer%3C%2Fstrong%3E%3A%20IntraMine_SQR_s%20read-only%20file%20viewer%20service%2C%20intramine_viewer.pl.%20The%20Viewer%20is%20used%20to%20show%20files%20when%20an%20ordinary%20link%20is%20clicked%20in%20Search%20page%20results%2C%20on%20the%20Files%20page%2C%20or%20any%20file%20link%20in%20a%20view.%20The%20Viewer%20puts%20in%20headings%2C%20FLASH%20links%2C%20syntax%20highlighting%20for%20source%20files%2C%20tables%20and%20lists%20etc%20for%20source%20and%20text%20files%2C%20and%20supports%20Go2%20for%20all%20files.%20Currently%20a%20table%20of%20contents%20is%20supported%20for%20.txt%2C%20Perl%2C%20Pod%2C%20C%20%2F%20C_PSR__PSR_%2C%20Go%2C%20JavaScript%2C%20CSS%2C%20Clojure%2C%20Erlang%2C%20OCaml%2C%20PHP%2C%20Python%2C%20Ruby%2C%20TypeScript%2C%20Rust%2C%20Java%2C%20C%23%2C%20VBScript%28.vb%29%2C%20VB.NET%28.vbs%29%2C%20Haskell%2C%20Julia%2C%20Fortran%2C%20COBOL.%20For%20more%20see%20%3Ca%20href_EQR__SQR_.%2Fviewer.html_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_Viewer.html_DQR_%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20an%20image%20has%20little%20yellow%20hummingbirds%20around%20it.%20In%20the%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3EEditor%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EEditor%3C%2Fstrong%3E%3A%20by%20default%20IntraMine_SQR_s%20built-in%20Editor.%20CodeMirror-based%2C%20it%20has%20standard%20editing%20commands%20and%20implements%20FLASH%20links%20for%20local%20files%20and%20web%20URLs%2C%20as%20well%20as%20image%20hovers%20and%20glossary%20popups%2C%20and%20it%20supports%20Go2%20for%20all%20files.%20When%20a%20file%20is%20saved%20using%20the%20Editor%2C%20any%20Viewer%20display%20of%20the%20file%20will%20refresh%20instantly.%20To%20invoke%20the%20Editor%2C%20click%20on%20a%20_DQR_pencil_DQR_%20icon%20%3Cimg%20src_EQR__DQR_data%3Aimage%2Fpng%3Bbase64%2C__img__cache__00003_DQR_%20%20%2F%3E%20next%20to%20a%20link%20in%20Search%20results%20or%20the%20Files%20page%20or%20within%20a%20Viewer%20display%2C%20or%20click%20the%20_DQR_Edit_DQR_%20button%20at%20the%20top%20of%20any%20Viewer%20display%20of%20a%20file%2C%20or%20click%20on%20the%20right%20side%20of%20a%20FLASH%20link%20%28you_SQR_ll%20see%20_DQR_Edit_DQR_%20in%20small%20print%20when%20you%20place%20your%20cursor%20over%20the%20right%20end%29.%20In%20IntraMine_SQR_s%20Editor%20the%20edit%20link%20is%20a%20purple%20rectangle%20at%20the%20end%20of%20the%20link%2C%20like%20so%20-%20%20%3Cimg%20src_EQR__DQR_data%3Aimage%2Fpng%3Bbase64%2C__img__cache__00004_DQR_%20%20%2F%3E.%20For%20more%20see%20%3Ca%20href_EQR__SQR_.%2Feditor.html_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_Editor.html_DQR_%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20it%20has%20a%20gray%20background.%20Image%20hovers%20are%20also%20available%20in%20HTML%20files%20by%20using%20the%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3EGlosser%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EGlosser%3C%2Fstrong%3E%3A%20see%20%3Ca%20href_EQR__SQR_.%2Fglosser.html_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_Glosser.txt_DQR_%3C%2Fa%3E%2C%20a%20service%20that%20generates%20standalone%20HTML%20from%20Gloss-styled%20.txt%20files.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20service%20%28see%20%3Ca%20href_EQR__SQR_.%2Fglosser.html_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_Glosser.html_DQR_%3C%2Fa%3E%29.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EHere_SQR_s%20an%20example%20of%20the%20hummingbirds%3A%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cimg%20src_EQR__DQR_data%3Aimage%2Fpng%3Bbase64%2C__img__cache__00002_DQR_%20%20%2F%3E%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EAlt%3A%20Image%20hover%2C%20hover%20image%2C%20hover%20images%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Image hovers</a>: a brief touch on an image link such as <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXwAAABiCAIAAADcLv/CAAAAAXNSR0IArs4c6QAAAARnQU1BAACx
+<tr id='R14'><td n='14'></td><td><a class='glossary' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EImage%20hovers%3C%2Fstrong%3E%3A%20In%20IntraMineXSQRXs%20file%20views%20and%20under%20the%20Files%20page%2C%20if%20you%20pause%20your%20cursor%20over%20a%20linked%20image%20name%20a%20view%20of%20the%20image%20will%20pop%20up.%20It%20goes%20away%20when%20you%20move%20your%20mouse%20away.%20In%20the%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3EViewer%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EViewer%3C%2Fstrong%3E%3A%20IntraMineXSQRXs%20read-only%20file%20viewer%20service%2C%20intramine_viewer.pl.%20The%20Viewer%20is%20used%20to%20show%20files%20when%20an%20ordinary%20link%20is%20clicked%20in%20Search%20page%20results%2C%20on%20the%20Files%20page%2C%20or%20any%20file%20link%20in%20a%20view.%20The%20Viewer%20puts%20in%20headings%2C%20FLASH%20links%2C%20syntax%20highlighting%20for%20source%20files%2C%20tables%20and%20lists%20etc%20for%20source%20and%20text%20files%2C%20and%20supports%20Go2%20for%20all%20files.%20Currently%20a%20table%20of%20contents%20is%20supported%20for%20.txt%2C%20Perl%2C%20Pod%2C%20C%20%2F%20CXPSRXXPSRX%2C%20Go%2C%20JavaScript%2C%20CSS%2C%20Clojure%2C%20Erlang%2C%20OCaml%2C%20PHP%2C%20Python%2C%20Ruby%2C%20TypeScript%2C%20Rust%2C%20Java%2C%20C%23%2C%20VBScript%28.vb%29%2C%20VB.NET%28.vbs%29%2C%20Haskell%2C%20Julia%2C%20Fortran%2C%20COBOL.%20For%20more%20see%20%3Ca%20hrefXEQRXXSQRX.%2Fviewer.htmlXSQRX%20targetXEQRX_SQR__blank_SQR_%3EXDQRXViewer.htmlXDQRX%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20an%20image%20has%20little%20yellow%20hummingbirds%20around%20it.%20In%20the%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3EEditor%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EEditor%3C%2Fstrong%3E%3A%20by%20default%20IntraMineXSQRXs%20built-in%20Editor.%20CodeMirror-based%2C%20it%20has%20standard%20editing%20commands%20and%20implements%20FLASH%20links%20for%20local%20files%20and%20web%20URLs%2C%20as%20well%20as%20image%20hovers%20and%20glossary%20popups%2C%20and%20it%20supports%20Go2%20for%20all%20files.%20When%20a%20file%20is%20saved%20using%20the%20Editor%2C%20any%20Viewer%20display%20of%20the%20file%20will%20refresh%20instantly.%20To%20invoke%20the%20Editor%2C%20click%20on%20a%20XDQRXpencilXDQRX%20icon%20%3Cimg%20srcXEQRXXDQRXdata%3Aimage%2Fpng%3Bbase64%2C__img__cache__00003XDQRX%20%20%2F%3E%20next%20to%20a%20link%20in%20Search%20results%20or%20the%20Files%20page%20or%20within%20a%20Viewer%20display%2C%20or%20click%20the%20XDQRXEditXDQRX%20button%20at%20the%20top%20of%20any%20Viewer%20display%20of%20a%20file%2C%20or%20click%20on%20the%20right%20side%20of%20a%20FLASH%20link%20%28youXSQRXll%20see%20XDQRXEditXDQRX%20in%20small%20print%20when%20you%20place%20your%20cursor%20over%20the%20right%20end%29.%20In%20IntraMineXSQRXs%20Editor%20the%20edit%20link%20is%20a%20purple%20rectangle%20at%20the%20end%20of%20the%20link%2C%20like%20so%20-%20%20%3Cimg%20srcXEQRXXDQRXdata%3Aimage%2Fpng%3Bbase64%2C__img__cache__00004XDQRX%20%20%2F%3E.%20For%20more%20see%20%3Ca%20hrefXEQRXXSQRX.%2Feditor.htmlXSQRX%20targetXEQRX_SQR__blank_SQR_%3EXDQRXEditor.htmlXDQRX%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20it%20has%20a%20gray%20background.%20Image%20hovers%20are%20also%20available%20in%20HTML%20files%20by%20using%20the%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3EGlosser%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EGlosser%3C%2Fstrong%3E%3A%20see%20%3Ca%20hrefXEQRXXSQRX.%2Fglosser.htmlXSQRX%20targetXEQRX_SQR__blank_SQR_%3EXDQRXGlosser.txtXDQRX%3C%2Fa%3E%2C%20a%20service%20that%20generates%20standalone%20HTML%20from%20Gloss-styled%20.txt%20files.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20service%20%28see%20%3Ca%20hrefXEQRXXSQRX.%2Fglosser.htmlXSQRX%20targetXEQRX_SQR__blank_SQR_%3EXDQRXGlosser.htmlXDQRX%3C%2Fa%3E%29.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EHereXSQRXs%20an%20example%20of%20the%20hummingbirds%3A%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cimg%20srcXEQRXXDQRXdata%3Aimage%2Fpng%3Bbase64%2C__img__cache__00002XDQRX%20%20%2F%3E%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EAlt%3A%20Image%20hover%2C%20hover%20image%2C%20hover%20images%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Image hovers</a>: a brief touch on an image link such as <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXwAAABiCAIAAADcLv/CAAAAAXNSR0IArs4c6QAAAARnQU1BAACx
 jwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAASdEVYdFNvZnR3YXJlAEdyZWVuc2hvdF5VCAUA
 AA7dSURBVHhe7Z0/blw5EsZ9BV9JUGoYewFjo4GgyNAZpMRjGJtuYgEewNiFgwka8MCOFc062kRn
 GDjZG3j5yKpiVbHI/qdmt+SP+AVqNh9ZLH71vdcG3P3sBxoaGtrEBtNBQ0Ob2mA6aGhoUxtMBw0N
@@ -2789,7 +2848,7 @@ AElFTkSuQmCC
 <tr id='R17'><td n='17'></td><td></td></tr>
 <tr id='R18'><td n='18'></td><td><h2 id="editing-files-via-the-ipad">Editing files via the iPad</h2></td></tr>
 <tr class='shrunkrow'><td></td><td></td></tr>
-<tr id='R20'><td n='20'></td><td>IntraMine's built-in <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EEditor%3C%2Fstrong%3E%3A%20by%20default%20IntraMine_SQR_s%20built-in%20Editor.%20CodeMirror-based%2C%20it%20has%20standard%20editing%20commands%20and%20implements%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3EFLASH%20links%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EFLASH%20links%3C%2Fstrong%3E%3A%20when%20you%20type%20a%20file%20specifier%20such%20as%20qtcpserver.cpp%20in%20a%20text%20or%20source%20file%2C%20IntraMine%20links%20it%20to%20the%20instance%20that_SQR_s%20closest%20to%20the%20context%20directory%20holding%20the%20file%20where%20you_SQR_re%20typing%2C%20based%20on%20directory%20hops%20up%20and%20down%20to%20go%20from%20one%20to%20the%20other.%20Instances%20are%20drawn%20from%20your%20list%20of%20full%20paths%20for%20files%20of%20interest%20to%20you.%20If%20needed%2C%20you%20can%20add%20some%20directory%20names%20or%20a%20drive%20letter%20to%20pin%20down%20the%20file%20you%20want%2C%20but%20mostly%20that_SQR_s%20not%20necessary.%20You%20can%20also%20link%20to%20headings%20within%20other%20files%2C%20such%20as%20%3Ca%20href_EQR__SQR_.%2Fgloss.html%23Gloss%20vs%20MultiMarkdown%20tables_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_Gloss.txt%23Gloss%20vs%20MultiMarkdown%20tables_DQR_%3C%2Fa%3E%20%28for%20heading%20links%2C%20quotes%20are%20recommended%20though%20not%20required%29.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3ESee%20%3Ca%20href_EQR__SQR_.%2Fflash%20links.html_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_FLASH%20links.html_DQR_%3C%2Fa%3E%20and%20also%20%3Ca%20href_EQR__SQR_.%2Fgloss.html_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_Gloss.html_DQR_%3C%2Fa%3E%20and%20%3Ca%20href_EQR__SQR_.%2Flinker.html_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_Linker.html_DQR_%3C%2Fa%3E%20in%20IntraMine_SQR_s%20Documentation%20folder%20for%20more%20details%20and%20some%20examples.%20And%20autolinking_demo.pl%20at%20the%20top%20of%20your%20IntraMine%20folder%20for%20a%20running%20example%20of%20the%20FLASH%20link%20algorithm.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EFLASH%20is%20short%20for%20Fast%20Local%20Automatic%20Source%20and%20text%20Hyperlinks.%20And%20yes%2C%20it%20does%20encourage%20_DQR_FLASH%20links_DQR_%20which%20suffers%20from%20RAS%20syndrome.%20I_SQR_ll%20fix%20that%20when%20we%20all%20stop%20saying%20_DQR_PIN%20number._DQR_%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EAlt%3A%20Autolinks%2C%20automatic%20links%2C%20automatic%20linking%2C%20autolinking%2C%20FLASH%20link%2C%20FLASH%20linking%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20for%20local%20files%20and%20web%20URLs%2C%20as%20well%20as%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3Eimage%20hovers%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EImage%20hovers%3C%2Fstrong%3E%3A%20In%20IntraMine_SQR_s%20file%20views%20and%20under%20the%20Files%20page%2C%20if%20you%20pause%20your%20cursor%20over%20a%20linked%20image%20name%20a%20view%20of%20the%20image%20will%20pop%20up.%20It%20goes%20away%20when%20you%20move%20your%20mouse%20away.%20In%20the%20Viewer%20an%20image%20has%20little%20yellow%20hummingbirds%20around%20it.%20In%20the%20Editor%20it%20has%20a%20gray%20background.%20Image%20hovers%20are%20also%20available%20in%20HTML%20files%20by%20using%20the%20Glosser%20service%20%28see%20%3Ca%20href_EQR__SQR_.%2Fglosser.html_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_Glosser.html_DQR_%3C%2Fa%3E%29.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EHere_SQR_s%20an%20example%20of%20the%20hummingbirds%3A%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cimg%20src_EQR__DQR_data%3Aimage%2Fpng%3Bbase64%2C__img__cache__00007_DQR_%20%20%2F%3E%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EAlt%3A%20Image%20hover%2C%20hover%20image%2C%20hover%20images%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20and%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3Eglossary%20popups%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EGlossary%20popups%3C%2Fstrong%3E%3A%20for%20general%20use%20with%20IntraMine%2C%20glossary%20popup%20definitions%20are%20contained%20in%20any%20files%20called%20_DQR_glossary_master.txt_DQR_%20as%20found%20in%20any%20folder%20listed%20in%20your%20data%2Fsearch_directories.txt%20file.%20See%20the%20glossary_master.txt%20file%20at%20the%20top%20of%20your%20IntraMine%20folder%20for%20an%20example.%20Glossary%20terms%20in%20all%20source%20and%20text%20files%20displayed%20with%20IntraMine_SQR_s%20Viewer%20will%20have%20a%20dotted%20underline%2C%20and%20pausing%20your%20mouse%20over%20the%20term%20will%20show%20the%20definition.%20Popups%20support%20rich%20styling%20such%20as%20bold%2C%20italic%2C%20FLASH%20links%2C%20and%20images.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EGlossary%20popup%20windows%20themselves%20also%20support%20secondary%20popups%3A%20any%20term%20in%20the%20main%20popup%20with%20a%20glossary%20entry%20will%20have%20a%20dotted%20underline%2C%20and%20pausing%20the%20cursor%20over%20it%20will%20produce%20a%20secondary%20popup%2C%20typically%20near%20the%20top%20of%20your%20window.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EFor%20more%20see%20%3Ca%20href_EQR__SQR_.%2Fglossary%20popups.html_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_Glossary%20popups.html_DQR_%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EA%20separate%20glossary%20is%20available%20for%20use%20with%20gloss2html.pl%20and%20the%20Glosser%20service.%20It%20should%20be%20called%20%3Ca%20href_EQR__SQR_.%2Fglossary.html_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_glossary.txt_DQR_%3C%2Fa%3E%20and%20placed%20at%20the%20top%20level%20of%20any%20folder%20containing%20text%20files%20that%20you%20want%20to%20convert%20to%20standalone%20HTML%20using%20gloss2html.%20For%20details%20see%20%3Ca%20href_EQR__SQR_.%2Fglosser.html_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_Glosser.html_DQR_%3C%2Fa%3E%20and%20%3Ca%20href_EQR__SQR_.%2Fgloss2html.pl%20for%20standalone%20gloss%20files.html_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_gloss2html.pl%20for%20standalone%20Gloss%20files.html_DQR_%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EAlt%3A%20Glossary%20popup%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%2C%20and%20it%20supports%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3EGo2%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EGo2%3C%2Fstrong%3E%3A%20select%20a%20word%20or%20short%20phrase%2C%20keep%20you%20cursor%20fairly%20still%2C%20and%20a%20popup%20will%20appear%20listing%20links%20to%20other%20files%20that%20mention%20the%20text.%20The%20less%20common%20the%20text%20is%2C%20the%20more%20useful%20the%20links%20will%20be.%20This%20works%20with%20all%20files%20displayed%20using%20IntraMine_SQR_s%20Viewer%20or%20Editor%2C%20but%20only%20links%20to%20files%20in%20indexed%20locations%20will%20be%20shown.%20For%20details%20see%20%3Ca%20href_EQR__SQR_.%2Fgo2.html_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_Go2.txt_DQR_%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cimg%20src_EQR__DQR_data%3Aimage%2Fgif%3Bbase64%2C__img__cache__00008_DQR_%20%20%2F%3E%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20for%20all%20files.%20When%20a%20file%20is%20saved%20using%20the%20Editor%2C%20any%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3EViewer%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EViewer%3C%2Fstrong%3E%3A%20IntraMine_SQR_s%20read-only%20file%20viewer%20service%2C%20intramine_viewer.pl.%20The%20Viewer%20is%20used%20to%20show%20files%20when%20an%20ordinary%20link%20is%20clicked%20in%20Search%20page%20results%2C%20on%20the%20Files%20page%2C%20or%20any%20file%20link%20in%20a%20view.%20The%20Viewer%20puts%20in%20headings%2C%20FLASH%20links%2C%20syntax%20highlighting%20for%20source%20files%2C%20tables%20and%20lists%20etc%20for%20source%20and%20text%20files%2C%20and%20supports%20Go2%20for%20all%20files.%20Currently%20a%20table%20of%20contents%20is%20supported%20for%20.txt%2C%20Perl%2C%20Pod%2C%20C%20%2F%20C_PSR__PSR_%2C%20Go%2C%20JavaScript%2C%20CSS%2C%20Clojure%2C%20Erlang%2C%20OCaml%2C%20PHP%2C%20Python%2C%20Ruby%2C%20TypeScript%2C%20Rust%2C%20Java%2C%20C%23%2C%20VBScript%28.vb%29%2C%20VB.NET%28.vbs%29%2C%20Haskell%2C%20Julia%2C%20Fortran%2C%20COBOL.%20For%20more%20see%20%3Ca%20href_EQR__SQR_.%2Fviewer.html_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_Viewer.html_DQR_%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20display%20of%20the%20file%20will%20refresh%20instantly.%20To%20invoke%20the%20Editor%2C%20click%20on%20a%20_DQR_pencil_DQR_%20icon%20%3Cimg%20src_EQR__DQR_data%3Aimage%2Fpng%3Bbase64%2C__img__cache__00005_DQR_%20%20%2F%3E%20next%20to%20a%20link%20in%20Search%20results%20or%20the%20Files%20page%20or%20within%20a%20Viewer%20display%2C%20or%20click%20the%20_DQR_Edit_DQR_%20button%20at%20the%20top%20of%20any%20Viewer%20display%20of%20a%20file%2C%20or%20click%20on%20the%20right%20side%20of%20a%20FLASH%20link%20%28you_SQR_ll%20see%20_DQR_Edit_DQR_%20in%20small%20print%20when%20you%20place%20your%20cursor%20over%20the%20right%20end%29.%20In%20IntraMine_SQR_s%20Editor%20the%20edit%20link%20is%20a%20purple%20rectangle%20at%20the%20end%20of%20the%20link%2C%20like%20so%20-%20%20%3Cimg%20src_EQR__DQR_data%3Aimage%2Fpng%3Bbase64%2C__img__cache__00006_DQR_%20%20%2F%3E.%20For%20more%20see%20%3Ca%20href_EQR__SQR_.%2Feditor.html_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_Editor.html_DQR_%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Editor</a> will work, but files can't be edited on the iPad using your preferred app. Mainly because I don't know how to do that, or if it's even possible. To configure IntraMine editing see <a href='./Configuring IntraMine.html#Editing' target='_blank'>"Configuring IntraMine.txt#Editing"</a>.</td></tr>
+<tr id='R20'><td n='20'></td><td>IntraMine's built-in <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EEditor%3C%2Fstrong%3E%3A%20by%20default%20IntraMineXSQRXs%20built-in%20Editor.%20CodeMirror-based%2C%20it%20has%20standard%20editing%20commands%20and%20implements%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3EFLASH%20links%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EFLASH%20links%3C%2Fstrong%3E%3A%20when%20you%20type%20a%20file%20specifier%20such%20as%20qtcpserver.cpp%20in%20a%20text%20or%20source%20file%2C%20IntraMine%20links%20it%20to%20the%20instance%20thatXSQRXs%20closest%20to%20the%20context%20directory%20holding%20the%20file%20where%20youXSQRXre%20typing%2C%20based%20on%20directory%20hops%20up%20and%20down%20to%20go%20from%20one%20to%20the%20other.%20Instances%20are%20drawn%20from%20your%20list%20of%20full%20paths%20for%20files%20of%20interest%20to%20you.%20If%20needed%2C%20you%20can%20add%20some%20directory%20names%20or%20a%20drive%20letter%20to%20pin%20down%20the%20file%20you%20want%2C%20but%20mostly%20thatXSQRXs%20not%20necessary.%20You%20can%20also%20link%20to%20headings%20within%20other%20files%2C%20such%20as%20%3Ca%20hrefXEQRXXSQRX.%2Fgloss.html%23Gloss%20vs%20MultiMarkdown%20tablesXSQRX%20targetXEQRX_SQR__blank_SQR_%3EXDQRXGloss.txt%23Gloss%20vs%20MultiMarkdown%20tablesXDQRX%3C%2Fa%3E%20%28for%20heading%20links%2C%20quotes%20are%20recommended%20though%20not%20required%29.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3ESee%20%3Ca%20hrefXEQRXXSQRX.%2Fflash%20links.htmlXSQRX%20targetXEQRX_SQR__blank_SQR_%3EXDQRXFLASH%20links.htmlXDQRX%3C%2Fa%3E%20and%20also%20%3Ca%20hrefXEQRXXSQRX.%2Fgloss.htmlXSQRX%20targetXEQRX_SQR__blank_SQR_%3EXDQRXGloss.htmlXDQRX%3C%2Fa%3E%20and%20%3Ca%20hrefXEQRXXSQRX.%2Flinker.htmlXSQRX%20targetXEQRX_SQR__blank_SQR_%3EXDQRXLinker.htmlXDQRX%3C%2Fa%3E%20in%20IntraMineXSQRXs%20Documentation%20folder%20for%20more%20details%20and%20some%20examples.%20And%20autolinking_demo.pl%20at%20the%20top%20of%20your%20IntraMine%20folder%20for%20a%20running%20example%20of%20the%20FLASH%20link%20algorithm.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EFLASH%20is%20short%20for%20Fast%20Local%20Automatic%20Source%20and%20text%20Hyperlinks.%20And%20yes%2C%20it%20does%20encourage%20XDQRXFLASH%20linksXDQRX%20which%20suffers%20from%20RAS%20syndrome.%20IXSQRXll%20fix%20that%20when%20we%20all%20stop%20saying%20XDQRXPIN%20number.XDQRX%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EAlt%3A%20Autolinks%2C%20automatic%20links%2C%20automatic%20linking%2C%20autolinking%2C%20FLASH%20link%2C%20FLASH%20linking%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20for%20local%20files%20and%20web%20URLs%2C%20as%20well%20as%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3Eimage%20hovers%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EImage%20hovers%3C%2Fstrong%3E%3A%20In%20IntraMineXSQRXs%20file%20views%20and%20under%20the%20Files%20page%2C%20if%20you%20pause%20your%20cursor%20over%20a%20linked%20image%20name%20a%20view%20of%20the%20image%20will%20pop%20up.%20It%20goes%20away%20when%20you%20move%20your%20mouse%20away.%20In%20the%20Viewer%20an%20image%20has%20little%20yellow%20hummingbirds%20around%20it.%20In%20the%20Editor%20it%20has%20a%20gray%20background.%20Image%20hovers%20are%20also%20available%20in%20HTML%20files%20by%20using%20the%20Glosser%20service%20%28see%20%3Ca%20hrefXEQRXXSQRX.%2Fglosser.htmlXSQRX%20targetXEQRX_SQR__blank_SQR_%3EXDQRXGlosser.htmlXDQRX%3C%2Fa%3E%29.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EHereXSQRXs%20an%20example%20of%20the%20hummingbirds%3A%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cimg%20srcXEQRXXDQRXdata%3Aimage%2Fpng%3Bbase64%2C__img__cache__00007XDQRX%20%20%2F%3E%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EAlt%3A%20Image%20hover%2C%20hover%20image%2C%20hover%20images%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20and%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3Eglossary%20popups%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EGlossary%20popups%3C%2Fstrong%3E%3A%20for%20general%20use%20with%20IntraMine%2C%20glossary%20popup%20definitions%20are%20contained%20in%20any%20files%20called%20XDQRXglossary_master.txtXDQRX%20as%20found%20in%20any%20folder%20listed%20in%20your%20data%2Fsearch_directories.txt%20file.%20See%20the%20glossary_master.txt%20file%20at%20the%20top%20of%20your%20IntraMine%20folder%20for%20an%20example.%20Glossary%20terms%20in%20all%20source%20and%20text%20files%20displayed%20with%20IntraMineXSQRXs%20Viewer%20will%20have%20a%20dotted%20underline%2C%20and%20pausing%20your%20mouse%20over%20the%20term%20will%20show%20the%20definition.%20Popups%20support%20rich%20styling%20such%20as%20bold%2C%20italic%2C%20FLASH%20links%2C%20and%20images.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EGlossary%20popup%20windows%20themselves%20also%20support%20secondary%20popups%3A%20any%20term%20in%20the%20main%20popup%20with%20a%20glossary%20entry%20will%20have%20a%20dotted%20underline%2C%20and%20pausing%20the%20cursor%20over%20it%20will%20produce%20a%20secondary%20popup%2C%20typically%20near%20the%20top%20of%20your%20window.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EFor%20more%20see%20%3Ca%20hrefXEQRXXSQRX.%2Fglossary%20popups.htmlXSQRX%20targetXEQRX_SQR__blank_SQR_%3EXDQRXGlossary%20popups.htmlXDQRX%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EA%20separate%20glossary%20is%20available%20for%20use%20with%20gloss2html.pl%20and%20the%20Glosser%20service.%20It%20should%20be%20called%20%3Ca%20hrefXEQRXXSQRX.%2Fglossary.htmlXSQRX%20targetXEQRX_SQR__blank_SQR_%3EXDQRXglossary.txtXDQRX%3C%2Fa%3E%20and%20placed%20at%20the%20top%20level%20of%20any%20folder%20containing%20text%20files%20that%20you%20want%20to%20convert%20to%20standalone%20HTML%20using%20gloss2html.%20For%20details%20see%20%3Ca%20hrefXEQRXXSQRX.%2Fglosser.htmlXSQRX%20targetXEQRX_SQR__blank_SQR_%3EXDQRXGlosser.htmlXDQRX%3C%2Fa%3E%20and%20%3Ca%20hrefXEQRXXSQRX.%2Fgloss2html.pl%20for%20standalone%20gloss%20files.htmlXSQRX%20targetXEQRX_SQR__blank_SQR_%3EXDQRXgloss2html.pl%20for%20standalone%20Gloss%20files.htmlXDQRX%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EAlt%3A%20Glossary%20popup%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%2C%20and%20it%20supports%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3EGo2%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EGo2%3C%2Fstrong%3E%3A%20select%20a%20word%20or%20short%20phrase%2C%20keep%20you%20cursor%20fairly%20still%2C%20and%20a%20popup%20will%20appear%20listing%20links%20to%20other%20files%20that%20mention%20the%20text.%20The%20less%20common%20the%20text%20is%2C%20the%20more%20useful%20the%20links%20will%20be.%20This%20works%20with%20all%20files%20displayed%20using%20IntraMineXSQRXs%20Viewer%20or%20Editor%2C%20but%20only%20links%20to%20files%20in%20indexed%20locations%20will%20be%20shown.%20For%20details%20see%20%3Ca%20hrefXEQRXXSQRX.%2Fgo2.htmlXSQRX%20targetXEQRX_SQR__blank_SQR_%3EXDQRXGo2.txtXDQRX%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cimg%20srcXEQRXXDQRXdata%3Aimage%2Fgif%3Bbase64%2C__img__cache__00008XDQRX%20%20%2F%3E%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20for%20all%20files.%20When%20a%20file%20is%20saved%20using%20the%20Editor%2C%20any%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3EViewer%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EViewer%3C%2Fstrong%3E%3A%20IntraMineXSQRXs%20read-only%20file%20viewer%20service%2C%20intramine_viewer.pl.%20The%20Viewer%20is%20used%20to%20show%20files%20when%20an%20ordinary%20link%20is%20clicked%20in%20Search%20page%20results%2C%20on%20the%20Files%20page%2C%20or%20any%20file%20link%20in%20a%20view.%20The%20Viewer%20puts%20in%20headings%2C%20FLASH%20links%2C%20syntax%20highlighting%20for%20source%20files%2C%20tables%20and%20lists%20etc%20for%20source%20and%20text%20files%2C%20and%20supports%20Go2%20for%20all%20files.%20Currently%20a%20table%20of%20contents%20is%20supported%20for%20.txt%2C%20Perl%2C%20Pod%2C%20C%20%2F%20CXPSRXXPSRX%2C%20Go%2C%20JavaScript%2C%20CSS%2C%20Clojure%2C%20Erlang%2C%20OCaml%2C%20PHP%2C%20Python%2C%20Ruby%2C%20TypeScript%2C%20Rust%2C%20Java%2C%20C%23%2C%20VBScript%28.vb%29%2C%20VB.NET%28.vbs%29%2C%20Haskell%2C%20Julia%2C%20Fortran%2C%20COBOL.%20For%20more%20see%20%3Ca%20hrefXEQRXXSQRX.%2Fviewer.htmlXSQRX%20targetXEQRX_SQR__blank_SQR_%3EXDQRXViewer.htmlXDQRX%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20display%20of%20the%20file%20will%20refresh%20instantly.%20To%20invoke%20the%20Editor%2C%20click%20on%20a%20XDQRXpencilXDQRX%20icon%20%3Cimg%20srcXEQRXXDQRXdata%3Aimage%2Fpng%3Bbase64%2C__img__cache__00005XDQRX%20%20%2F%3E%20next%20to%20a%20link%20in%20Search%20results%20or%20the%20Files%20page%20or%20within%20a%20Viewer%20display%2C%20or%20click%20the%20XDQRXEditXDQRX%20button%20at%20the%20top%20of%20any%20Viewer%20display%20of%20a%20file%2C%20or%20click%20on%20the%20right%20side%20of%20a%20FLASH%20link%20%28youXSQRXll%20see%20XDQRXEditXDQRX%20in%20small%20print%20when%20you%20place%20your%20cursor%20over%20the%20right%20end%29.%20In%20IntraMineXSQRXs%20Editor%20the%20edit%20link%20is%20a%20purple%20rectangle%20at%20the%20end%20of%20the%20link%2C%20like%20so%20-%20%20%3Cimg%20srcXEQRXXDQRXdata%3Aimage%2Fpng%3Bbase64%2C__img__cache__00006XDQRX%20%20%2F%3E.%20For%20more%20see%20%3Ca%20hrefXEQRXXSQRX.%2Feditor.htmlXSQRX%20targetXEQRX_SQR__blank_SQR_%3EXDQRXEditor.htmlXDQRX%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Editor</a> will work, but files can't be edited on the iPad using your preferred app. Mainly because I don't know how to do that, or if it's even possible. To configure IntraMine editing see <a href='./Configuring IntraMine.html#Editing' target='_blank'>"Configuring IntraMine.txt#Editing"</a>.</td></tr>
 <tr id='R21'><td n='21'></td><td></td></tr>
 <tr id='R22'><td n='22'></td><td class='vam'><img style='display: block;' src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA3oAAAADCAIAAABK9Oq7AAAABGdBTUEAALGPC/xhBQAAAAlwSFlz
 AAAOwgAADsIBFShKgAAAABh0RVh0U29mdHdhcmUAcGFpbnQubmV0IDQuMC45bDN+TgAAADNJREFU
@@ -2919,6 +2978,14 @@ const secondaryWrapperClass = 'popup-wrapper'; // wrapper is also called "target
 const secondaryContentClass = 'popup-content';
 const tertiaryWrapperClass = 'popup-wrapper3';
 const tertiaryContentClass = 'popup-content3';
+
+// Mouse move detection, no show if the mouse moves a lot.
+let shdefStartingX = 0;
+let shdefStartingY = 0;
+let shmaximumDeltaX = 30;
+let shmaximumDeltaY = 30;
+let shmouseHasMovedALot = false;
+let shdefinitionMouseMoveTimeout = 500; // milliseconds
 
 // Set the main IntraMine port, 81 by default.
 function setMainPort() {
@@ -3515,8 +3582,37 @@ function tipTopAndLeft(bestDirection, x, y, hintWidth, hintHeight, windowWidth, 
 }
 
 // The main event.
-async function showhint(hintContents, obj, e, tipwidth, isAnImage, shouldDecode) {
-	"use strict";
+async function showhint(hintContents, obj, e, tipwidth, isAnImage, shouldDecode, skipTimeouts=false) {
+	if (skipTimeouts)
+		{
+		shdefinitionMouseMoveTimeout = 10;
+		}
+	else
+		{
+		shdefinitionMouseMoveTimeout = 500;
+		}
+
+	// Note initial mouse position. We haven't moved much yet.
+	shdefStartingX = e.pageX;
+	shdefStartingY = e.pageY;
+	shmouseHasMovedALot = false;
+
+	// Install a temporary mousemove tracker.
+	window.addEventListener('mousemove', showhintMonitorMouseMoves);
+
+	setTimeout(function() {
+        showhintIfMouseDidNotMoveMuch(hintContents, obj, e, tipwidth, isAnImage, shouldDecode);
+		}, shdefinitionMouseMoveTimeout);
+	}
+
+async function showhintIfMouseDidNotMoveMuch(hintContents, obj, e, tipwidth, isAnImage, shouldDecode) {
+	// Remove temporary mousemove tracker.
+	window.removeEventListener('mousemove', showhintMonitorMouseMoves);
+
+	if (shmouseHasMovedALot)
+		{
+		return;
+		}
 
 	if (shouldDecode === undefined)
 		{
@@ -3547,25 +3643,19 @@ async function showhint(hintContents, obj, e, tipwidth, isAnImage, shouldDecode)
 			}
 		}
 	
-	// hintContents comes from <a onmouseover=showhint(hintContents)..., and has <table>, <div>
-	// etc elements that won't display properly as-is. So they are "de-natured" in
-	// gloss.pm#Gloss() at the end, replacing eg " with__DQUOTE_REP__and restored here
-	// by doing the opposite. See horrible.js.
-	////hintContents = horribleUnescape(hintContents);
-
 	if (shouldDecode)
 		{
 		setTimeout(function() {
 			showWithFreshPort(decodeHint(hintContents), obj, e, tipwidth, isAnImage);
-			}, 350);
+			}, 200);
 		}
 	else
 		{
 		setTimeout(function() {
 			showWithFreshPort(horribleUnescape(hintContents), obj, e, tipwidth, isAnImage);
-			}, 350);
+			}, 200);
 		}
-	}
+}
 
 function decodeHint(text) {
 	text = decodeURIComponent(text);
@@ -3573,7 +3663,33 @@ function decodeHint(text) {
 
 	text = putRealQuotes(text);
 
+	text = text.replace(/\%/g, '%25');
+
 	return(text);
+}
+
+function showhintMonitorMouseMoves(event) {
+	if (shmouseHasMovedALot)
+		{
+		return;
+		}
+	
+	let currentX = event.pageX;
+	let currentY = event.pageY;
+	let currentDeltaX = currentX - shdefStartingX;
+	if (currentDeltaX < 0)
+		{
+		currentDeltaX = -currentDeltaX;
+		}
+	let currentDeltaY = currentY - shdefStartingY;
+	if (currentDeltaY < 0)
+		{
+		currentDeltaY = -currentDeltaY;
+		}
+	if (currentDeltaX > shmaximumDeltaX || currentDeltaY > shmaximumDeltaY)
+		{
+			shmouseHasMovedALot = true;
+		}
 }
 
 // Special handling for some images: if hintContents looks like
@@ -3758,6 +3874,7 @@ function showhintAtferSettingHTML(hintContents, obj, e, tipwidth, isAnImage) {
 
 	// Horrible hack
 	hintContents = hintContents.replace(/__IMSPC__/g, "%20");
+	hintContents = hintContents.replace(/XXIMSPCXX/g, "%20");
 
 	hintParams.hintContents = hintContents;
 	hintParams.x = e.clientX;
@@ -5183,6 +5300,11 @@ function getTocWidthPixels() {
 		}
 	
 	let leftPaneWidthStr = localStorage.getItem(leftPaneWidthKey);
+	if (leftPaneWidthStr === null)
+		{
+		leftPaneWidthStr = "100.0";
+		}
+	
 	widthLeftPane = parseFloat(leftPaneWidthStr);
 	if (widthLeftPane < 50)
 		{
@@ -5293,33 +5415,51 @@ window.addEventListener("load", function() {
 // editing, and also in gloss.pm#Gloss() when applying Gloss to the
 // description.
 function horribleEscape(text) {
-	text = text.replace(/\=/g, '_EQR_');
-	text = text.replace(/\"/g, '_DQR_');
-	text = text.replace(/\'/g, '_SQR_');
-	text = text.replace(/\+/g, '_PSR_');
-	text = text.replace(/\%/g, '_PCR_');
-	text = text.replace(/\&/g, '_AMR_');
-	text = text.replace(/\\t/g, '_TR_');
-	text = text.replace(/\\/g, '_BSR_');
+	text = text.replace(/\=/g, 'XEQRX');
+	text = text.replace(/\"/g, 'XDQRX');
+	text = text.replace(/\'/g, 'XSQRX');
+	text = text.replace(/\+/g, 'XPSRX');
+	text = text.replace(/\%/g, 'XPCRX');
+	text = text.replace(/\&/g, 'XAMRX');
+	text = text.replace(/\\t/g, 'XTRX');
+	text = text.replace(/\\/g, 'XBSRX');
 
 	return(text);        
 }
 
 // Reverse of horribleEscape just above.
 function horribleUnescape(text) {
-	text = text.replace(/_EQR_/g, '=');
-	text = text.replace(/_DQR_/g, '\"');
-	text = text.replace(/_SQR_/g, '\'');
-	text = text.replace(/_PSR_/g, '+');
-	text = text.replace(/_PCR_/g, '%');
-	text = text.replace(/_AMR_/g, '&');
-	text = text.replace(/_TR_/g, '\\t');
-	text = text.replace(/_BSR_/g, '\\');
+	text = text.replace(/XEQRX/g, '=');
+	text = text.replace(/XDQRX/g, '\"');
+	text = text.replace(/XSQRX/g, '\'');
+	text = text.replace(/XPSRX/g, '+');
+	text = text.replace(/XPCRX/g, '%');
+	text = text.replace(/XAMRX/g, '&');
+	text = text.replace(/XTRX/g, '\\t');
+	text = text.replace(/XBSRX/g, '\\');
 
 	return(text);
 }
 
 function horribleUnescapeOldAndNew(text) {
+	text = text.replace(/XXEQUALSIGN_REPXX/g, '=');
+	text = text.replace(/XXDQUOTE_REPXX/g, '\"');
+	text = text.replace(/XXONEQUOTE_REPXX/g, '\'');
+	text = text.replace(/XXPLUSSIGN_REPXX/g, '+');
+	text = text.replace(/XXPERCENTSIGN_REPXX/g, '%');
+	text = text.replace(/XXAMPERSANDSIGN_REPXX/g, '&');
+	text = text.replace(/XXTABERINOXX/g, '\\t');
+	text = text.replace(/XXBSINOXX/g, '\\');
+
+	text = text.replace(/XEQRX/g, '=');
+	text = text.replace(/XDQRX/g, '\"');
+	text = text.replace(/XSQRX/g, '\'');
+	text = text.replace(/XPSRX/g, '+');
+	text = text.replace(/XPCRX/g, '%');
+	text = text.replace(/XAMRX/g, '&');
+	text = text.replace(/XTRX/g, '\\t');
+	text = text.replace(/XBSRX/g, '\\');
+	
 	text = text.replace(/__EQUALSIGN_REP__/g, '=');
 	text = text.replace(/__DQUOTE_REP__/g, '\"');
 	text = text.replace(/__ONEQUOTE_REP__/g, '\'');
@@ -5346,7 +5486,6 @@ function putRealQuotes(text) {
 
 	return(text);
 }
-
 </script>
 <script type="text/javascript">
 // viewerStart.js: used for non-CodeMirror views in intramine_viewer.pl.
@@ -6121,7 +6260,7 @@ function positionViewItems() {
 
 function finishStartup(reloading = false) {
 
-	if (thePath.match(/\.(txt|log|bat)$/))
+	if (thePath.match(/\.(txt|log|bat|pod)$/))
 		{
 		// use lolight highlighting, and process footnote popup math
 		putInLolightElements();
@@ -6186,10 +6325,10 @@ async function reloadNonCM(shortServerName, port, useEditorCache) {
 					{
 					if (typeof MathJax.typesetPromise !== 'undefined')
 						{
-						MathJax.typesetPromise([contentDiv]).then(() => {
-							;//console.log('Typesetting complete');
-						}).catch((err) => console.log(err.message));
-	
+						MathJax.startup.promise.then(() => {
+							return MathJax.typesetPromise([contentDiv]);
+						});
+						
 						setTimeout(doPopupMath, 100);
 						}
 					}
@@ -6285,7 +6424,7 @@ function finishReload() {
 
 	addToggleScrollListener();
 
-	reloadDiffs(diffScrollMarkerClass);
+	delayedReloadDiffs(diffScrollMarkerClass);
 
 	forgetLinesSeen();
 	addScrollListenerAndSetMarkdown();
@@ -6313,11 +6452,11 @@ function putInLolightElements() {
 		putInLolightPreAndClassForFootnoteRefs(el);
 	});
 
-	document.querySelectorAll('tr._FOOTNOTE_ td').forEach((el) => {
+	document.querySelectorAll('tr.XFOOTNOTEX td').forEach((el) => {
 		putInLolightPreAndClassForFootnoteRefsSTARTEND(el);
 	});
 
-	document.querySelectorAll('tr._FOOTNOTE_ td').forEach((el) => {
+	document.querySelectorAll('tr.XFOOTNOTEX td').forEach((el) => {
 		putInLolightPreAndClassForFootnoteRefs(el);
 	});
 
@@ -6337,7 +6476,7 @@ function putInLolightElements() {
 function putInLolightPreAndClass(el) {
 	let text = el.innerHTML;
 
-	let codeMarkerPosition = text.indexOf('X_STARTCB_X');
+	let codeMarkerPosition = text.indexOf('XSTARTCB');
 	if (codeMarkerPosition >= 0)
 		{
 		// FL = First/Last line of a code block. These are
@@ -6347,7 +6486,7 @@ function putInLolightPreAndClass(el) {
 		// them up when the document is ready.
 
 		let it = el.textContent;
-		if (it.indexOf('XX_STARTCB_XFL_X') == 0)
+		if (it.indexOf('XSTARTCB_FLX') == 0)
 			{
 			el.innerHTML = '';
 
@@ -6356,16 +6495,16 @@ function putInLolightPreAndClass(el) {
 
 			el.parentNode.firstElementChild.removeAttribute("n");
 			}
-		else if (it.indexOf('X_STARTCB_X') == 0)
+		else if (it.indexOf('XSTARTCBX') == 0)
 			{
 			//text = text.substring(9);
-			text = text.replace("X_STARTCB_X", "");
-			if (it.indexOf('X_STARTCB_XENDCODE') == 0)
+			text = text.replace("XSTARTCBX", "");
+			if (it.indexOf('_STARTCB_ENDCODE') == 0)
 				{
 				text = text.replace("ENDCODE", "");
 				}
 
-			text = text.replace("X_ENDCB_X", "");
+			text = text.replace("XENDCBX", "");
 			
 			el.innerHTML = '<pre class="lolight">' + text + '</pre>';
 			el.style.backgroundColor = "#f3f3f3";
@@ -6377,9 +6516,9 @@ function putInLolightPreAndClass(el) {
 function putInLolightPreAndClassForFootnoteRefsSIMPLE(el) {
 	let text = el.innerHTML;
 
-	text = text.replaceAll("XX_STARTCB_XFL_X", "");
-	text = text.replaceAll("X_STARTCB_X", "<pre class=&quot;lolight&quot; style=&quot;color: DarkRed; background-color: #f3f3f3;&quot;>");
-	text = text.replaceAll("X_ENDCB_X", "</pre>");
+	text = text.replaceAll("XSTARTCB_FLX", "");
+	text = text.replaceAll("XSTARTCBX", "<pre class=&quot;lolight&quot; style=&quot;color: DarkRed; background-color: #f3f3f3;&quot;>");
+	text = text.replaceAll("XENDCBX", "</pre>");
 	el.innerHTML = text;
 }
 
@@ -6398,12 +6537,12 @@ function putInLolightPreAndClassForFootnoteRefsSTARTEND(el) {
 	
 	let text = el.innerHTML;
 
-	text = text.replaceAll("XX_STARTCB_XFL_X", "");
+	text = text.replaceAll("XSTARTCB_FLX", "");
 
 	el.innerHTML = text;	
 }
 
-// repeatedly extract X_STARTCB_X...X_ENDCB_X chunks,
+// repeatedly extract XSTARTCBX...XENDCBX chunks,
 // "decode",
 // tokenize with lolight.tok(), get the innerHTML,
 // "encode",
@@ -6425,15 +6564,15 @@ function putInLolightPreAndClassForFootnoteRefs(el) {
 	let text = el.innerHTML;
 
 	// Fancy approach: decodeURIComponent, apply lolight, encodeURIComponent
-	text = text.replace(/X_STARTCB_X(.*?)X_ENDCB_X/g, (match) => {return lolightit(match)});
+	text = text.replace(/XSTARTCBX(.*?)XENDCBX/g, (match) => {return lolightit(match)});
 
 	el.innerHTML = text;
 }
 
 // Man, this one was fun.
 function lolightit(text) {
-	text = text.replace("X_STARTCB_X", "");
-	text = text.replace("X_ENDCB_X", "");
+	text = text.replace("XSTARTCBX", "");
+	text = text.replace("XENDCBX", "");
 	
 	text = decodeURIComponent(text);
 	text = horribleUnescape(text);
@@ -6496,6 +6635,8 @@ function doPopupMath() {
 						putInMathForPopups(el);
 					});
 				}
+
+			putGutterDiffMarksForMathJax();
 			}
 		}
 }
@@ -6518,15 +6659,15 @@ function putInMathForPopups(el) {
 	// Now MathJax.
 	if (typeof MathJax !== 'undefined')
 		{
-		text = text.replace(/_START_MATH_(.*?)_END_MATH_/g, (match) => {return mathit(match)});
+		text = text.replace(/XSTART_MATHX(.*?)XEND_MATHX/g, (match) => {return mathit(match)});
 		}
 	
 	el.innerHTML = text;
 }
 
 function mathit(text) {
-	text = text.replace("_START_MATH_", "");
-	text = text.replace("_END_MATH_", "");
+	text = text.replace("XSTART_MATHX", "");
+	text = text.replace("XEND_MATHX", "");
 	text = decodeURIComponent(text);
 	if (typeof text !== 'undefined' && text !== null)
 		{
@@ -6542,7 +6683,15 @@ function mathit(text) {
 	return(text);
 }
 
-
+function putGutterDiffMarksForMathJax() {
+	return;
+	document.querySelectorAll('.mathJaxWrapper').forEach((el) => {
+		//console.log("mathJaxWrapper");
+		let first = el.getAttribute('data-first-line');
+		let last = el.getAttribute('data-last-line');
+		console.log("F,L: |" + first + "|, |" + last + "|");
+	});
+}
 
 function doFootnoteMermaidDiagrams() {
 	if (thePath.match(/\.(txt|log|bat)$/))
@@ -6560,9 +6709,9 @@ async function putInMermaidForPopups() {
 			.replace(/&gt;/g, ">")
 			.replace(/&lt;/g, "<");
 
-		if (text.indexOf('__START_MERMAID__') >= 0)
+		if (text.indexOf('XXSTART_MERMAIDXX') >= 0)
 			{
-			const matches = [...text.matchAll(/__START_MERMAID__(.*?)__END_MERMAID__/gs)];
+			const matches = [...text.matchAll(/XXSTART_MERMAIDXX(.*?)XXEND_MERMAIDXX/gs)];
 			for (const match of matches)
 				{
 				const fullMatchText = match[0];
@@ -6589,9 +6738,9 @@ async function putInMermaidForFootnoteBodies(el) {
 	let text = el.innerHTML;
 
 
-	if (text.indexOf('__START_MERMAID__') >= 0) {
+	if (text.indexOf('XXSTART_MERMAIDXX') >= 0) {
 		// 1. Convert matchAll into a true array
-		const matches = [...text.matchAll(/__START_MERMAID__(.*?)__END_MERMAID__/gs)];
+		const matches = [...text.matchAll(/XXSTART_MERMAIDXX(.*?)XXEND_MERMAIDXX/gs)];
 		
 		for (const match of matches) {
 			// FIX: Extract index 0 to get the actual text string, not the match array object!
@@ -6609,8 +6758,8 @@ async function putInMermaidForFootnoteBodies(el) {
 }
 
 async function mermaidit(text) {
-	text = text.replace("__START_MERMAID__", "");
-	text = text.replace("__END_MERMAID__", "");
+	text = text.replace("XXSTART_MERMAIDXX", "");
+	text = text.replace("XXEND_MERMAIDXX", "");
 	text = decodeURIComponent(text);
 	if (typeof text !== 'undefined' && text !== null)
 		{
@@ -6633,8 +6782,8 @@ async function mermaidit(text) {
 }
 
 async function mermaiditForFootnoteBodies(text) {
-	text = text.replace("__START_MERMAID__", "");
-	text = text.replace("__END_MERMAID__", "");
+	text = text.replace("XXSTART_MERMAIDXX", "");
+	text = text.replace("XXEND_MERMAIDXX", "");
 	text = decodeURIComponent(text);
 	if (typeof text !== 'undefined' && text !== null)
 		{
@@ -7183,7 +7332,7 @@ function markHitsInScrollbar(textClassName, scrollHitClassName) {
 		}
 }
 
-function markDiffsInScrollbar(scrollHitClassName) {
+function delayedMarkDiffsInScrollbar(scrollHitClassName) {	
 	// Remove any current scroll markers (for when we are reloading).
 	removeElementsByClass(scrollHitClassName);
 
@@ -7251,7 +7400,7 @@ function markDiffsInScrollbar(scrollHitClassName) {
 	for (let i = 0; i < numDiffArrayEntries; ++i)
 		{
 		let lineTypeNum = textDiffChangedLines[i];
-		if (lineTypeNum === '0')
+		if (lineTypeNum === '0' || lineTypeNum === '')
 			{
 			continue;
 			}
@@ -7263,10 +7412,14 @@ function markDiffsInScrollbar(scrollHitClassName) {
 			continue;
 			}
 		
-		let rowElem = document.getElementById("R" + lineNum);
-		if (rowElem !== null)
+		let elem = document.getElementById("R" + lineNum);
+		if (elem === null)
 			{
-			let elementBoundRect = rowElem.getBoundingClientRect();
+			elem = getNonBodyElementForLineNum(lineNum);
+			}
+		if (elem !== null)
+			{
+			let elementBoundRect = elem.getBoundingClientRect();
 			let textHitY = elementBoundRect.top;
 			let positionInDoc = mainScrollY + textHitY - yTop;
 			let positionRatio = positionInDoc / mainScrolllHeight;
@@ -7283,9 +7436,77 @@ function markDiffsInScrollbar(scrollHitClassName) {
 	maintainShowHideDiffs();
 }
 
+// Delayed, to allow MathJax and Mermaid to finish rendering.
+function markDiffsInScrollbar(scrollHitClassName) {
+	setTimeout(function() {
+		delayedMarkDiffsInScrollbar(scrollHitClassName);
+		}, 3000);
+}
+
+// For raw HTML chunks and footnote bodies, retrieve elements based on having
+// custom data-first-line and data-last-line attributes.
+// Check if lineNum is in that range, return found element or null.
+function getNonBodyElementForLineNum(lineNum) {
+	let elements = document.querySelectorAll('[data-first-line]');
+	if (elements.length > 0)
+		{
+		for (let element of elements)
+			{
+			let first = element.getAttribute('data-first-line');
+			let last = element.getAttribute('data-last-line');
+			if (first !== null && last !== null)
+				{
+				first = parseInt(first, 10);
+				last = parseInt(last, 10);
+				if (lineNum >= first && lineNum <= last)
+					{
+					return(element);
+					}
+				}
+			}
+		}
+	
+	return(null);
+}
+
+async function delayedReloadDiffs(scrollHitClassName) {
+	setTimeout(function() {
+		reloadDiffs(scrollHitClassName);
+		}, 500);
+}
+
 async function reloadDiffs(scrollHitClassName) {
 	let theAction = 'http://' + mainIP + ':' + ourServerPort + '/?req=reloadDiffs' + '&FULLPATH=' + encodeURIComponent(thePath);
 
+	document.querySelectorAll('.diffRowGutterMarker').forEach(el => {
+		let nAttr = el.getAttribute('n');
+		if (nAttr !== null)
+			{
+			let strippedN = nAttr.split(" ")[0];
+			el.setAttribute('n', strippedN);
+			}
+		el.removeEventListener('click', diffMarkerClicked);
+		el.removeEventListener('mouseover', overDiffMarker);
+		el.removeEventListener('mouseout', outOfDiffMarker);
+		el.classList.remove('diffRowGutterMarker');
+	  });
+
+
+	document.querySelectorAll('.diffGutterMarker').forEach(el => {
+		el.classList.remove('diffGutterMarker');
+	  });
+	document.querySelectorAll('.diffGutterMarkerForFootnotes').forEach(el => {
+		el.classList.remove('diffGutterMarkerForFootnotes');
+	  });
+	  document.querySelectorAll('.diffGutterMarkerMathJax').forEach(el => {
+		el.classList.remove('diffGutterMarkerMathJax');
+	  });
+
+	if (typeof textDiffChangedLines === 'undefined')
+		{
+		console.log("textDiffChangedLines is undefined!");
+		return;
+		}
 	textDiffChangedLines.length = 0;
 
 	try {
@@ -7336,6 +7557,7 @@ async function reloadDiffs(scrollHitClassName) {
 								firstTD.addEventListener("click", diffMarkerClicked);
 								firstTD.addEventListener("mouseover", overDiffMarker);
 								firstTD.addEventListener("mouseout", outOfDiffMarker);
+								firstTD.classList.add("diffRowGutterMarker");
 								}
 							else if (type === 'D')
 								{
@@ -7343,6 +7565,7 @@ async function reloadDiffs(scrollHitClassName) {
 								firstTD.addEventListener("click", diffMarkerClicked);
 								firstTD.addEventListener("mouseover", overDiffMarker);
 								firstTD.addEventListener("mouseout", outOfDiffMarker);
+								firstTD.classList.add("diffRowGutterMarker");
 								}
 							}
 
@@ -7350,7 +7573,44 @@ async function reloadDiffs(scrollHitClassName) {
 						}
 					}
 
-				markDiffsInScrollbar(scrollHitClassName);
+				// Now look for raw HTML and footnote changes.
+				let elements = document.querySelectorAll('[data-first-line]');
+				if (elements.length > 0)
+					{
+					elements.forEach((element) => 
+						{
+						let first = element.getAttribute('data-first-line');
+						let last = element.getAttribute('data-last-line');
+						if (first !== null && last !== null)
+							{
+							first = parseInt(first, 10);
+							last = parseInt(last, 10);
+							for (let i = 0; i < diffsLen; ++i)
+								{
+								let type = diffs[i].substring(0, 1);
+								let lineNum = diffs[i].substring(1);
+								let lnum = parseInt(lineNum, 10);
+								if (lnum >= first && lnum <= last)
+									{
+									let gutterClass = 'diffGutterMarkerForFootnotes';
+									if (hasClass(element, 'rawHTML'))
+										{
+										gutterClass = 'diffGutterMarker';
+										}
+									else if (hasClass(element, 'mathJaxWrapper'))
+										{
+										gutterClass = 'diffGutterMarkerMathJax';
+										}
+									element.classList.add(gutterClass);
+									element.addEventListener("click", nonBodyMarkerClicked);
+									element.addEventListener("mouseover", overNonBodyMarker);
+									element.addEventListener("mouseout", outOfNonBodyMarker);
+									textDiffChangedLines.push(diffs[i]);
+									}
+								}
+							}
+						});
+					}
 				}
 			}
 		else
@@ -7925,7 +8185,6 @@ if (((typeof usingMathJax !== 'undefined') && usingMathJax) || ((typeof usingMer
 	{
 	ready(checkAndRunMathJaxAndMermaidForPopups);
 	}
-
 </script>
 <script type="text/javascript">
 /**

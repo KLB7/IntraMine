@@ -163,7 +163,7 @@ flowchart LR
  
 !<div class="mermaid">
 flowchart TD
-    A[Start] --> B{Decision}
+    A[Start] --> B{DecCCCision}
     B -->|Yes| C[Do it]
     B -->|No| D[Skip]
     C --> E[Done]

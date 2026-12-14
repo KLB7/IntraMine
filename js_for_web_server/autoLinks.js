@@ -565,6 +565,7 @@ function overNonBodyMarker(event) {
 		{
 		let el = event.target;
 		el.style.backgroundColor = '#E0E0FF';
+		el.style.borderLeftColor = '#E0E0FF';
 		}
 }
 
@@ -573,6 +574,7 @@ function outOfNonBodyMarker(event) {
 		{
 		let el = event.target;
 		el.style.backgroundColor = '#F7F7F7';
+		el.style.borderLeftColor = '#F7F7F7';
 		}
 }
 

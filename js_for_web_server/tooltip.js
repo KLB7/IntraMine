@@ -44,6 +44,14 @@ const secondaryContentClass = 'popup-content';
 const tertiaryWrapperClass = 'popup-wrapper3';
 const tertiaryContentClass = 'popup-content3';
 
+// Mouse move detection, no show if the mouse moves a lot.
+let shdefStartingX = 0;
+let shdefStartingY = 0;
+let shmaximumDeltaX = 30;
+let shmaximumDeltaY = 30;
+let shmouseHasMovedALot = false;
+let shdefinitionMouseMoveTimeout = 500; // milliseconds
+
 // Set the main IntraMine port, 81 by default.
 function setMainPort() {
 	shMainPort = (typeof theMainPort !== 'undefined') ? theMainPort: 0;
@@ -639,8 +647,37 @@ function tipTopAndLeft(bestDirection, x, y, hintWidth, hintHeight, windowWidth, 
 }
 
 // The main event.
-async function showhint(hintContents, obj, e, tipwidth, isAnImage, shouldDecode) {
-	"use strict";
+async function showhint(hintContents, obj, e, tipwidth, isAnImage, shouldDecode, skipTimeouts=false) {
+	if (skipTimeouts)
+		{
+		shdefinitionMouseMoveTimeout = 10;
+		}
+	else
+		{
+		shdefinitionMouseMoveTimeout = 500;
+		}
+
+	// Note initial mouse position. We haven't moved much yet.
+	shdefStartingX = e.pageX;
+	shdefStartingY = e.pageY;
+	shmouseHasMovedALot = false;
+
+	// Install a temporary mousemove tracker.
+	window.addEventListener('mousemove', showhintMonitorMouseMoves);
+
+	setTimeout(function() {
+        showhintIfMouseDidNotMoveMuch(hintContents, obj, e, tipwidth, isAnImage, shouldDecode);
+		}, shdefinitionMouseMoveTimeout);
+	}
+
+async function showhintIfMouseDidNotMoveMuch(hintContents, obj, e, tipwidth, isAnImage, shouldDecode) {
+	// Remove temporary mousemove tracker.
+	window.removeEventListener('mousemove', showhintMonitorMouseMoves);
+
+	if (shmouseHasMovedALot)
+		{
+		return;
+		}
 
 	if (shouldDecode === undefined)
 		{
@@ -671,25 +708,19 @@ async function showhint(hintContents, obj, e, tipwidth, isAnImage, shouldDecode)
 			}
 		}
 	
-	// hintContents comes from <a onmouseover=showhint(hintContents)..., and has <table>, <div>
-	// etc elements that won't display properly as-is. So they are "de-natured" in
-	// gloss.pm#Gloss() at the end, replacing eg " with__DQUOTE_REP__and restored here
-	// by doing the opposite. See horrible.js.
-	////hintContents = horribleUnescape(hintContents);
-
 	if (shouldDecode)
 		{
 		setTimeout(function() {
 			showWithFreshPort(decodeHint(hintContents), obj, e, tipwidth, isAnImage);
-			}, 350);
+			}, 200);
 		}
 	else
 		{
 		setTimeout(function() {
 			showWithFreshPort(horribleUnescape(hintContents), obj, e, tipwidth, isAnImage);
-			}, 350);
+			}, 200);
 		}
-	}
+}
 
 function decodeHint(text) {
 	text = decodeURIComponent(text);
@@ -700,6 +731,30 @@ function decodeHint(text) {
 	text = text.replace(/\%/g, '%25');
 
 	return(text);
+}
+
+function showhintMonitorMouseMoves(event) {
+	if (shmouseHasMovedALot)
+		{
+		return;
+		}
+	
+	let currentX = event.pageX;
+	let currentY = event.pageY;
+	let currentDeltaX = currentX - shdefStartingX;
+	if (currentDeltaX < 0)
+		{
+		currentDeltaX = -currentDeltaX;
+		}
+	let currentDeltaY = currentY - shdefStartingY;
+	if (currentDeltaY < 0)
+		{
+		currentDeltaY = -currentDeltaY;
+		}
+	if (currentDeltaX > shmaximumDeltaX || currentDeltaY > shmaximumDeltaY)
+		{
+			shmouseHasMovedALot = true;
+		}
 }
 
 // Special handling for some images: if hintContents looks like

@@ -9,7 +9,7 @@ let defStartingY = 0;
 let maximumDeltaX = 30;
 let maximumDeltaY = 30;
 let mouseHasMovedALot = false;
-let definitionMouseMoveTimeout = 750; // milliseconds
+let definitionMouseMoveTimeout = 500; // milliseconds
 let waitCursorDivName = 'scrollAdjustedHeight';
 let waitClassName = 'cursorWait';
 
@@ -115,7 +115,7 @@ async function showDefinitionHintWithPort(term, event, linkerPort) {
 					let hintContent = text;
 
 					// Show the definition links via tooltip.js#showhint().
-					showhint(hintContent, event.target, event, '500px', false); 
+					showhint(hintContent, event.target, event, '500px', false, true); 
 					}
 				}
 			else

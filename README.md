@@ -1,12 +1,12 @@
 # IntraMine
 
-*Fast search, easy linking, Go2, and glossary popups for your Windows source and text files.*
+*Create in-house documentation that's easier to write and understand.*
 
 ## In the flow
 
-You already know how to write in-house documentation. Perhaps you take the Microsoft approach to organizing, and invite your readers down the dark dimensions of an endless hierarchy. Or perhaps it's one gigantic hundred-page document. But however you organize, it's difficult to put the relevant definitions and explanations in view when they're needed, not without repetition, or footnotes, or links that take your readers out of the flow.
+However you organize your in-house documentation, it's difficult to put the relevant definitions and explanations in view when they're needed, not without repetition, or footnotes, or links that take your readers out of the flow.
 
-Here's a better way: write a glossary. Then all the "technical" terms and expressions will acquire a subtle dotted underline, and pausing the mouse over one pops up a rich explanation. No leaving the flow, and no writer's block from wanting to avoid duplication or distraction. That's what IntraMine's glossary popups offer. The popups also have popups by the way, letting you handle technical terms defined in terms of other technical terms by putting all the relevant definitions in your glossary file.
+Here's a better way: write a glossary file with all the definitions. Then all the "technical" terms and expressions will acquire a subtle dotted underline everywhere, and pausing the mouse over one pops up a rich explanation. No leaving the flow, and no writer's block from wanting to avoid duplication or distraction. That's what IntraMine's glossary popups offer. The popups also have popups by the way, letting you handle technical terms defined in terms of other technical terms by putting all the relevant definitions just once in your glossary file.
 
 As an example (without meaning to pick on a fine piece of work), the [GitHub Flavored Markdown Spec](https://github.github.com/gfm/) mentions the term "paragraph" fifty times before defining it. A glossary popup could prevent puzzlement there.
 
@@ -16,6 +16,11 @@ For more, see [**glossary popups**](https://htmlpreview.github.io/?https://githu
 _Here's an example showing a primary and secondary poup_
 ![Popups](https://github.com/KLB7/IntraMine/blob/master/Documentation/images/popups.gif)
 
+## Transition gently
+
+IntraMine is a suite of intranet services, primarily an Editor for creating Gloss-formatted text documents and a Viewer that shows them after rendering to HTML. You write in .txt files using Gloss, IntraMine's Markdown variant that's adapted for intranet use. View the rendered HTML either in IntraMine's Viewer or anywhere at all after converting to standalone HTML with the Glosser service. Gloss has [**strong support for GitHub Flavored markdown**](https://htmlpreview.github.io/?https://github.com/KLB7/IntraMine/blob/master/Documentation/GFM%20support%20in%20Gloss.html), so the basics will be familiar if you've been using any flavor of Markdown.
+
+Try it: save one of your .md files as .txt and open it with IntraMine (find it under the Files tab). Odds are it will be quite usable, and you can begin adding Gloss enhancements such as glossary popups and FLASH links.
 
 ## Overview
 

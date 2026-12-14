@@ -920,9 +920,59 @@ a.embedded_image {
 	font: normal 10pt Consolas, Lucida Console, Lucida Sans Unicode, Lucida Grande, monospace;
 }
 
+.mathJaxWrapper {
+	position: relative;
+	border-left: 120px solid #F7F7F7;
+}
+
+.diffGutterMarkerMathJax::before {
+	content: "";
+	 position: absolute;
+	 left: -80px;
+	 top: 4px;
+	 width: 2px;
+	 height: 12px;
+	 background-color: #007bff;
+	 /*border-radius: 50%;  Makes a small circle */
+	 opacity: 0.5;
+}
+
+/*Git diff marker for raw HTML. */
+.diffGutterMarker::before {
+	content: "";
+	 position: absolute;
+	 left: 40px;
+	 top: 4px;
+	 width: 2px;
+	 height: 12px;
+	 background-color: #007bff;
+	 /*border-radius: 50%;  Makes a small circle */
+	 opacity: 0.5;
+ }
+
+ /*Git diff marker for footnote bodies. */
+ .diffGutterMarkerForFootnotes::before {
+	content: "";
+	 position: absolute;
+	 left: 1px;
+	 top: 4px;
+	 width: 2px;
+	 height: 12px;
+	 background-color: #007bff;
+	 /*border-radius: 50%;  Makes a small circle */
+	 opacity: 0.5;
+
+ }
+ 
 .gloss_div {
 	margin-bottom: 6px;
 }
+
+/* For footnotes with git diff markers (which are absolute). */
+.gloss_div {
+	position: relative;
+}
+
 
 /* footnote tables proper: */
 
@@ -935,7 +985,7 @@ a.embedded_image {
 	padding-left: 26px !important;
 }
 
-.gloss_div table:not(:first-child) tbody tr:first-child._FOOTNOTE_ {
+.gloss_div table:not(:first-child) tbody tr:first-child.XFOOTNOTEX {
 	padding-left: 4px !important;
 }
 
@@ -1040,6 +1090,10 @@ a.embedded_image {
 	padding: 0;
 	z-index:1000;
 	pointer-events: none;
+}
+
+.diffRowGutterMarker {
+	background-color: white;
 }
 
 .initial-hits-highlight {
@@ -1206,7 +1260,12 @@ code {
 	padding-left: 60px;
 }
 
-/* Footnoe inline HTML, less indent because there are no line numbers. */
+/* For git diff marker display for raw HTML. */
+.rawHTML {
+	position: relative;
+}
+
+/* Footnote inline HTML, less indent because there are no line numbers. */
 .gloss_div .rawHTML {
 	padding-left: 26px;
 }
@@ -1223,7 +1282,7 @@ p {
 }
 
 /*  Horizontal rule */
-tr._FOOTNOTE_ td .divhr {
+tr.XFOOTNOTEX td .divhr {
 	/*border-top: 1px solid #ccc; */
 	border: none;
 	margin: 0;
@@ -1232,7 +1291,7 @@ tr._FOOTNOTE_ td .divhr {
 	/*width: 600px;*/
 }
 
-tr._FOOTNOTE_ td .divhrThick {
+tr.XFOOTNOTEX td .divhrThick {
 	/*border-top: 2px solid #ccc; */
 	border: none;
 	margin: 0;
@@ -1280,7 +1339,7 @@ hr {
 
 /* Block quotes */
 /*
-.gloss_div table:not(:first-child) tbody tr:first-child.FOOTNOTE_, .gloss_div table:not(:first-child) tbody tr:first-child._FOOTNOTE_, .gloss_div table tbody tr:not(first-child)._FOOTNOTE_ {
+.gloss_div table:not(:first-child) tbody tr:first-child.FOOTNOTE_, .gloss_div table:not(:first-child) tbody tr:first-child.XFOOTNOTEX, .gloss_div table tbody tr:not(first-child).XFOOTNOTEX {
 	padding: 6px 0 0 4px !important;
 }
 
@@ -1290,7 +1349,7 @@ hr {
 }
 */
 
-table.imt tbody tr._FOOTNOTE_ {
+table.imt tbody tr.XFOOTNOTEX {
 	padding-left: 4px !important;
 }
 
@@ -1361,37 +1420,37 @@ table.imt tbody tr._FOOTNOTE_ {
 }
 
 /* Blockquoted ordinary footnote rows. */
-.bq_fn_div table.imt tr._FOOTNOTE_, .bq_icb table.imt tr._FOOTNOTE_ {
+.bq_fn_div table.imt tr.XFOOTNOTEX, .bq_icb table.imt tr.XFOOTNOTEX {
 	padding-top: 0;
 	margin: 0;
 	border-top: 6px solid #F2F8F2;
 }
 
-.bq1_fn_div table.imt tr._FOOTNOTE_, .bq1_icb table.imt tr._FOOTNOTE_ {
+.bq1_fn_div table.imt tr.XFOOTNOTEX, .bq1_icb table.imt tr.XFOOTNOTEX {
 	padding-top: 0;
 	margin: 0;
 	border-top: 6px solid #F2F8F2;
 }
 
-.bq2_fn_div table.imt tr._FOOTNOTE_, .bq2_icb table.imt tr._FOOTNOTE_ {
+.bq2_fn_div table.imt tr.XFOOTNOTEX, .bq2_icb table.imt tr.XFOOTNOTEX {
 	padding-top: 0;
 	margin: 0;
 	border-top: 6px solid #F2F8F2;
 }
 
-.bq3_fn_div table.imt tr._FOOTNOTE_, .bq3_icb table.imt tr._FOOTNOTE_ {
+.bq3_fn_div table.imt tr.XFOOTNOTEX, .bq3_icb table.imt tr.XFOOTNOTEX {
 	padding-top: 0;
 	margin: 0;
 	border-top: 6px solid #F2F8F2;
 }
 
-.bq4_fn_div table.imt tr._FOOTNOTE_, .bq4_icb table.imt tr._FOOTNOTE_ {
+.bq4_fn_div table.imt tr.XFOOTNOTEX, .bq4_icb table.imt tr.XFOOTNOTEX {
 	padding-top: 0;
 	margin: 0;
 	border-top: 6px solid #F2F8F2;
 }
 
-.bq5_fn_div table.imt tr._FOOTNOTE_, .bq5_icb table.imt tr._FOOTNOTE_ {
+.bq5_fn_div table.imt tr.XFOOTNOTEX, .bq5_icb table.imt tr.XFOOTNOTEX {
 	padding-top: 0;
 	margin: 0;
 	border-top: 6px solid #F2F8F2;
@@ -1402,12 +1461,12 @@ table.imt tbody tr._FOOTNOTE_ {
 	padding-bottom: 2px !important;
 }
 
-table.imt tr._FOOTNOTE_ td h1, table.imt tr._FOOTNOTE_ td h2, table.imt tr._FOOTNOTE_ td h3, table.imt tr._FOOTNOTE_ td h4 {
+table.imt tr.XFOOTNOTEX td h1, table.imt tr.XFOOTNOTEX td h2, table.imt tr.XFOOTNOTEX td h3, table.imt tr.XFOOTNOTEX td h4 {
 	background-color: #F2F8F2;      /* Light green */
 }
 
 
-tr._FOOTNOTE_ td {
+tr.XFOOTNOTEX td {
 	padding-left: 4px !important;
 	padding-right: 4px !important;
 }
@@ -1424,37 +1483,37 @@ tr._FOOTNOTE_ td {
 	padding-right: 4px !important;
 }
 
-tr._FOOTNOTE_ td.bq_fn, table.imt tr td.bq_fn, .gloss_div table :nth-child(1) td.bq_fn p {
+tr.XFOOTNOTEX td.bq_fn, table.imt tr td.bq_fn, .gloss_div table :nth-child(1) td.bq_fn p {
 	background-color: #F2F8F2 !important;      /* Light green */
 	/*padding-left: 40px;
 	border-left: 1px solid #bbb;*/
 }
 
-tr._FOOTNOTE_ td.bq1_fn, table.imt tr td.bq1_fn, .gloss_div table :nth-child(1) td.bq1_fn p {
+tr.XFOOTNOTEX td.bq1_fn, table.imt tr td.bq1_fn, .gloss_div table :nth-child(1) td.bq1_fn p {
 	background-color: #F2F8F2 !important;      /* Light green */
 	/*padding-left: 60px;
 	border-left: 1px solid #bbb;*/
 }
 
-tr._FOOTNOTE_ td.bq2_fn, table.imt tr td.bq2_fn, .gloss_div table :nth-child(1) td.bq2_fn p {
+tr.XFOOTNOTEX td.bq2_fn, table.imt tr td.bq2_fn, .gloss_div table :nth-child(1) td.bq2_fn p {
 	background-color: #F2F8F2 !important;      /* Light green */
 	/*padding-left: 80px;
 	border-left: 1px solid #bbb;*/
 }
 
-tr._FOOTNOTE_ td.bq3_fn, table.imt tr td.bq3_fn, .gloss_div table :nth-child(1) td.bq3_fn p {
+tr.XFOOTNOTEX td.bq3_fn, table.imt tr td.bq3_fn, .gloss_div table :nth-child(1) td.bq3_fn p {
 	background-color: #F2F8F2 !important;      /* Light green */
 	/*padding-left: 100px;
 	border-left: 1px solid #bbb;*/
 }
 
-tr._FOOTNOTE_ td.bq4_fn, table.imt tr td.bq4_fn, .gloss_div table :nth-child(1) td.bq4_fn p {
+tr.XFOOTNOTEX td.bq4_fn, table.imt tr td.bq4_fn, .gloss_div table :nth-child(1) td.bq4_fn p {
 	background-color: #F2F8F2 !important;      /* Light green */
 	/*padding-left: 120px;
 	border-left: 1px solid #bbb;*/
 }
 
-tr._FOOTNOTE_ td.bq5_fn, table.imt tr td.bq5_fn, .gloss_div table :nth-child(1) td.bq5_fn p {
+tr.XFOOTNOTEX td.bq5_fn, table.imt tr td.bq5_fn, .gloss_div table :nth-child(1) td.bq5_fn p {
 	background-color: #F2F8F2 !important;      /* Light green */
 	/*padding-left: 140px;
 	border-left: 1px solid #bbb;*/
@@ -1469,7 +1528,7 @@ tr._FOOTNOTE_ td.bq5_fn, table.imt tr td.bq5_fn, .gloss_div table :nth-child(1) 
 	border-left: 1px solid #bbb;
 }
 
-tr._FOOTNOTE_ td::before {
+tr.XFOOTNOTEX td::before {
     content: none !important;
 }
 
@@ -1741,11 +1800,11 @@ table.bordered.imt tr th:first-child {
 	padding-left: 4px;
 }
 
-.INDENTED_TABLE_PLACEHOLDER table.bordered tr._FOOTNOTE_, .INDENTED_TABLE_PLACEHOLDER table.bordered tr._FOOTNOTE_ :nth-child(1) {
+.INDENTED_TABLE_PLACEHOLDER table.bordered tr.XFOOTNOTEX, .INDENTED_TABLE_PLACEHOLDER table.bordered tr.XFOOTNOTEX :nth-child(1) {
 	background-color: #F2F8F2 !important;      /* Light green */
 }
 
-.INDENTED_TABLE_PLACEHOLDER table.bordered tr._FOOTNOTE_ th:first-child {
+.INDENTED_TABLE_PLACEHOLDER table.bordered tr.XFOOTNOTEX th:first-child {
 	background-color: #dce9f9 !important;
 }
 
@@ -2704,9 +2763,9 @@ span.ll-com { /* comments */
 <li class='h2' im-text-ln='23'><a href='#file-consolidation'>File consolidation</a></li>
 <li class='h3' im-text-ln='27'><a href='#configuring-file-consolidation'>Configuring file consolidation</a></li>
 <li class='h2' im-text-ln='39'><a href='#api'>API</a></li>
-<li class='h3' im-text-ln='43'><a href='#respond-to-signal-that-the-file-system-has-changed'>Respond to signal that the file system has changed</a></li></ul></div><div id='scrollTextRightOfContents'><span id='top-of-document'></span><table class='imt'><tr id='R1'><td n='1'></td><td><h1 id="filewatcher"><a class='glossary' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EFILEWATCHER%3C%2Fstrong%3E%3A%20the%20name%20for%20intramine_filewatcher.pl%2C%20a%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3EBACKGROUND%20service%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EBackground%20service%3C%2Fstrong%3E%3A%20has%20no%20navigation%20bar%20entry%2C%20and%20typically%20no%20JavaScript.%20It%20lurks%20in%20the%20background.%20Two%20are%20supplied%20with%20IntraMine%3A%20the%20Watcher%20service%20monitors%20the%20file%20system%20for%20changes%2C%20and%20WS%20handles%20WebSockets%20communication.%20There%20can%20be%20only%20one%20running%20instance%20of%20a%20background%20service.%20See%20data%2Fserverlist.txt%20for%20a%20list%20of%20services.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EAlt%3A%20background%20server%2C%20background%20services%2C%20background%20servers%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20that%20monitors%20directories%20for%20changes%20based%20on%20your%20directory%20list%20in%20data%2Fsearch_directories.txt.%20It%20checks%20in%20regularly%20with%20the%20log%20from%20File%20Watcher%20Utilities%2C%20and%20also%20runs%20and%20listens%20to%20bats%2Ffoldermonitore.ps1%2C%20which%20pushes%20change%20notifications%20more%20quickly.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EAlt%3A%20File%20Watcher%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">FILEWATCHER</a></h1></td></tr>
+<li class='h3' im-text-ln='43'><a href='#respond-to-signal-that-the-file-system-has-changed'>Respond to signal that the file system has changed</a></li></ul></div><div id='scrollTextRightOfContents'><span id='top-of-document'></span><table class='imt'><tr id='R1'><td n='1'></td><td><h1 id="filewatcher"><a class='glossary' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EFILEWATCHER%3C%2Fstrong%3E%3A%20the%20name%20for%20intramine_filewatcher.pl%2C%20a%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3EBACKGROUND%20service%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EBackground%20service%3C%2Fstrong%3E%3A%20has%20no%20navigation%20bar%20entry%2C%20and%20typically%20no%20JavaScript.%20It%20lurks%20in%20the%20background.%20Two%20are%20supplied%20with%20IntraMine%3A%20the%20Watcher%20service%20monitors%20the%20file%20system%20for%20changes%2C%20and%20WS%20handles%20WebSockets%20communication.%20There%20can%20be%20only%20one%20running%20instance%20of%20a%20background%20service.%20See%20data%2Fserverlist.txt%20for%20a%20list%20of%20services.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EAlt%3A%20background%20server%2C%20background%20services%2C%20background%20servers%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20that%20monitors%20directories%20for%20changes%20based%20on%20your%20directory%20list%20in%20data%2Fsearch_directories.txt.%20It%20checks%20in%20regularly%20with%20the%20log%20from%20File%20Watcher%20Utilities%2C%20and%20also%20runs%20and%20listens%20to%20bats%2Ffoldermonitore.ps1%2C%20which%20pushes%20change%20notifications%20more%20quickly.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EAlt%3A%20File%20Watcher%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">FILEWATCHER</a></h1></td></tr>
 <tr class='shrunkrow'><td></td><td></td></tr>
-<tr id='R3'><td n='3'></td><td><a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EFILEWATCHER%3C%2Fstrong%3E%3A%20the%20name%20for%20intramine_filewatcher.pl%2C%20a%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3EBACKGROUND%20service%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EBackground%20service%3C%2Fstrong%3E%3A%20has%20no%20navigation%20bar%20entry%2C%20and%20typically%20no%20JavaScript.%20It%20lurks%20in%20the%20background.%20Two%20are%20supplied%20with%20IntraMine%3A%20the%20Watcher%20service%20monitors%20the%20file%20system%20for%20changes%2C%20and%20WS%20handles%20WebSockets%20communication.%20There%20can%20be%20only%20one%20running%20instance%20of%20a%20background%20service.%20See%20data%2Fserverlist.txt%20for%20a%20list%20of%20services.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EAlt%3A%20background%20server%2C%20background%20services%2C%20background%20servers%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20that%20monitors%20directories%20for%20changes%20based%20on%20your%20directory%20list%20in%20data%2Fsearch_directories.txt.%20It%20checks%20in%20regularly%20with%20the%20log%20from%20File%20Watcher%20Utilities%2C%20and%20also%20runs%20and%20listens%20to%20bats%2Ffoldermonitore.ps1%2C%20which%20pushes%20change%20notifications%20more%20quickly.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EAlt%3A%20File%20Watcher%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">FILEWATCHER</a> is a "background" server that listens for file system changes and sends off notifications when changes happen.</td></tr>
+<tr id='R3'><td n='3'></td><td><a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EFILEWATCHER%3C%2Fstrong%3E%3A%20the%20name%20for%20intramine_filewatcher.pl%2C%20a%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3EBACKGROUND%20service%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EBackground%20service%3C%2Fstrong%3E%3A%20has%20no%20navigation%20bar%20entry%2C%20and%20typically%20no%20JavaScript.%20It%20lurks%20in%20the%20background.%20Two%20are%20supplied%20with%20IntraMine%3A%20the%20Watcher%20service%20monitors%20the%20file%20system%20for%20changes%2C%20and%20WS%20handles%20WebSockets%20communication.%20There%20can%20be%20only%20one%20running%20instance%20of%20a%20background%20service.%20See%20data%2Fserverlist.txt%20for%20a%20list%20of%20services.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EAlt%3A%20background%20server%2C%20background%20services%2C%20background%20servers%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20that%20monitors%20directories%20for%20changes%20based%20on%20your%20directory%20list%20in%20data%2Fsearch_directories.txt.%20It%20checks%20in%20regularly%20with%20the%20log%20from%20File%20Watcher%20Utilities%2C%20and%20also%20runs%20and%20listens%20to%20bats%2Ffoldermonitore.ps1%2C%20which%20pushes%20change%20notifications%20more%20quickly.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EAlt%3A%20File%20Watcher%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">FILEWATCHER</a> is a "background" server that listens for file system changes and sends off notifications when changes happen.</td></tr>
 <tr id='R4'><td n='4'></td><td></td></tr>
 <tr id='R5'><td n='5'></td><td><h2 id="main-files">Main files</h2></td></tr>
 <tr class='shrunkrow'><td></td><td></td></tr>
@@ -2715,20 +2774,20 @@ span.ll-com { /* comments */
 <tr id='R9'><td n='9'></td><td></td></tr>
 <tr id='R10'><td n='10'></td><td><h2 id="how-it-works">How it works</h2></td></tr>
 <tr class='shrunkrow'><td></td><td></td></tr>
-<tr id='R12'><td n='12'></td><td><a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EFILEWATCHER%3C%2Fstrong%3E%3A%20the%20name%20for%20intramine_filewatcher.pl%2C%20a%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3EBACKGROUND%20service%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EBackground%20service%3C%2Fstrong%3E%3A%20has%20no%20navigation%20bar%20entry%2C%20and%20typically%20no%20JavaScript.%20It%20lurks%20in%20the%20background.%20Two%20are%20supplied%20with%20IntraMine%3A%20the%20Watcher%20service%20monitors%20the%20file%20system%20for%20changes%2C%20and%20WS%20handles%20WebSockets%20communication.%20There%20can%20be%20only%20one%20running%20instance%20of%20a%20background%20service.%20See%20data%2Fserverlist.txt%20for%20a%20list%20of%20services.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EAlt%3A%20background%20server%2C%20background%20services%2C%20background%20servers%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20that%20monitors%20directories%20for%20changes%20based%20on%20your%20directory%20list%20in%20data%2Fsearch_directories.txt.%20It%20checks%20in%20regularly%20with%20the%20log%20from%20File%20Watcher%20Utilities%2C%20and%20also%20runs%20and%20listens%20to%20bats%2Ffoldermonitore.ps1%2C%20which%20pushes%20change%20notifications%20more%20quickly.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EAlt%3A%20File%20Watcher%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">FILEWATCHER</a> detects file system changes in two ways:</td></tr>
-<tr id='R13'><td n='13'></td><td><p class="outdent-unordered">&nbsp;&bull; checks the <a class='glossary' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EFile%20Watcher%3C%2Fstrong%3E%3A%20the%20name%20for%20intramine_filewatcher.pl%2C%20a%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3EBACKGROUND%20service%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EBackground%20service%3C%2Fstrong%3E%3A%20has%20no%20navigation%20bar%20entry%2C%20and%20typically%20no%20JavaScript.%20It%20lurks%20in%20the%20background.%20Two%20are%20supplied%20with%20IntraMine%3A%20the%20Watcher%20service%20monitors%20the%20file%20system%20for%20changes%2C%20and%20WS%20handles%20WebSockets%20communication.%20There%20can%20be%20only%20one%20running%20instance%20of%20a%20background%20service.%20See%20data%2Fserverlist.txt%20for%20a%20list%20of%20services.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EAlt%3A%20background%20server%2C%20background%20services%2C%20background%20servers%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20that%20monitors%20directories%20for%20changes%20based%20on%20your%20directory%20list%20in%20data%2Fsearch_directories.txt.%20It%20checks%20in%20regularly%20with%20the%20log%20from%20File%20Watcher%20Utilities%2C%20and%20also%20runs%20and%20listens%20to%20bats%2Ffoldermonitore.ps1%2C%20which%20pushes%20change%20notifications%20more%20quickly.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EAlt%3A%20FILEWATCHER%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">File Watcher</a> Utilities service log for anything new</p></td></tr>
+<tr id='R12'><td n='12'></td><td><a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EFILEWATCHER%3C%2Fstrong%3E%3A%20the%20name%20for%20intramine_filewatcher.pl%2C%20a%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3EBACKGROUND%20service%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EBackground%20service%3C%2Fstrong%3E%3A%20has%20no%20navigation%20bar%20entry%2C%20and%20typically%20no%20JavaScript.%20It%20lurks%20in%20the%20background.%20Two%20are%20supplied%20with%20IntraMine%3A%20the%20Watcher%20service%20monitors%20the%20file%20system%20for%20changes%2C%20and%20WS%20handles%20WebSockets%20communication.%20There%20can%20be%20only%20one%20running%20instance%20of%20a%20background%20service.%20See%20data%2Fserverlist.txt%20for%20a%20list%20of%20services.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EAlt%3A%20background%20server%2C%20background%20services%2C%20background%20servers%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20that%20monitors%20directories%20for%20changes%20based%20on%20your%20directory%20list%20in%20data%2Fsearch_directories.txt.%20It%20checks%20in%20regularly%20with%20the%20log%20from%20File%20Watcher%20Utilities%2C%20and%20also%20runs%20and%20listens%20to%20bats%2Ffoldermonitore.ps1%2C%20which%20pushes%20change%20notifications%20more%20quickly.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EAlt%3A%20File%20Watcher%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">FILEWATCHER</a> detects file system changes in two ways:</td></tr>
+<tr id='R13'><td n='13'></td><td><p class="outdent-unordered">&nbsp;&bull; checks the <a class='glossary' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EFile%20Watcher%3C%2Fstrong%3E%3A%20the%20name%20for%20intramine_filewatcher.pl%2C%20a%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3EBACKGROUND%20service%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EBackground%20service%3C%2Fstrong%3E%3A%20has%20no%20navigation%20bar%20entry%2C%20and%20typically%20no%20JavaScript.%20It%20lurks%20in%20the%20background.%20Two%20are%20supplied%20with%20IntraMine%3A%20the%20Watcher%20service%20monitors%20the%20file%20system%20for%20changes%2C%20and%20WS%20handles%20WebSockets%20communication.%20There%20can%20be%20only%20one%20running%20instance%20of%20a%20background%20service.%20See%20data%2Fserverlist.txt%20for%20a%20list%20of%20services.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EAlt%3A%20background%20server%2C%20background%20services%2C%20background%20servers%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20that%20monitors%20directories%20for%20changes%20based%20on%20your%20directory%20list%20in%20data%2Fsearch_directories.txt.%20It%20checks%20in%20regularly%20with%20the%20log%20from%20File%20Watcher%20Utilities%2C%20and%20also%20runs%20and%20listens%20to%20bats%2Ffoldermonitore.ps1%2C%20which%20pushes%20change%20notifications%20more%20quickly.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EAlt%3A%20FILEWATCHER%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">File Watcher</a> Utilities service log for anything new</p></td></tr>
 <tr id='R14'><td n='14'></td><td><p class="outdent-unordered">&nbsp;&bull; launches a Powershell script (foldermonitor.ps1) that monitors file system changes, and responds to any "signal=FILESYSTEMCHANGE" messages from it.</p></td></tr>
 <tr id='R15'><td n='15'></td><td></td></tr>
-<tr id='R16'><td n='16'></td><td>On detecting a file system change, <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EFILEWATCHER%3C%2Fstrong%3E%3A%20the%20name%20for%20intramine_filewatcher.pl%2C%20a%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3EBACKGROUND%20service%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EBackground%20service%3C%2Fstrong%3E%3A%20has%20no%20navigation%20bar%20entry%2C%20and%20typically%20no%20JavaScript.%20It%20lurks%20in%20the%20background.%20Two%20are%20supplied%20with%20IntraMine%3A%20the%20Watcher%20service%20monitors%20the%20file%20system%20for%20changes%2C%20and%20WS%20handles%20WebSockets%20communication.%20There%20can%20be%20only%20one%20running%20instance%20of%20a%20background%20service.%20See%20data%2Fserverlist.txt%20for%20a%20list%20of%20services.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EAlt%3A%20background%20server%2C%20background%20services%2C%20background%20servers%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20that%20monitors%20directories%20for%20changes%20based%20on%20your%20directory%20list%20in%20data%2Fsearch_directories.txt.%20It%20checks%20in%20regularly%20with%20the%20log%20from%20File%20Watcher%20Utilities%2C%20and%20also%20runs%20and%20listens%20to%20bats%2Ffoldermonitore.ps1%2C%20which%20pushes%20change%20notifications%20more%20quickly.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EAlt%3A%20File%20Watcher%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">FILEWATCHER</a></td></tr>
-<tr id='R17'><td n='17'></td><td><p class="outdent-unordered">&nbsp;&bull; loads details of the changes from the <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EFile%20Watcher%3C%2Fstrong%3E%3A%20the%20name%20for%20intramine_filewatcher.pl%2C%20a%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3EBACKGROUND%20service%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EBackground%20service%3C%2Fstrong%3E%3A%20has%20no%20navigation%20bar%20entry%2C%20and%20typically%20no%20JavaScript.%20It%20lurks%20in%20the%20background.%20Two%20are%20supplied%20with%20IntraMine%3A%20the%20Watcher%20service%20monitors%20the%20file%20system%20for%20changes%2C%20and%20WS%20handles%20WebSockets%20communication.%20There%20can%20be%20only%20one%20running%20instance%20of%20a%20background%20service.%20See%20data%2Fserverlist.txt%20for%20a%20list%20of%20services.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EAlt%3A%20background%20server%2C%20background%20services%2C%20background%20servers%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20that%20monitors%20directories%20for%20changes%20based%20on%20your%20directory%20list%20in%20data%2Fsearch_directories.txt.%20It%20checks%20in%20regularly%20with%20the%20log%20from%20File%20Watcher%20Utilities%2C%20and%20also%20runs%20and%20listens%20to%20bats%2Ffoldermonitore.ps1%2C%20which%20pushes%20change%20notifications%20more%20quickly.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EAlt%3A%20FILEWATCHER%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">File Watcher</a> Utilities service log</p></td></tr>
-<tr id='R18'><td n='18'></td><td><p class="outdent-unordered">&nbsp;&bull; uses the details to ask <a class='glossary' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EElasticsearch%3C%2Fstrong%3E%3A%20Arguably%20the%20best%20free%20search%20engine.%20IntraMine%20uses%20Elasticsearch%20for%20indexing%20source%20and%20text%20files%2C%20and%20searching%20them.%20It_SQR_s%20a%20bit%20huge%2C%20details%20can%20be%20found%20at%20%3Ca%20href_EQR__SQR_https%3A%2F%2Fwww.elastic.co%2Felasticsearch%2F_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_https%3A%2F%2Fwww.elastic.co%2Felas%3Cspan%20class_EQR__DQR_noshow_DQR_%3E%3C%2Fspan%3Eticsearch%2F_DQR_%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Elasticsearch</a> to index affected files</p></td></tr>
+<tr id='R16'><td n='16'></td><td>On detecting a file system change, <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EFILEWATCHER%3C%2Fstrong%3E%3A%20the%20name%20for%20intramine_filewatcher.pl%2C%20a%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3EBACKGROUND%20service%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EBackground%20service%3C%2Fstrong%3E%3A%20has%20no%20navigation%20bar%20entry%2C%20and%20typically%20no%20JavaScript.%20It%20lurks%20in%20the%20background.%20Two%20are%20supplied%20with%20IntraMine%3A%20the%20Watcher%20service%20monitors%20the%20file%20system%20for%20changes%2C%20and%20WS%20handles%20WebSockets%20communication.%20There%20can%20be%20only%20one%20running%20instance%20of%20a%20background%20service.%20See%20data%2Fserverlist.txt%20for%20a%20list%20of%20services.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EAlt%3A%20background%20server%2C%20background%20services%2C%20background%20servers%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20that%20monitors%20directories%20for%20changes%20based%20on%20your%20directory%20list%20in%20data%2Fsearch_directories.txt.%20It%20checks%20in%20regularly%20with%20the%20log%20from%20File%20Watcher%20Utilities%2C%20and%20also%20runs%20and%20listens%20to%20bats%2Ffoldermonitore.ps1%2C%20which%20pushes%20change%20notifications%20more%20quickly.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EAlt%3A%20File%20Watcher%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">FILEWATCHER</a></td></tr>
+<tr id='R17'><td n='17'></td><td><p class="outdent-unordered">&nbsp;&bull; loads details of the changes from the <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EFile%20Watcher%3C%2Fstrong%3E%3A%20the%20name%20for%20intramine_filewatcher.pl%2C%20a%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3EBACKGROUND%20service%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EBackground%20service%3C%2Fstrong%3E%3A%20has%20no%20navigation%20bar%20entry%2C%20and%20typically%20no%20JavaScript.%20It%20lurks%20in%20the%20background.%20Two%20are%20supplied%20with%20IntraMine%3A%20the%20Watcher%20service%20monitors%20the%20file%20system%20for%20changes%2C%20and%20WS%20handles%20WebSockets%20communication.%20There%20can%20be%20only%20one%20running%20instance%20of%20a%20background%20service.%20See%20data%2Fserverlist.txt%20for%20a%20list%20of%20services.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EAlt%3A%20background%20server%2C%20background%20services%2C%20background%20servers%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20that%20monitors%20directories%20for%20changes%20based%20on%20your%20directory%20list%20in%20data%2Fsearch_directories.txt.%20It%20checks%20in%20regularly%20with%20the%20log%20from%20File%20Watcher%20Utilities%2C%20and%20also%20runs%20and%20listens%20to%20bats%2Ffoldermonitore.ps1%2C%20which%20pushes%20change%20notifications%20more%20quickly.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EAlt%3A%20FILEWATCHER%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">File Watcher</a> Utilities service log</p></td></tr>
+<tr id='R18'><td n='18'></td><td><p class="outdent-unordered">&nbsp;&bull; uses the details to ask <a class='glossary' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EElasticsearch%3C%2Fstrong%3E%3A%20Arguably%20the%20best%20free%20search%20engine.%20IntraMine%20uses%20Elasticsearch%20for%20indexing%20source%20and%20text%20files%2C%20and%20searching%20them.%20ItXSQRXs%20a%20bit%20huge%2C%20details%20can%20be%20found%20at%20%3Ca%20hrefXEQRXXSQRXhttps%3A%2F%2Fwww.elastic.co%2Felasticsearch%2FXSQRX%20targetXEQRXXSQRX_blankXSQRX%3EXDQRXhttps%3A%2F%2Fwww.elastic.co%2Felas%3Cspan%20classXEQRXXDQRXnoshowXDQRX%3E%3C%2Fspan%3Eticsearch%2FXDQRX%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Elasticsearch</a> to index affected files</p></td></tr>
 <tr id='R19'><td n='19'></td><td><p class="outdent-unordered">&nbsp;&bull; saves a list of any new file paths (and a separate list of deleted files)</p></td></tr>
-<tr id='R20'><td n='20'></td><td><p class="outdent-unordered">&nbsp;&bull; broadcasts a 'signal=reindex' to all IntraMine servers. This is picked up by the <a class='glossary' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EViewer%3C%2Fstrong%3E%3A%20IntraMine_SQR_s%20read-only%20file%20viewer%20service%2C%20intramine_viewer.pl.%20The%20Viewer%20is%20used%20to%20show%20files%20when%20an%20ordinary%20link%20is%20clicked%20in%20Search%20page%20results%2C%20on%20the%20Files%20page%2C%20or%20any%20file%20link%20in%20a%20view.%20The%20Viewer%20puts%20in%20headings%2C%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3EFLASH%20links%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EFLASH%20links%3C%2Fstrong%3E%3A%20when%20you%20type%20a%20file%20specifier%20such%20as%20qtcpserver.cpp%20in%20a%20text%20or%20source%20file%2C%20IntraMine%20links%20it%20to%20the%20instance%20that_SQR_s%20closest%20to%20the%20context%20directory%20holding%20the%20file%20where%20you_SQR_re%20typing%2C%20based%20on%20directory%20hops%20up%20and%20down%20to%20go%20from%20one%20to%20the%20other.%20Instances%20are%20drawn%20from%20your%20list%20of%20full%20paths%20for%20files%20of%20interest%20to%20you.%20If%20needed%2C%20you%20can%20add%20some%20directory%20names%20or%20a%20drive%20letter%20to%20pin%20down%20the%20file%20you%20want%2C%20but%20mostly%20that_SQR_s%20not%20necessary.%20You%20can%20also%20link%20to%20headings%20within%20other%20files%2C%20such%20as%20%3Ca%20href_EQR__SQR_.%2Fgloss.html%23Gloss%20vs%20MultiMarkdown%20tables_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_Gloss.txt%23Gloss%20vs%20MultiMarkdown%20tables_DQR_%3C%2Fa%3E%20%28for%20heading%20links%2C%20quotes%20are%20recommended%20though%20not%20required%29.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3ESee%20%3Ca%20href_EQR__SQR_.%2Fflash%20links.html_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_FLASH%20links.html_DQR_%3C%2Fa%3E%20and%20also%20%3Ca%20href_EQR__SQR_.%2Fgloss.html_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_Gloss.html_DQR_%3C%2Fa%3E%20and%20%3Ca%20href_EQR__SQR_.%2Flinker.html_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_Linker.html_DQR_%3C%2Fa%3E%20in%20IntraMine_SQR_s%20Documentation%20folder%20for%20more%20details%20and%20some%20examples.%20And%20autolinking_demo.pl%20at%20the%20top%20of%20your%20IntraMine%20folder%20for%20a%20running%20example%20of%20the%20FLASH%20link%20algorithm.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EFLASH%20is%20short%20for%20Fast%20Local%20Automatic%20Source%20and%20text%20Hyperlinks.%20And%20yes%2C%20it%20does%20encourage%20_DQR_FLASH%20links_DQR_%20which%20suffers%20from%20RAS%20syndrome.%20I_SQR_ll%20fix%20that%20when%20we%20all%20stop%20saying%20_DQR_PIN%20number._DQR_%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EAlt%3A%20Autolinks%2C%20automatic%20links%2C%20automatic%20linking%2C%20autolinking%2C%20FLASH%20link%2C%20FLASH%20linking%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%2C%20syntax%20highlighting%20for%20source%20files%2C%20tables%20and%20lists%20etc%20for%20source%20and%20text%20files%2C%20and%20supports%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3EGo2%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EGo2%3C%2Fstrong%3E%3A%20select%20a%20word%20or%20short%20phrase%2C%20keep%20you%20cursor%20fairly%20still%2C%20and%20a%20popup%20will%20appear%20listing%20links%20to%20other%20files%20that%20mention%20the%20text.%20The%20less%20common%20the%20text%20is%2C%20the%20more%20useful%20the%20links%20will%20be.%20This%20works%20with%20all%20files%20displayed%20using%20IntraMine_SQR_s%20Viewer%20or%20Editor%2C%20but%20only%20links%20to%20files%20in%20indexed%20locations%20will%20be%20shown.%20For%20details%20see%20%3Ca%20href_EQR__SQR_.%2Fgo2.html_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_Go2.txt_DQR_%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cimg%20src_EQR__DQR_data%3Aimage%2Fgif%3Bbase64%2C__img__cache__00001_DQR_%20%20%2F%3E%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20for%20all%20files.%20Currently%20a%20table%20of%20contents%20is%20supported%20for%20.txt%2C%20Perl%2C%20Pod%2C%20C%20%2F%20C_PSR__PSR_%2C%20Go%2C%20JavaScript%2C%20CSS%2C%20Clojure%2C%20Erlang%2C%20OCaml%2C%20PHP%2C%20Python%2C%20Ruby%2C%20TypeScript%2C%20Rust%2C%20Java%2C%20C%23%2C%20VBScript%28.vb%29%2C%20VB.NET%28.vbs%29%2C%20Haskell%2C%20Julia%2C%20Fortran%2C%20COBOL.%20For%20more%20see%20%3Ca%20href_EQR__SQR_.%2Fviewer.html_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_Viewer.html_DQR_%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Viewer</a>, which updates its full and <a class='glossary' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EPartial%20path%3C%2Fstrong%3E%3A%20For%20IntraMine_SQR_s%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3EFLASH%20links%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EFLASH%20links%3C%2Fstrong%3E%3A%20when%20you%20type%20a%20file%20specifier%20such%20as%20qtcpserver.cpp%20in%20a%20text%20or%20source%20file%2C%20IntraMine%20links%20it%20to%20the%20instance%20that_SQR_s%20closest%20to%20the%20context%20directory%20holding%20the%20file%20where%20you_SQR_re%20typing%2C%20based%20on%20directory%20hops%20up%20and%20down%20to%20go%20from%20one%20to%20the%20other.%20Instances%20are%20drawn%20from%20your%20list%20of%20full%20paths%20for%20files%20of%20interest%20to%20you.%20If%20needed%2C%20you%20can%20add%20some%20directory%20names%20or%20a%20drive%20letter%20to%20pin%20down%20the%20file%20you%20want%2C%20but%20mostly%20that_SQR_s%20not%20necessary.%20You%20can%20also%20link%20to%20headings%20within%20other%20files%2C%20such%20as%20%3Ca%20href_EQR__SQR_.%2Fgloss.html%23Gloss%20vs%20MultiMarkdown%20tables_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_Gloss.txt%23Gloss%20vs%20MultiMarkdown%20tables_DQR_%3C%2Fa%3E%20%28for%20heading%20links%2C%20quotes%20are%20recommended%20though%20not%20required%29.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3ESee%20%3Ca%20href_EQR__SQR_.%2Fflash%20links.html_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_FLASH%20links.html_DQR_%3C%2Fa%3E%20and%20also%20%3Ca%20href_EQR__SQR_.%2Fgloss.html_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_Gloss.html_DQR_%3C%2Fa%3E%20and%20%3Ca%20href_EQR__SQR_.%2Flinker.html_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_Linker.html_DQR_%3C%2Fa%3E%20in%20IntraMine_SQR_s%20Documentation%20folder%20for%20more%20details%20and%20some%20examples.%20And%20autolinking_demo.pl%20at%20the%20top%20of%20your%20IntraMine%20folder%20for%20a%20running%20example%20of%20the%20FLASH%20link%20algorithm.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EFLASH%20is%20short%20for%20Fast%20Local%20Automatic%20Source%20and%20text%20Hyperlinks.%20And%20yes%2C%20it%20does%20encourage%20_DQR_FLASH%20links_DQR_%20which%20suffers%20from%20RAS%20syndrome.%20I_SQR_ll%20fix%20that%20when%20we%20all%20stop%20saying%20_DQR_PIN%20number._DQR_%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EAlt%3A%20Autolinks%2C%20automatic%20links%2C%20automatic%20linking%2C%20autolinking%2C%20FLASH%20link%2C%20FLASH%20linking%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%2C%20a%20partial%20path%20always%20includes%20the%20file%20name%2C%20and%20includes%20zero%20or%20more%20directories%20that%20are%20in%20its%20full%20path.%20Directories%20can%20be%20skipped%2C%20and%20can%20be%20out%20of%20order.%20Drive%20letter%20is%20also%20optional%20%28but%20must%20of%20course%20be%20first%20if%20present%29.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EFor%20example%2C%20_DQR_project51%2FCpp%2Fmain.cpp_DQR_%20would%20be%20a%20partial%20path%20for%20file%20specifier%20for%20_DQR_P%EA%9E%89%2FCpp%2FOtherProjects%2FProject51%2Fsrc%2Fmain.cpp_DQR_.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3ESee%20%3Ca%20href_EQR__SQR_.%2Fflash%20links.html_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_FLASH%20links.txt_DQR_%3C%2Fa%3E%20for%20details.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EAlt%3A%20file%20specifier%2C%20link%20specifier%2C%20link%20specifiers%2C%20file%20specifiers%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">partial path</a> lists for <a class='glossary' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EFLASH%20links%3C%2Fstrong%3E%3A%20when%20you%20type%20a%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3Efile%20specifier%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EFile%20specifier%3C%2Fstrong%3E%3A%20For%20IntraMine_SQR_s%20FLASH%20links%2C%20a%20partial%20path%20always%20includes%20the%20file%20name%2C%20and%20includes%20zero%20or%20more%20directories%20that%20are%20in%20its%20full%20path.%20Directories%20can%20be%20skipped%2C%20and%20can%20be%20out%20of%20order.%20Drive%20letter%20is%20also%20optional%20%28but%20must%20of%20course%20be%20first%20if%20present%29.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EFor%20example%2C%20_DQR_project51%2FCpp%2Fmain.cpp_DQR_%20would%20be%20a%20partial%20path%20for%20file%20specifier%20for%20_DQR_P%EA%9E%89%2FCpp%2FOtherProjects%2FProject51%2Fsrc%2Fmain.cpp_DQR_.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3ESee%20%3Ca%20href_EQR__SQR_.%2Fflash%20links.html_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_FLASH%20links.txt_DQR_%3C%2Fa%3E%20for%20details.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EAlt%3A%20Partial%20path%2C%20link%20specifier%2C%20link%20specifiers%2C%20file%20specifiers%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20such%20as%20qtcpserver.cpp%20in%20a%20text%20or%20source%20file%2C%20IntraMine%20links%20it%20to%20the%20instance%20that_SQR_s%20closest%20to%20the%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3Econtext%20directory%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EContext%20directory%3C%2Fstrong%3E%3A%20the%20directory%20holding%20the%20file%20being%20displayed%20by%20IntraMine_SQR_s%20Editor%20or%20Viewer.%20IntraMine%20will%20automatically%20put%20links%20in%20your%20source%20and%20text%20files%20where%20files%20are%20mentioned.%20If%20a%20file%20name%20such%20as%20_DQR_main.cpp_DQR_%20is%20used%20for%20many%20files%2C%20we%20need%20some%20way%20to%20pin%20down%20which%20_DQR_main.cpp_DQR_%20is%20meant.%20IntraMine%20does%20this%20in%20two%20ways%3A%20you%20can%20provide%20enough%20of%20a%20sufficient%20path%20leading%20up%20to%20the%20file%2C%20such%20as%20_DQR_project51%2Fsrc%2Fmain.pp_DQR_%2C%20that%20only%20one%20indexed%20file%20matches%20that%20sufficient%20path%3B%20or%2C%20if%20you%20mean%20the%20main.cpp%20that_SQR_s%20_DQR_closest_DQR_%20to%20the%20file%20where%20you_SQR_ve%20mentioned%20it%2C%20then%20that_SQR_s%20the%20one%20IntraMine%20will%20pick%20by%20default%2C%20and%20only%20the%20file%20name%20is%20needed.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E_DQR_Closest_DQR_%20uses%20the%20folder%20notion%20of%20distance%2C%20where%20a%20step%20up%20to%20a%20parent%20folder%20or%20a%20step%20down%20into%20a%20child%20folder%20counts%20as%20one%20step.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EIf%20you_SQR_re%20writing%20in%20project51%2Fdocs%2FScrum%20notes%20Dec%201%202019.txt%2C%20for%20example%2C%20and%20you%20mention%20main.cpp%2C%20then%20IntraMine%20will%20pick%20project51%2Fsrc%2Fmain.cpp%20if%20that%20is%20indeed%20the%20_DQR_closest_DQR_%20instance%20of%20main.cpp%2C%20at%20only%20two%20steps%20away%20%28up%20from%20docs%20to%20project51%2C%20then%20down%20into%20src%29.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EFor%20more%2C%20see%20%3Ca%20href_EQR__SQR_.%2Fflash%20links.html_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_FLASH%20Links.txt_DQR_%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EAlt%3A%20Context%20aware%2C%20context-aware%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20holding%20the%20file%20where%20you_SQR_re%20typing%2C%20based%20on%20directory%20hops%20up%20and%20down%20to%20go%20from%20one%20to%20the%20other.%20Instances%20are%20drawn%20from%20your%20list%20of%20full%20paths%20for%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3Efiles%20of%20interest%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EFiles%20of%20interest%3C%2Fstrong%3E%3A%20files%20in%20folders%20that%20you%20have%20indexed%20for%20searching%2C%20according%20to%20the%20list%20of%20folders%20in%20data%2Fsearch_directories.txt.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20to%20you.%20If%20needed%2C%20you%20can%20add%20some%20directory%20names%20or%20a%20drive%20letter%20to%20pin%20down%20the%20file%20you%20want%2C%20but%20mostly%20that_SQR_s%20not%20necessary.%20You%20can%20also%20link%20to%20headings%20within%20other%20files%2C%20such%20as%20%3Ca%20href_EQR__SQR_.%2Fgloss.html%23Gloss%20vs%20MultiMarkdown%20tables_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_Gloss.txt%23Gloss%20vs%20MultiMarkdown%20tables_DQR_%3C%2Fa%3E%20%28for%20heading%20links%2C%20quotes%20are%20recommended%20though%20not%20required%29.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3ESee%20%3Ca%20href_EQR__SQR_.%2Fflash%20links.html_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_FLASH%20links.html_DQR_%3C%2Fa%3E%20and%20also%20%3Ca%20href_EQR__SQR_.%2Fgloss.html_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_Gloss.html_DQR_%3C%2Fa%3E%20and%20%3Ca%20href_EQR__SQR_.%2Flinker.html_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_Linker.html_DQR_%3C%2Fa%3E%20in%20IntraMine_SQR_s%20Documentation%20folder%20for%20more%20details%20and%20some%20examples.%20And%20autolinking_demo.pl%20at%20the%20top%20of%20your%20IntraMine%20folder%20for%20a%20running%20example%20of%20the%20FLASH%20link%20algorithm.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EFLASH%20is%20short%20for%20Fast%20Local%20Automatic%20Source%20and%20text%20Hyperlinks.%20And%20yes%2C%20it%20does%20encourage%20_DQR_FLASH%20links_DQR_%20which%20suffers%20from%20RAS%20syndrome.%20I_SQR_ll%20fix%20that%20when%20we%20all%20stop%20saying%20_DQR_PIN%20number._DQR_%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EAlt%3A%20Autolinks%2C%20automatic%20links%2C%20automatic%20linking%2C%20autolinking%2C%20FLASH%20link%2C%20FLASH%20linking%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">FLASH links</a></p></td></tr>
+<tr id='R20'><td n='20'></td><td><p class="outdent-unordered">&nbsp;&bull; broadcasts a 'signal=reindex' to all IntraMine servers. This is picked up by the <a class='glossary' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EViewer%3C%2Fstrong%3E%3A%20IntraMineXSQRXs%20read-only%20file%20viewer%20service%2C%20intramine_viewer.pl.%20The%20Viewer%20is%20used%20to%20show%20files%20when%20an%20ordinary%20link%20is%20clicked%20in%20Search%20page%20results%2C%20on%20the%20Files%20page%2C%20or%20any%20file%20link%20in%20a%20view.%20The%20Viewer%20puts%20in%20headings%2C%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3EFLASH%20links%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EFLASH%20links%3C%2Fstrong%3E%3A%20when%20you%20type%20a%20file%20specifier%20such%20as%20qtcpserver.cpp%20in%20a%20text%20or%20source%20file%2C%20IntraMine%20links%20it%20to%20the%20instance%20thatXSQRXs%20closest%20to%20the%20context%20directory%20holding%20the%20file%20where%20youXSQRXre%20typing%2C%20based%20on%20directory%20hops%20up%20and%20down%20to%20go%20from%20one%20to%20the%20other.%20Instances%20are%20drawn%20from%20your%20list%20of%20full%20paths%20for%20files%20of%20interest%20to%20you.%20If%20needed%2C%20you%20can%20add%20some%20directory%20names%20or%20a%20drive%20letter%20to%20pin%20down%20the%20file%20you%20want%2C%20but%20mostly%20thatXSQRXs%20not%20necessary.%20You%20can%20also%20link%20to%20headings%20within%20other%20files%2C%20such%20as%20%3Ca%20hrefXEQRXXSQRX.%2Fgloss.html%23Gloss%20vs%20MultiMarkdown%20tablesXSQRX%20targetXEQRX_SQR__blank_SQR_%3EXDQRXGloss.txt%23Gloss%20vs%20MultiMarkdown%20tablesXDQRX%3C%2Fa%3E%20%28for%20heading%20links%2C%20quotes%20are%20recommended%20though%20not%20required%29.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3ESee%20%3Ca%20hrefXEQRXXSQRX.%2Fflash%20links.htmlXSQRX%20targetXEQRX_SQR__blank_SQR_%3EXDQRXFLASH%20links.htmlXDQRX%3C%2Fa%3E%20and%20also%20%3Ca%20hrefXEQRXXSQRX.%2Fgloss.htmlXSQRX%20targetXEQRX_SQR__blank_SQR_%3EXDQRXGloss.htmlXDQRX%3C%2Fa%3E%20and%20%3Ca%20hrefXEQRXXSQRX.%2Flinker.htmlXSQRX%20targetXEQRX_SQR__blank_SQR_%3EXDQRXLinker.htmlXDQRX%3C%2Fa%3E%20in%20IntraMineXSQRXs%20Documentation%20folder%20for%20more%20details%20and%20some%20examples.%20And%20autolinking_demo.pl%20at%20the%20top%20of%20your%20IntraMine%20folder%20for%20a%20running%20example%20of%20the%20FLASH%20link%20algorithm.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EFLASH%20is%20short%20for%20Fast%20Local%20Automatic%20Source%20and%20text%20Hyperlinks.%20And%20yes%2C%20it%20does%20encourage%20XDQRXFLASH%20linksXDQRX%20which%20suffers%20from%20RAS%20syndrome.%20IXSQRXll%20fix%20that%20when%20we%20all%20stop%20saying%20XDQRXPIN%20number.XDQRX%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EAlt%3A%20Autolinks%2C%20automatic%20links%2C%20automatic%20linking%2C%20autolinking%2C%20FLASH%20link%2C%20FLASH%20linking%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%2C%20syntax%20highlighting%20for%20source%20files%2C%20tables%20and%20lists%20etc%20for%20source%20and%20text%20files%2C%20and%20supports%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3EGo2%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EGo2%3C%2Fstrong%3E%3A%20select%20a%20word%20or%20short%20phrase%2C%20keep%20you%20cursor%20fairly%20still%2C%20and%20a%20popup%20will%20appear%20listing%20links%20to%20other%20files%20that%20mention%20the%20text.%20The%20less%20common%20the%20text%20is%2C%20the%20more%20useful%20the%20links%20will%20be.%20This%20works%20with%20all%20files%20displayed%20using%20IntraMineXSQRXs%20Viewer%20or%20Editor%2C%20but%20only%20links%20to%20files%20in%20indexed%20locations%20will%20be%20shown.%20For%20details%20see%20%3Ca%20hrefXEQRXXSQRX.%2Fgo2.htmlXSQRX%20targetXEQRX_SQR__blank_SQR_%3EXDQRXGo2.txtXDQRX%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cimg%20srcXEQRXXDQRXdata%3Aimage%2Fgif%3Bbase64%2C__img__cache__00001XDQRX%20%20%2F%3E%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20for%20all%20files.%20Currently%20a%20table%20of%20contents%20is%20supported%20for%20.txt%2C%20Perl%2C%20Pod%2C%20C%20%2F%20CXPSRXXPSRX%2C%20Go%2C%20JavaScript%2C%20CSS%2C%20Clojure%2C%20Erlang%2C%20OCaml%2C%20PHP%2C%20Python%2C%20Ruby%2C%20TypeScript%2C%20Rust%2C%20Java%2C%20C%23%2C%20VBScript%28.vb%29%2C%20VB.NET%28.vbs%29%2C%20Haskell%2C%20Julia%2C%20Fortran%2C%20COBOL.%20For%20more%20see%20%3Ca%20hrefXEQRXXSQRX.%2Fviewer.htmlXSQRX%20targetXEQRX_SQR__blank_SQR_%3EXDQRXViewer.htmlXDQRX%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Viewer</a>, which updates its full and <a class='glossary' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EPartial%20path%3C%2Fstrong%3E%3A%20For%20IntraMineXSQRXs%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3EFLASH%20links%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EFLASH%20links%3C%2Fstrong%3E%3A%20when%20you%20type%20a%20file%20specifier%20such%20as%20qtcpserver.cpp%20in%20a%20text%20or%20source%20file%2C%20IntraMine%20links%20it%20to%20the%20instance%20thatXSQRXs%20closest%20to%20the%20context%20directory%20holding%20the%20file%20where%20youXSQRXre%20typing%2C%20based%20on%20directory%20hops%20up%20and%20down%20to%20go%20from%20one%20to%20the%20other.%20Instances%20are%20drawn%20from%20your%20list%20of%20full%20paths%20for%20files%20of%20interest%20to%20you.%20If%20needed%2C%20you%20can%20add%20some%20directory%20names%20or%20a%20drive%20letter%20to%20pin%20down%20the%20file%20you%20want%2C%20but%20mostly%20thatXSQRXs%20not%20necessary.%20You%20can%20also%20link%20to%20headings%20within%20other%20files%2C%20such%20as%20%3Ca%20hrefXEQRXXSQRX.%2Fgloss.html%23Gloss%20vs%20MultiMarkdown%20tablesXSQRX%20targetXEQRX_SQR__blank_SQR_%3EXDQRXGloss.txt%23Gloss%20vs%20MultiMarkdown%20tablesXDQRX%3C%2Fa%3E%20%28for%20heading%20links%2C%20quotes%20are%20recommended%20though%20not%20required%29.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3ESee%20%3Ca%20hrefXEQRXXSQRX.%2Fflash%20links.htmlXSQRX%20targetXEQRX_SQR__blank_SQR_%3EXDQRXFLASH%20links.htmlXDQRX%3C%2Fa%3E%20and%20also%20%3Ca%20hrefXEQRXXSQRX.%2Fgloss.htmlXSQRX%20targetXEQRX_SQR__blank_SQR_%3EXDQRXGloss.htmlXDQRX%3C%2Fa%3E%20and%20%3Ca%20hrefXEQRXXSQRX.%2Flinker.htmlXSQRX%20targetXEQRX_SQR__blank_SQR_%3EXDQRXLinker.htmlXDQRX%3C%2Fa%3E%20in%20IntraMineXSQRXs%20Documentation%20folder%20for%20more%20details%20and%20some%20examples.%20And%20autolinking_demo.pl%20at%20the%20top%20of%20your%20IntraMine%20folder%20for%20a%20running%20example%20of%20the%20FLASH%20link%20algorithm.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EFLASH%20is%20short%20for%20Fast%20Local%20Automatic%20Source%20and%20text%20Hyperlinks.%20And%20yes%2C%20it%20does%20encourage%20XDQRXFLASH%20linksXDQRX%20which%20suffers%20from%20RAS%20syndrome.%20IXSQRXll%20fix%20that%20when%20we%20all%20stop%20saying%20XDQRXPIN%20number.XDQRX%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EAlt%3A%20Autolinks%2C%20automatic%20links%2C%20automatic%20linking%2C%20autolinking%2C%20FLASH%20link%2C%20FLASH%20linking%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%2C%20a%20partial%20path%20always%20includes%20the%20file%20name%2C%20and%20includes%20zero%20or%20more%20directories%20that%20are%20in%20its%20full%20path.%20Directories%20can%20be%20skipped%2C%20and%20can%20be%20out%20of%20order.%20Drive%20letter%20is%20also%20optional%20%28but%20must%20of%20course%20be%20first%20if%20present%29.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EFor%20example%2C%20XDQRXproject51%2FCpp%2Fmain.cppXDQRX%20would%20be%20a%20partial%20path%20for%20file%20specifier%20for%20XDQRXP%EA%9E%89%2FCpp%2FOtherProjects%2FProject51%2Fsrc%2Fmain.cppXDQRX.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3ESee%20%3Ca%20hrefXEQRXXSQRX.%2Fflash%20links.htmlXSQRX%20targetXEQRX_SQR__blank_SQR_%3EXDQRXFLASH%20links.txtXDQRX%3C%2Fa%3E%20for%20details.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EAlt%3A%20file%20specifier%2C%20link%20specifier%2C%20link%20specifiers%2C%20file%20specifiers%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">partial path</a> lists for <a class='glossary' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EFLASH%20links%3C%2Fstrong%3E%3A%20when%20you%20type%20a%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3Efile%20specifier%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EFile%20specifier%3C%2Fstrong%3E%3A%20For%20IntraMineXSQRXs%20FLASH%20links%2C%20a%20partial%20path%20always%20includes%20the%20file%20name%2C%20and%20includes%20zero%20or%20more%20directories%20that%20are%20in%20its%20full%20path.%20Directories%20can%20be%20skipped%2C%20and%20can%20be%20out%20of%20order.%20Drive%20letter%20is%20also%20optional%20%28but%20must%20of%20course%20be%20first%20if%20present%29.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EFor%20example%2C%20XDQRXproject51%2FCpp%2Fmain.cppXDQRX%20would%20be%20a%20partial%20path%20for%20file%20specifier%20for%20XDQRXP%EA%9E%89%2FCpp%2FOtherProjects%2FProject51%2Fsrc%2Fmain.cppXDQRX.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3ESee%20%3Ca%20hrefXEQRXXSQRX.%2Fflash%20links.htmlXSQRX%20targetXEQRX_SQR__blank_SQR_%3EXDQRXFLASH%20links.txtXDQRX%3C%2Fa%3E%20for%20details.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EAlt%3A%20Partial%20path%2C%20link%20specifier%2C%20link%20specifiers%2C%20file%20specifiers%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20such%20as%20qtcpserver.cpp%20in%20a%20text%20or%20source%20file%2C%20IntraMine%20links%20it%20to%20the%20instance%20thatXSQRXs%20closest%20to%20the%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3Econtext%20directory%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EContext%20directory%3C%2Fstrong%3E%3A%20the%20directory%20holding%20the%20file%20being%20displayed%20by%20IntraMineXSQRXs%20Editor%20or%20Viewer.%20IntraMine%20will%20automatically%20put%20links%20in%20your%20source%20and%20text%20files%20where%20files%20are%20mentioned.%20If%20a%20file%20name%20such%20as%20XDQRXmain.cppXDQRX%20is%20used%20for%20many%20files%2C%20we%20need%20some%20way%20to%20pin%20down%20which%20XDQRXmain.cppXDQRX%20is%20meant.%20IntraMine%20does%20this%20in%20two%20ways%3A%20you%20can%20provide%20enough%20of%20a%20sufficient%20path%20leading%20up%20to%20the%20file%2C%20such%20as%20XDQRXproject51%2Fsrc%2Fmain.ppXDQRX%2C%20that%20only%20one%20indexed%20file%20matches%20that%20sufficient%20path%3B%20or%2C%20if%20you%20mean%20the%20main.cpp%20thatXSQRXs%20XDQRXclosestXDQRX%20to%20the%20file%20where%20youXSQRXve%20mentioned%20it%2C%20then%20thatXSQRXs%20the%20one%20IntraMine%20will%20pick%20by%20default%2C%20and%20only%20the%20file%20name%20is%20needed.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EXDQRXClosestXDQRX%20uses%20the%20folder%20notion%20of%20distance%2C%20where%20a%20step%20up%20to%20a%20parent%20folder%20or%20a%20step%20down%20into%20a%20child%20folder%20counts%20as%20one%20step.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EIf%20youXSQRXre%20writing%20in%20project51%2Fdocs%2FScrum%20notes%20Dec%201%202019.txt%2C%20for%20example%2C%20and%20you%20mention%20main.cpp%2C%20then%20IntraMine%20will%20pick%20project51%2Fsrc%2Fmain.cpp%20if%20that%20is%20indeed%20the%20XDQRXclosestXDQRX%20instance%20of%20main.cpp%2C%20at%20only%20two%20steps%20away%20%28up%20from%20docs%20to%20project51%2C%20then%20down%20into%20src%29.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EFor%20more%2C%20see%20%3Ca%20hrefXEQRXXSQRX.%2Fflash%20links.htmlXSQRX%20targetXEQRX_SQR__blank_SQR_%3EXDQRXFLASH%20Links.txtXDQRX%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EAlt%3A%20Context%20aware%2C%20context-aware%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20holding%20the%20file%20where%20youXSQRXre%20typing%2C%20based%20on%20directory%20hops%20up%20and%20down%20to%20go%20from%20one%20to%20the%20other.%20Instances%20are%20drawn%20from%20your%20list%20of%20full%20paths%20for%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3Efiles%20of%20interest%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EFiles%20of%20interest%3C%2Fstrong%3E%3A%20files%20in%20folders%20that%20you%20have%20indexed%20for%20searching%2C%20according%20to%20the%20list%20of%20folders%20in%20data%2Fsearch_directories.txt.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20to%20you.%20If%20needed%2C%20you%20can%20add%20some%20directory%20names%20or%20a%20drive%20letter%20to%20pin%20down%20the%20file%20you%20want%2C%20but%20mostly%20thatXSQRXs%20not%20necessary.%20You%20can%20also%20link%20to%20headings%20within%20other%20files%2C%20such%20as%20%3Ca%20hrefXEQRXXSQRX.%2Fgloss.html%23Gloss%20vs%20MultiMarkdown%20tablesXSQRX%20targetXEQRX_SQR__blank_SQR_%3EXDQRXGloss.txt%23Gloss%20vs%20MultiMarkdown%20tablesXDQRX%3C%2Fa%3E%20%28for%20heading%20links%2C%20quotes%20are%20recommended%20though%20not%20required%29.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3ESee%20%3Ca%20hrefXEQRXXSQRX.%2Fflash%20links.htmlXSQRX%20targetXEQRX_SQR__blank_SQR_%3EXDQRXFLASH%20links.htmlXDQRX%3C%2Fa%3E%20and%20also%20%3Ca%20hrefXEQRXXSQRX.%2Fgloss.htmlXSQRX%20targetXEQRX_SQR__blank_SQR_%3EXDQRXGloss.htmlXDQRX%3C%2Fa%3E%20and%20%3Ca%20hrefXEQRXXSQRX.%2Flinker.htmlXSQRX%20targetXEQRX_SQR__blank_SQR_%3EXDQRXLinker.htmlXDQRX%3C%2Fa%3E%20in%20IntraMineXSQRXs%20Documentation%20folder%20for%20more%20details%20and%20some%20examples.%20And%20autolinking_demo.pl%20at%20the%20top%20of%20your%20IntraMine%20folder%20for%20a%20running%20example%20of%20the%20FLASH%20link%20algorithm.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EFLASH%20is%20short%20for%20Fast%20Local%20Automatic%20Source%20and%20text%20Hyperlinks.%20And%20yes%2C%20it%20does%20encourage%20XDQRXFLASH%20linksXDQRX%20which%20suffers%20from%20RAS%20syndrome.%20IXSQRXll%20fix%20that%20when%20we%20all%20stop%20saying%20XDQRXPIN%20number.XDQRX%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EAlt%3A%20Autolinks%2C%20automatic%20links%2C%20automatic%20linking%2C%20autolinking%2C%20FLASH%20link%2C%20FLASH%20linking%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">FLASH links</a></p></td></tr>
 <tr id='R21'><td n='21'></td><td><p class="outdent-unordered">&nbsp;&bull; broadcasts 'signal=filechange' to all IntraMine servers: the Status server in particular will respond by reloading its displayed list of recent file changes.</p></td></tr>
 <tr id='R22'><td n='22'></td><td></td></tr>
 <tr id='R23'><td n='23'></td><td><h2 id="file-consolidation">File consolidation</h2></td></tr>
 <tr class='shrunkrow'><td></td><td></td></tr>
-<tr id='R25'><td n='25'></td><td><a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EFILEWATCHER%3C%2Fstrong%3E%3A%20the%20name%20for%20intramine_filewatcher.pl%2C%20a%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3EBACKGROUND%20service%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EBackground%20service%3C%2Fstrong%3E%3A%20has%20no%20navigation%20bar%20entry%2C%20and%20typically%20no%20JavaScript.%20It%20lurks%20in%20the%20background.%20Two%20are%20supplied%20with%20IntraMine%3A%20the%20Watcher%20service%20monitors%20the%20file%20system%20for%20changes%2C%20and%20WS%20handles%20WebSockets%20communication.%20There%20can%20be%20only%20one%20running%20instance%20of%20a%20background%20service.%20See%20data%2Fserverlist.txt%20for%20a%20list%20of%20services.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EAlt%3A%20background%20server%2C%20background%20services%2C%20background%20servers%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20that%20monitors%20directories%20for%20changes%20based%20on%20your%20directory%20list%20in%20data%2Fsearch_directories.txt.%20It%20checks%20in%20regularly%20with%20the%20log%20from%20File%20Watcher%20Utilities%2C%20and%20also%20runs%20and%20listens%20to%20bats%2Ffoldermonitore.ps1%2C%20which%20pushes%20change%20notifications%20more%20quickly.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EAlt%3A%20File%20Watcher%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">FILEWATCHER</a> keeps three full paths lists: the current consolidated list;  a list of all new full paths that have come along since the last consolidation; and a list of deleted files. Consolidation into a single file takes place in the wee hours of the morning, and typically takes no more than a few seconds. intramine_filewatcher.pl#PeriodicallyConsolidate() decides if it's a good time to do it, and if so calls reverse_filepaths.pm#ConsolidateFullPathLists(). Since reverse_filepaths.pm keeps all paths in memory, consolidation consists of replacing the existing consolidated file with the list in memory, and then deleting the file holding new full paths.</td></tr>
+<tr id='R25'><td n='25'></td><td><a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EFILEWATCHER%3C%2Fstrong%3E%3A%20the%20name%20for%20intramine_filewatcher.pl%2C%20a%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3EBACKGROUND%20service%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EBackground%20service%3C%2Fstrong%3E%3A%20has%20no%20navigation%20bar%20entry%2C%20and%20typically%20no%20JavaScript.%20It%20lurks%20in%20the%20background.%20Two%20are%20supplied%20with%20IntraMine%3A%20the%20Watcher%20service%20monitors%20the%20file%20system%20for%20changes%2C%20and%20WS%20handles%20WebSockets%20communication.%20There%20can%20be%20only%20one%20running%20instance%20of%20a%20background%20service.%20See%20data%2Fserverlist.txt%20for%20a%20list%20of%20services.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EAlt%3A%20background%20server%2C%20background%20services%2C%20background%20servers%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20that%20monitors%20directories%20for%20changes%20based%20on%20your%20directory%20list%20in%20data%2Fsearch_directories.txt.%20It%20checks%20in%20regularly%20with%20the%20log%20from%20File%20Watcher%20Utilities%2C%20and%20also%20runs%20and%20listens%20to%20bats%2Ffoldermonitore.ps1%2C%20which%20pushes%20change%20notifications%20more%20quickly.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EAlt%3A%20File%20Watcher%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">FILEWATCHER</a> keeps three full paths lists: the current consolidated list;  a list of all new full paths that have come along since the last consolidation; and a list of deleted files. Consolidation into a single file takes place in the wee hours of the morning, and typically takes no more than a few seconds. intramine_filewatcher.pl#PeriodicallyConsolidate() decides if it's a good time to do it, and if so calls reverse_filepaths.pm#ConsolidateFullPathLists(). Since reverse_filepaths.pm keeps all paths in memory, consolidation consists of replacing the existing consolidated file with the list in memory, and then deleting the file holding new full paths.</td></tr>
 <tr id='R26'><td n='26'></td><td></td></tr>
 <tr id='R27'><td n='27'></td><td><h3 id="configuring-file-consolidation">Configuring file consolidation</h3></td></tr>
 <tr class='shrunkrow'><td></td><td></td></tr>
@@ -2738,7 +2797,7 @@ AAAOwgAADsIBFShKgAAAABh0RVh0U29mdHdhcmUAcGFpbnQubmV0IDQuMC45bDN+TgAAADNJREFU
 aEPt1rENACAMBDH2ny4lXUZ5hMQIpLN1Q9wKAACMubvZuyRJkqTvvd0EAIARyQF9AZMaj4RsiwAA
 AABJRU5ErkJggg==
 " width='98%' height='3' /></td></tr>
-<tr id='R31'><td n='31'></td><td># For <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EFILEWATCHER%3C%2Fstrong%3E%3A%20the%20name%20for%20intramine_filewatcher.pl%2C%20a%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3EBACKGROUND%20service%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EBackground%20service%3C%2Fstrong%3E%3A%20has%20no%20navigation%20bar%20entry%2C%20and%20typically%20no%20JavaScript.%20It%20lurks%20in%20the%20background.%20Two%20are%20supplied%20with%20IntraMine%3A%20the%20Watcher%20service%20monitors%20the%20file%20system%20for%20changes%2C%20and%20WS%20handles%20WebSockets%20communication.%20There%20can%20be%20only%20one%20running%20instance%20of%20a%20background%20service.%20See%20data%2Fserverlist.txt%20for%20a%20list%20of%20services.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EAlt%3A%20background%20server%2C%20background%20services%2C%20background%20servers%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20that%20monitors%20directories%20for%20changes%20based%20on%20your%20directory%20list%20in%20data%2Fsearch_directories.txt.%20It%20checks%20in%20regularly%20with%20the%20log%20from%20File%20Watcher%20Utilities%2C%20and%20also%20runs%20and%20listens%20to%20bats%2Ffoldermonitore.ps1%2C%20which%20pushes%20change%20notifications%20more%20quickly.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EAlt%3A%20File%20Watcher%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">FILEWATCHER</a>, the local start and end times for when</td></tr>
+<tr id='R31'><td n='31'></td><td># For <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EFILEWATCHER%3C%2Fstrong%3E%3A%20the%20name%20for%20intramine_filewatcher.pl%2C%20a%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3EBACKGROUND%20service%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EBackground%20service%3C%2Fstrong%3E%3A%20has%20no%20navigation%20bar%20entry%2C%20and%20typically%20no%20JavaScript.%20It%20lurks%20in%20the%20background.%20Two%20are%20supplied%20with%20IntraMine%3A%20the%20Watcher%20service%20monitors%20the%20file%20system%20for%20changes%2C%20and%20WS%20handles%20WebSockets%20communication.%20There%20can%20be%20only%20one%20running%20instance%20of%20a%20background%20service.%20See%20data%2Fserverlist.txt%20for%20a%20list%20of%20services.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EAlt%3A%20background%20server%2C%20background%20services%2C%20background%20servers%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20that%20monitors%20directories%20for%20changes%20based%20on%20your%20directory%20list%20in%20data%2Fsearch_directories.txt.%20It%20checks%20in%20regularly%20with%20the%20log%20from%20File%20Watcher%20Utilities%2C%20and%20also%20runs%20and%20listens%20to%20bats%2Ffoldermonitore.ps1%2C%20which%20pushes%20change%20notifications%20more%20quickly.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EAlt%3A%20File%20Watcher%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">FILEWATCHER</a>, the local start and end times for when</td></tr>
 <tr id='R32'><td n='32'></td><td># path consolidation is allowed. Default 3 AM to 5 AM.</td></tr>
 <tr id='R33'><td n='33'></td><td># Allow a window of at least two hours.</td></tr>
 <tr id='R34'><td n='34'></td><td>FILEWATCHER_CONSOLIDATION_START_HOUR	3</td></tr>
@@ -2752,11 +2811,11 @@ AABJRU5ErkJggg==
 <tr id='R38'><td n='38'></td><td></td></tr>
 <tr id='R39'><td n='39'></td><td><h2 id="api">API</h2></td></tr>
 <tr class='shrunkrow'><td></td><td></td></tr>
-<tr id='R41'><td n='41'></td><td>FILEWATCHER checks the <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EFile%20Watcher%3C%2Fstrong%3E%3A%20the%20name%20for%20intramine_filewatcher.pl%2C%20a%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3EBACKGROUND%20service%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EBackground%20service%3C%2Fstrong%3E%3A%20has%20no%20navigation%20bar%20entry%2C%20and%20typically%20no%20JavaScript.%20It%20lurks%20in%20the%20background.%20Two%20are%20supplied%20with%20IntraMine%3A%20the%20Watcher%20service%20monitors%20the%20file%20system%20for%20changes%2C%20and%20WS%20handles%20WebSockets%20communication.%20There%20can%20be%20only%20one%20running%20instance%20of%20a%20background%20service.%20See%20data%2Fserverlist.txt%20for%20a%20list%20of%20services.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EAlt%3A%20background%20server%2C%20background%20services%2C%20background%20servers%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20that%20monitors%20directories%20for%20changes%20based%20on%20your%20directory%20list%20in%20data%2Fsearch_directories.txt.%20It%20checks%20in%20regularly%20with%20the%20log%20from%20File%20Watcher%20Utilities%2C%20and%20also%20runs%20and%20listens%20to%20bats%2Ffoldermonitore.ps1%2C%20which%20pushes%20change%20notifications%20more%20quickly.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EAlt%3A%20FILEWATCHER%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">File Watcher</a> service log every thirty seconds, but also responds to a signal from foldermonitor.ps1, which picks up file changes every couple of seconds when they happen</td></tr>
+<tr id='R41'><td n='41'></td><td>FILEWATCHER checks the <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EFile%20Watcher%3C%2Fstrong%3E%3A%20the%20name%20for%20intramine_filewatcher.pl%2C%20a%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3EBACKGROUND%20service%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EBackground%20service%3C%2Fstrong%3E%3A%20has%20no%20navigation%20bar%20entry%2C%20and%20typically%20no%20JavaScript.%20It%20lurks%20in%20the%20background.%20Two%20are%20supplied%20with%20IntraMine%3A%20the%20Watcher%20service%20monitors%20the%20file%20system%20for%20changes%2C%20and%20WS%20handles%20WebSockets%20communication.%20There%20can%20be%20only%20one%20running%20instance%20of%20a%20background%20service.%20See%20data%2Fserverlist.txt%20for%20a%20list%20of%20services.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EAlt%3A%20background%20server%2C%20background%20services%2C%20background%20servers%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20that%20monitors%20directories%20for%20changes%20based%20on%20your%20directory%20list%20in%20data%2Fsearch_directories.txt.%20It%20checks%20in%20regularly%20with%20the%20log%20from%20File%20Watcher%20Utilities%2C%20and%20also%20runs%20and%20listens%20to%20bats%2Ffoldermonitore.ps1%2C%20which%20pushes%20change%20notifications%20more%20quickly.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EAlt%3A%20FILEWATCHER%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">File Watcher</a> service log every thirty seconds, but also responds to a signal from foldermonitor.ps1, which picks up file changes every couple of seconds when they happen</td></tr>
 <tr id='R42'><td n='42'></td><td></td></tr>
 <tr id='R43'><td n='43'></td><td><h3 id="respond-to-signal-that-the-file-system-has-changed">Respond to signal that the file system has changed</h3></td></tr>
 <tr class='shrunkrow'><td></td><td></td></tr>
-<tr id='R45'><td n='45'></td><td><strong>Action</strong>: handle a file system changed signal, by rebuilding the full path list, having <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EElasticsearch%3C%2Fstrong%3E%3A%20Arguably%20the%20best%20free%20search%20engine.%20IntraMine%20uses%20Elasticsearch%20for%20indexing%20source%20and%20text%20files%2C%20and%20searching%20them.%20It_SQR_s%20a%20bit%20huge%2C%20details%20can%20be%20found%20at%20%3Ca%20href_EQR__SQR_https%3A%2F%2Fwww.elastic.co%2Felasticsearch%2F_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_https%3A%2F%2Fwww.elastic.co%2Felas%3Cspan%20class_EQR__DQR_noshow_DQR_%3E%3C%2Fspan%3Eticsearch%2F_DQR_%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Elasticsearch</a> index the changes, and signalling if new files have been added or a folder has been renamed</td></tr>
+<tr id='R45'><td n='45'></td><td><strong>Action</strong>: handle a file system changed signal, by rebuilding the full path list, having <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EElasticsearch%3C%2Fstrong%3E%3A%20Arguably%20the%20best%20free%20search%20engine.%20IntraMine%20uses%20Elasticsearch%20for%20indexing%20source%20and%20text%20files%2C%20and%20searching%20them.%20ItXSQRXs%20a%20bit%20huge%2C%20details%20can%20be%20found%20at%20%3Ca%20hrefXEQRXXSQRXhttps%3A%2F%2Fwww.elastic.co%2Felasticsearch%2FXSQRX%20targetXEQRXXSQRX_blankXSQRX%3EXDQRXhttps%3A%2F%2Fwww.elastic.co%2Felas%3Cspan%20classXEQRXXDQRXnoshowXDQRX%3E%3C%2Fspan%3Eticsearch%2FXDQRX%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Elasticsearch</a> index the changes, and signalling if new files have been added or a folder has been renamed</td></tr>
 <tr id='R46'><td n='46'></td><td><strong>Request</strong>: /?signal=FILESYSTEMCHANGE</td></tr>
 <tr id='R47'><td n='47'></td><td><strong>Response</strong>: none</td></tr>
 <tr id='R48'><td n='48'></td><td><strong>For example</strong>: /?signal=FILESYSTEMCHANGE&amp;name=Watcher</td></tr>
@@ -2891,6 +2950,14 @@ const secondaryWrapperClass = 'popup-wrapper'; // wrapper is also called "target
 const secondaryContentClass = 'popup-content';
 const tertiaryWrapperClass = 'popup-wrapper3';
 const tertiaryContentClass = 'popup-content3';
+
+// Mouse move detection, no show if the mouse moves a lot.
+let shdefStartingX = 0;
+let shdefStartingY = 0;
+let shmaximumDeltaX = 30;
+let shmaximumDeltaY = 30;
+let shmouseHasMovedALot = false;
+let shdefinitionMouseMoveTimeout = 500; // milliseconds
 
 // Set the main IntraMine port, 81 by default.
 function setMainPort() {
@@ -3487,8 +3554,37 @@ function tipTopAndLeft(bestDirection, x, y, hintWidth, hintHeight, windowWidth, 
 }
 
 // The main event.
-async function showhint(hintContents, obj, e, tipwidth, isAnImage, shouldDecode) {
-	"use strict";
+async function showhint(hintContents, obj, e, tipwidth, isAnImage, shouldDecode, skipTimeouts=false) {
+	if (skipTimeouts)
+		{
+		shdefinitionMouseMoveTimeout = 10;
+		}
+	else
+		{
+		shdefinitionMouseMoveTimeout = 500;
+		}
+
+	// Note initial mouse position. We haven't moved much yet.
+	shdefStartingX = e.pageX;
+	shdefStartingY = e.pageY;
+	shmouseHasMovedALot = false;
+
+	// Install a temporary mousemove tracker.
+	window.addEventListener('mousemove', showhintMonitorMouseMoves);
+
+	setTimeout(function() {
+        showhintIfMouseDidNotMoveMuch(hintContents, obj, e, tipwidth, isAnImage, shouldDecode);
+		}, shdefinitionMouseMoveTimeout);
+	}
+
+async function showhintIfMouseDidNotMoveMuch(hintContents, obj, e, tipwidth, isAnImage, shouldDecode) {
+	// Remove temporary mousemove tracker.
+	window.removeEventListener('mousemove', showhintMonitorMouseMoves);
+
+	if (shmouseHasMovedALot)
+		{
+		return;
+		}
 
 	if (shouldDecode === undefined)
 		{
@@ -3519,25 +3615,19 @@ async function showhint(hintContents, obj, e, tipwidth, isAnImage, shouldDecode)
 			}
 		}
 	
-	// hintContents comes from <a onmouseover=showhint(hintContents)..., and has <table>, <div>
-	// etc elements that won't display properly as-is. So they are "de-natured" in
-	// gloss.pm#Gloss() at the end, replacing eg " with__DQUOTE_REP__and restored here
-	// by doing the opposite. See horrible.js.
-	////hintContents = horribleUnescape(hintContents);
-
 	if (shouldDecode)
 		{
 		setTimeout(function() {
 			showWithFreshPort(decodeHint(hintContents), obj, e, tipwidth, isAnImage);
-			}, 350);
+			}, 200);
 		}
 	else
 		{
 		setTimeout(function() {
 			showWithFreshPort(horribleUnescape(hintContents), obj, e, tipwidth, isAnImage);
-			}, 350);
+			}, 200);
 		}
-	}
+}
 
 function decodeHint(text) {
 	text = decodeURIComponent(text);
@@ -3545,7 +3635,33 @@ function decodeHint(text) {
 
 	text = putRealQuotes(text);
 
+	text = text.replace(/\%/g, '%25');
+
 	return(text);
+}
+
+function showhintMonitorMouseMoves(event) {
+	if (shmouseHasMovedALot)
+		{
+		return;
+		}
+	
+	let currentX = event.pageX;
+	let currentY = event.pageY;
+	let currentDeltaX = currentX - shdefStartingX;
+	if (currentDeltaX < 0)
+		{
+		currentDeltaX = -currentDeltaX;
+		}
+	let currentDeltaY = currentY - shdefStartingY;
+	if (currentDeltaY < 0)
+		{
+		currentDeltaY = -currentDeltaY;
+		}
+	if (currentDeltaX > shmaximumDeltaX || currentDeltaY > shmaximumDeltaY)
+		{
+			shmouseHasMovedALot = true;
+		}
 }
 
 // Special handling for some images: if hintContents looks like
@@ -3730,6 +3846,7 @@ function showhintAtferSettingHTML(hintContents, obj, e, tipwidth, isAnImage) {
 
 	// Horrible hack
 	hintContents = hintContents.replace(/__IMSPC__/g, "%20");
+	hintContents = hintContents.replace(/XXIMSPCXX/g, "%20");
 
 	hintParams.hintContents = hintContents;
 	hintParams.x = e.clientX;
@@ -5155,6 +5272,11 @@ function getTocWidthPixels() {
 		}
 	
 	let leftPaneWidthStr = localStorage.getItem(leftPaneWidthKey);
+	if (leftPaneWidthStr === null)
+		{
+		leftPaneWidthStr = "100.0";
+		}
+	
 	widthLeftPane = parseFloat(leftPaneWidthStr);
 	if (widthLeftPane < 50)
 		{
@@ -5265,33 +5387,51 @@ window.addEventListener("load", function() {
 // editing, and also in gloss.pm#Gloss() when applying Gloss to the
 // description.
 function horribleEscape(text) {
-	text = text.replace(/\=/g, '_EQR_');
-	text = text.replace(/\"/g, '_DQR_');
-	text = text.replace(/\'/g, '_SQR_');
-	text = text.replace(/\+/g, '_PSR_');
-	text = text.replace(/\%/g, '_PCR_');
-	text = text.replace(/\&/g, '_AMR_');
-	text = text.replace(/\\t/g, '_TR_');
-	text = text.replace(/\\/g, '_BSR_');
+	text = text.replace(/\=/g, 'XEQRX');
+	text = text.replace(/\"/g, 'XDQRX');
+	text = text.replace(/\'/g, 'XSQRX');
+	text = text.replace(/\+/g, 'XPSRX');
+	text = text.replace(/\%/g, 'XPCRX');
+	text = text.replace(/\&/g, 'XAMRX');
+	text = text.replace(/\\t/g, 'XTRX');
+	text = text.replace(/\\/g, 'XBSRX');
 
 	return(text);        
 }
 
 // Reverse of horribleEscape just above.
 function horribleUnescape(text) {
-	text = text.replace(/_EQR_/g, '=');
-	text = text.replace(/_DQR_/g, '\"');
-	text = text.replace(/_SQR_/g, '\'');
-	text = text.replace(/_PSR_/g, '+');
-	text = text.replace(/_PCR_/g, '%');
-	text = text.replace(/_AMR_/g, '&');
-	text = text.replace(/_TR_/g, '\\t');
-	text = text.replace(/_BSR_/g, '\\');
+	text = text.replace(/XEQRX/g, '=');
+	text = text.replace(/XDQRX/g, '\"');
+	text = text.replace(/XSQRX/g, '\'');
+	text = text.replace(/XPSRX/g, '+');
+	text = text.replace(/XPCRX/g, '%');
+	text = text.replace(/XAMRX/g, '&');
+	text = text.replace(/XTRX/g, '\\t');
+	text = text.replace(/XBSRX/g, '\\');
 
 	return(text);
 }
 
 function horribleUnescapeOldAndNew(text) {
+	text = text.replace(/XXEQUALSIGN_REPXX/g, '=');
+	text = text.replace(/XXDQUOTE_REPXX/g, '\"');
+	text = text.replace(/XXONEQUOTE_REPXX/g, '\'');
+	text = text.replace(/XXPLUSSIGN_REPXX/g, '+');
+	text = text.replace(/XXPERCENTSIGN_REPXX/g, '%');
+	text = text.replace(/XXAMPERSANDSIGN_REPXX/g, '&');
+	text = text.replace(/XXTABERINOXX/g, '\\t');
+	text = text.replace(/XXBSINOXX/g, '\\');
+
+	text = text.replace(/XEQRX/g, '=');
+	text = text.replace(/XDQRX/g, '\"');
+	text = text.replace(/XSQRX/g, '\'');
+	text = text.replace(/XPSRX/g, '+');
+	text = text.replace(/XPCRX/g, '%');
+	text = text.replace(/XAMRX/g, '&');
+	text = text.replace(/XTRX/g, '\\t');
+	text = text.replace(/XBSRX/g, '\\');
+	
 	text = text.replace(/__EQUALSIGN_REP__/g, '=');
 	text = text.replace(/__DQUOTE_REP__/g, '\"');
 	text = text.replace(/__ONEQUOTE_REP__/g, '\'');
@@ -5318,7 +5458,6 @@ function putRealQuotes(text) {
 
 	return(text);
 }
-
 </script>
 <script type="text/javascript">
 // viewerStart.js: used for non-CodeMirror views in intramine_viewer.pl.
@@ -6093,7 +6232,7 @@ function positionViewItems() {
 
 function finishStartup(reloading = false) {
 
-	if (thePath.match(/\.(txt|log|bat)$/))
+	if (thePath.match(/\.(txt|log|bat|pod)$/))
 		{
 		// use lolight highlighting, and process footnote popup math
 		putInLolightElements();
@@ -6158,10 +6297,10 @@ async function reloadNonCM(shortServerName, port, useEditorCache) {
 					{
 					if (typeof MathJax.typesetPromise !== 'undefined')
 						{
-						MathJax.typesetPromise([contentDiv]).then(() => {
-							;//console.log('Typesetting complete');
-						}).catch((err) => console.log(err.message));
-	
+						MathJax.startup.promise.then(() => {
+							return MathJax.typesetPromise([contentDiv]);
+						});
+						
 						setTimeout(doPopupMath, 100);
 						}
 					}
@@ -6257,7 +6396,7 @@ function finishReload() {
 
 	addToggleScrollListener();
 
-	reloadDiffs(diffScrollMarkerClass);
+	delayedReloadDiffs(diffScrollMarkerClass);
 
 	forgetLinesSeen();
 	addScrollListenerAndSetMarkdown();
@@ -6285,11 +6424,11 @@ function putInLolightElements() {
 		putInLolightPreAndClassForFootnoteRefs(el);
 	});
 
-	document.querySelectorAll('tr._FOOTNOTE_ td').forEach((el) => {
+	document.querySelectorAll('tr.XFOOTNOTEX td').forEach((el) => {
 		putInLolightPreAndClassForFootnoteRefsSTARTEND(el);
 	});
 
-	document.querySelectorAll('tr._FOOTNOTE_ td').forEach((el) => {
+	document.querySelectorAll('tr.XFOOTNOTEX td').forEach((el) => {
 		putInLolightPreAndClassForFootnoteRefs(el);
 	});
 
@@ -6309,7 +6448,7 @@ function putInLolightElements() {
 function putInLolightPreAndClass(el) {
 	let text = el.innerHTML;
 
-	let codeMarkerPosition = text.indexOf('X_STARTCB_X');
+	let codeMarkerPosition = text.indexOf('XSTARTCB');
 	if (codeMarkerPosition >= 0)
 		{
 		// FL = First/Last line of a code block. These are
@@ -6319,7 +6458,7 @@ function putInLolightPreAndClass(el) {
 		// them up when the document is ready.
 
 		let it = el.textContent;
-		if (it.indexOf('XX_STARTCB_XFL_X') == 0)
+		if (it.indexOf('XSTARTCB_FLX') == 0)
 			{
 			el.innerHTML = '';
 
@@ -6328,16 +6467,16 @@ function putInLolightPreAndClass(el) {
 
 			el.parentNode.firstElementChild.removeAttribute("n");
 			}
-		else if (it.indexOf('X_STARTCB_X') == 0)
+		else if (it.indexOf('XSTARTCBX') == 0)
 			{
 			//text = text.substring(9);
-			text = text.replace("X_STARTCB_X", "");
-			if (it.indexOf('X_STARTCB_XENDCODE') == 0)
+			text = text.replace("XSTARTCBX", "");
+			if (it.indexOf('_STARTCB_ENDCODE') == 0)
 				{
 				text = text.replace("ENDCODE", "");
 				}
 
-			text = text.replace("X_ENDCB_X", "");
+			text = text.replace("XENDCBX", "");
 			
 			el.innerHTML = '<pre class="lolight">' + text + '</pre>';
 			el.style.backgroundColor = "#f3f3f3";
@@ -6349,9 +6488,9 @@ function putInLolightPreAndClass(el) {
 function putInLolightPreAndClassForFootnoteRefsSIMPLE(el) {
 	let text = el.innerHTML;
 
-	text = text.replaceAll("XX_STARTCB_XFL_X", "");
-	text = text.replaceAll("X_STARTCB_X", "<pre class=&quot;lolight&quot; style=&quot;color: DarkRed; background-color: #f3f3f3;&quot;>");
-	text = text.replaceAll("X_ENDCB_X", "</pre>");
+	text = text.replaceAll("XSTARTCB_FLX", "");
+	text = text.replaceAll("XSTARTCBX", "<pre class=&quot;lolight&quot; style=&quot;color: DarkRed; background-color: #f3f3f3;&quot;>");
+	text = text.replaceAll("XENDCBX", "</pre>");
 	el.innerHTML = text;
 }
 
@@ -6370,12 +6509,12 @@ function putInLolightPreAndClassForFootnoteRefsSTARTEND(el) {
 	
 	let text = el.innerHTML;
 
-	text = text.replaceAll("XX_STARTCB_XFL_X", "");
+	text = text.replaceAll("XSTARTCB_FLX", "");
 
 	el.innerHTML = text;	
 }
 
-// repeatedly extract X_STARTCB_X...X_ENDCB_X chunks,
+// repeatedly extract XSTARTCBX...XENDCBX chunks,
 // "decode",
 // tokenize with lolight.tok(), get the innerHTML,
 // "encode",
@@ -6397,15 +6536,15 @@ function putInLolightPreAndClassForFootnoteRefs(el) {
 	let text = el.innerHTML;
 
 	// Fancy approach: decodeURIComponent, apply lolight, encodeURIComponent
-	text = text.replace(/X_STARTCB_X(.*?)X_ENDCB_X/g, (match) => {return lolightit(match)});
+	text = text.replace(/XSTARTCBX(.*?)XENDCBX/g, (match) => {return lolightit(match)});
 
 	el.innerHTML = text;
 }
 
 // Man, this one was fun.
 function lolightit(text) {
-	text = text.replace("X_STARTCB_X", "");
-	text = text.replace("X_ENDCB_X", "");
+	text = text.replace("XSTARTCBX", "");
+	text = text.replace("XENDCBX", "");
 	
 	text = decodeURIComponent(text);
 	text = horribleUnescape(text);
@@ -6468,6 +6607,8 @@ function doPopupMath() {
 						putInMathForPopups(el);
 					});
 				}
+
+			putGutterDiffMarksForMathJax();
 			}
 		}
 }
@@ -6490,15 +6631,15 @@ function putInMathForPopups(el) {
 	// Now MathJax.
 	if (typeof MathJax !== 'undefined')
 		{
-		text = text.replace(/_START_MATH_(.*?)_END_MATH_/g, (match) => {return mathit(match)});
+		text = text.replace(/XSTART_MATHX(.*?)XEND_MATHX/g, (match) => {return mathit(match)});
 		}
 	
 	el.innerHTML = text;
 }
 
 function mathit(text) {
-	text = text.replace("_START_MATH_", "");
-	text = text.replace("_END_MATH_", "");
+	text = text.replace("XSTART_MATHX", "");
+	text = text.replace("XEND_MATHX", "");
 	text = decodeURIComponent(text);
 	if (typeof text !== 'undefined' && text !== null)
 		{
@@ -6514,7 +6655,15 @@ function mathit(text) {
 	return(text);
 }
 
-
+function putGutterDiffMarksForMathJax() {
+	return;
+	document.querySelectorAll('.mathJaxWrapper').forEach((el) => {
+		//console.log("mathJaxWrapper");
+		let first = el.getAttribute('data-first-line');
+		let last = el.getAttribute('data-last-line');
+		console.log("F,L: |" + first + "|, |" + last + "|");
+	});
+}
 
 function doFootnoteMermaidDiagrams() {
 	if (thePath.match(/\.(txt|log|bat)$/))
@@ -6532,9 +6681,9 @@ async function putInMermaidForPopups() {
 			.replace(/&gt;/g, ">")
 			.replace(/&lt;/g, "<");
 
-		if (text.indexOf('__START_MERMAID__') >= 0)
+		if (text.indexOf('XXSTART_MERMAIDXX') >= 0)
 			{
-			const matches = [...text.matchAll(/__START_MERMAID__(.*?)__END_MERMAID__/gs)];
+			const matches = [...text.matchAll(/XXSTART_MERMAIDXX(.*?)XXEND_MERMAIDXX/gs)];
 			for (const match of matches)
 				{
 				const fullMatchText = match[0];
@@ -6561,9 +6710,9 @@ async function putInMermaidForFootnoteBodies(el) {
 	let text = el.innerHTML;
 
 
-	if (text.indexOf('__START_MERMAID__') >= 0) {
+	if (text.indexOf('XXSTART_MERMAIDXX') >= 0) {
 		// 1. Convert matchAll into a true array
-		const matches = [...text.matchAll(/__START_MERMAID__(.*?)__END_MERMAID__/gs)];
+		const matches = [...text.matchAll(/XXSTART_MERMAIDXX(.*?)XXEND_MERMAIDXX/gs)];
 		
 		for (const match of matches) {
 			// FIX: Extract index 0 to get the actual text string, not the match array object!
@@ -6581,8 +6730,8 @@ async function putInMermaidForFootnoteBodies(el) {
 }
 
 async function mermaidit(text) {
-	text = text.replace("__START_MERMAID__", "");
-	text = text.replace("__END_MERMAID__", "");
+	text = text.replace("XXSTART_MERMAIDXX", "");
+	text = text.replace("XXEND_MERMAIDXX", "");
 	text = decodeURIComponent(text);
 	if (typeof text !== 'undefined' && text !== null)
 		{
@@ -6605,8 +6754,8 @@ async function mermaidit(text) {
 }
 
 async function mermaiditForFootnoteBodies(text) {
-	text = text.replace("__START_MERMAID__", "");
-	text = text.replace("__END_MERMAID__", "");
+	text = text.replace("XXSTART_MERMAIDXX", "");
+	text = text.replace("XXEND_MERMAIDXX", "");
 	text = decodeURIComponent(text);
 	if (typeof text !== 'undefined' && text !== null)
 		{
@@ -7155,7 +7304,7 @@ function markHitsInScrollbar(textClassName, scrollHitClassName) {
 		}
 }
 
-function markDiffsInScrollbar(scrollHitClassName) {
+function delayedMarkDiffsInScrollbar(scrollHitClassName) {	
 	// Remove any current scroll markers (for when we are reloading).
 	removeElementsByClass(scrollHitClassName);
 
@@ -7223,7 +7372,7 @@ function markDiffsInScrollbar(scrollHitClassName) {
 	for (let i = 0; i < numDiffArrayEntries; ++i)
 		{
 		let lineTypeNum = textDiffChangedLines[i];
-		if (lineTypeNum === '0')
+		if (lineTypeNum === '0' || lineTypeNum === '')
 			{
 			continue;
 			}
@@ -7235,10 +7384,14 @@ function markDiffsInScrollbar(scrollHitClassName) {
 			continue;
 			}
 		
-		let rowElem = document.getElementById("R" + lineNum);
-		if (rowElem !== null)
+		let elem = document.getElementById("R" + lineNum);
+		if (elem === null)
 			{
-			let elementBoundRect = rowElem.getBoundingClientRect();
+			elem = getNonBodyElementForLineNum(lineNum);
+			}
+		if (elem !== null)
+			{
+			let elementBoundRect = elem.getBoundingClientRect();
 			let textHitY = elementBoundRect.top;
 			let positionInDoc = mainScrollY + textHitY - yTop;
 			let positionRatio = positionInDoc / mainScrolllHeight;
@@ -7255,9 +7408,77 @@ function markDiffsInScrollbar(scrollHitClassName) {
 	maintainShowHideDiffs();
 }
 
+// Delayed, to allow MathJax and Mermaid to finish rendering.
+function markDiffsInScrollbar(scrollHitClassName) {
+	setTimeout(function() {
+		delayedMarkDiffsInScrollbar(scrollHitClassName);
+		}, 3000);
+}
+
+// For raw HTML chunks and footnote bodies, retrieve elements based on having
+// custom data-first-line and data-last-line attributes.
+// Check if lineNum is in that range, return found element or null.
+function getNonBodyElementForLineNum(lineNum) {
+	let elements = document.querySelectorAll('[data-first-line]');
+	if (elements.length > 0)
+		{
+		for (let element of elements)
+			{
+			let first = element.getAttribute('data-first-line');
+			let last = element.getAttribute('data-last-line');
+			if (first !== null && last !== null)
+				{
+				first = parseInt(first, 10);
+				last = parseInt(last, 10);
+				if (lineNum >= first && lineNum <= last)
+					{
+					return(element);
+					}
+				}
+			}
+		}
+	
+	return(null);
+}
+
+async function delayedReloadDiffs(scrollHitClassName) {
+	setTimeout(function() {
+		reloadDiffs(scrollHitClassName);
+		}, 500);
+}
+
 async function reloadDiffs(scrollHitClassName) {
 	let theAction = 'http://' + mainIP + ':' + ourServerPort + '/?req=reloadDiffs' + '&FULLPATH=' + encodeURIComponent(thePath);
 
+	document.querySelectorAll('.diffRowGutterMarker').forEach(el => {
+		let nAttr = el.getAttribute('n');
+		if (nAttr !== null)
+			{
+			let strippedN = nAttr.split(" ")[0];
+			el.setAttribute('n', strippedN);
+			}
+		el.removeEventListener('click', diffMarkerClicked);
+		el.removeEventListener('mouseover', overDiffMarker);
+		el.removeEventListener('mouseout', outOfDiffMarker);
+		el.classList.remove('diffRowGutterMarker');
+	  });
+
+
+	document.querySelectorAll('.diffGutterMarker').forEach(el => {
+		el.classList.remove('diffGutterMarker');
+	  });
+	document.querySelectorAll('.diffGutterMarkerForFootnotes').forEach(el => {
+		el.classList.remove('diffGutterMarkerForFootnotes');
+	  });
+	  document.querySelectorAll('.diffGutterMarkerMathJax').forEach(el => {
+		el.classList.remove('diffGutterMarkerMathJax');
+	  });
+
+	if (typeof textDiffChangedLines === 'undefined')
+		{
+		console.log("textDiffChangedLines is undefined!");
+		return;
+		}
 	textDiffChangedLines.length = 0;
 
 	try {
@@ -7308,6 +7529,7 @@ async function reloadDiffs(scrollHitClassName) {
 								firstTD.addEventListener("click", diffMarkerClicked);
 								firstTD.addEventListener("mouseover", overDiffMarker);
 								firstTD.addEventListener("mouseout", outOfDiffMarker);
+								firstTD.classList.add("diffRowGutterMarker");
 								}
 							else if (type === 'D')
 								{
@@ -7315,6 +7537,7 @@ async function reloadDiffs(scrollHitClassName) {
 								firstTD.addEventListener("click", diffMarkerClicked);
 								firstTD.addEventListener("mouseover", overDiffMarker);
 								firstTD.addEventListener("mouseout", outOfDiffMarker);
+								firstTD.classList.add("diffRowGutterMarker");
 								}
 							}
 
@@ -7322,7 +7545,44 @@ async function reloadDiffs(scrollHitClassName) {
 						}
 					}
 
-				markDiffsInScrollbar(scrollHitClassName);
+				// Now look for raw HTML and footnote changes.
+				let elements = document.querySelectorAll('[data-first-line]');
+				if (elements.length > 0)
+					{
+					elements.forEach((element) => 
+						{
+						let first = element.getAttribute('data-first-line');
+						let last = element.getAttribute('data-last-line');
+						if (first !== null && last !== null)
+							{
+							first = parseInt(first, 10);
+							last = parseInt(last, 10);
+							for (let i = 0; i < diffsLen; ++i)
+								{
+								let type = diffs[i].substring(0, 1);
+								let lineNum = diffs[i].substring(1);
+								let lnum = parseInt(lineNum, 10);
+								if (lnum >= first && lnum <= last)
+									{
+									let gutterClass = 'diffGutterMarkerForFootnotes';
+									if (hasClass(element, 'rawHTML'))
+										{
+										gutterClass = 'diffGutterMarker';
+										}
+									else if (hasClass(element, 'mathJaxWrapper'))
+										{
+										gutterClass = 'diffGutterMarkerMathJax';
+										}
+									element.classList.add(gutterClass);
+									element.addEventListener("click", nonBodyMarkerClicked);
+									element.addEventListener("mouseover", overNonBodyMarker);
+									element.addEventListener("mouseout", outOfNonBodyMarker);
+									textDiffChangedLines.push(diffs[i]);
+									}
+								}
+							}
+						});
+					}
 				}
 			}
 		else
@@ -7897,7 +8157,6 @@ if (((typeof usingMathJax !== 'undefined') && usingMathJax) || ((typeof usingMer
 	{
 	ready(checkAndRunMathJaxAndMermaidForPopups);
 	}
-
 </script>
 <script type="text/javascript">
 /**

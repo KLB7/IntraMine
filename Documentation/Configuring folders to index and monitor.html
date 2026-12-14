@@ -920,9 +920,59 @@ a.embedded_image {
 	font: normal 10pt Consolas, Lucida Console, Lucida Sans Unicode, Lucida Grande, monospace;
 }
 
+.mathJaxWrapper {
+	position: relative;
+	border-left: 120px solid #F7F7F7;
+}
+
+.diffGutterMarkerMathJax::before {
+	content: "";
+	 position: absolute;
+	 left: -80px;
+	 top: 4px;
+	 width: 2px;
+	 height: 12px;
+	 background-color: #007bff;
+	 /*border-radius: 50%;  Makes a small circle */
+	 opacity: 0.5;
+}
+
+/*Git diff marker for raw HTML. */
+.diffGutterMarker::before {
+	content: "";
+	 position: absolute;
+	 left: 40px;
+	 top: 4px;
+	 width: 2px;
+	 height: 12px;
+	 background-color: #007bff;
+	 /*border-radius: 50%;  Makes a small circle */
+	 opacity: 0.5;
+ }
+
+ /*Git diff marker for footnote bodies. */
+ .diffGutterMarkerForFootnotes::before {
+	content: "";
+	 position: absolute;
+	 left: 1px;
+	 top: 4px;
+	 width: 2px;
+	 height: 12px;
+	 background-color: #007bff;
+	 /*border-radius: 50%;  Makes a small circle */
+	 opacity: 0.5;
+
+ }
+ 
 .gloss_div {
 	margin-bottom: 6px;
 }
+
+/* For footnotes with git diff markers (which are absolute). */
+.gloss_div {
+	position: relative;
+}
+
 
 /* footnote tables proper: */
 
@@ -935,7 +985,7 @@ a.embedded_image {
 	padding-left: 26px !important;
 }
 
-.gloss_div table:not(:first-child) tbody tr:first-child._FOOTNOTE_ {
+.gloss_div table:not(:first-child) tbody tr:first-child.XFOOTNOTEX {
 	padding-left: 4px !important;
 }
 
@@ -1040,6 +1090,10 @@ a.embedded_image {
 	padding: 0;
 	z-index:1000;
 	pointer-events: none;
+}
+
+.diffRowGutterMarker {
+	background-color: white;
 }
 
 .initial-hits-highlight {
@@ -1206,7 +1260,12 @@ code {
 	padding-left: 60px;
 }
 
-/* Footnoe inline HTML, less indent because there are no line numbers. */
+/* For git diff marker display for raw HTML. */
+.rawHTML {
+	position: relative;
+}
+
+/* Footnote inline HTML, less indent because there are no line numbers. */
 .gloss_div .rawHTML {
 	padding-left: 26px;
 }
@@ -1223,7 +1282,7 @@ p {
 }
 
 /*  Horizontal rule */
-tr._FOOTNOTE_ td .divhr {
+tr.XFOOTNOTEX td .divhr {
 	/*border-top: 1px solid #ccc; */
 	border: none;
 	margin: 0;
@@ -1232,7 +1291,7 @@ tr._FOOTNOTE_ td .divhr {
 	/*width: 600px;*/
 }
 
-tr._FOOTNOTE_ td .divhrThick {
+tr.XFOOTNOTEX td .divhrThick {
 	/*border-top: 2px solid #ccc; */
 	border: none;
 	margin: 0;
@@ -1280,7 +1339,7 @@ hr {
 
 /* Block quotes */
 /*
-.gloss_div table:not(:first-child) tbody tr:first-child.FOOTNOTE_, .gloss_div table:not(:first-child) tbody tr:first-child._FOOTNOTE_, .gloss_div table tbody tr:not(first-child)._FOOTNOTE_ {
+.gloss_div table:not(:first-child) tbody tr:first-child.FOOTNOTE_, .gloss_div table:not(:first-child) tbody tr:first-child.XFOOTNOTEX, .gloss_div table tbody tr:not(first-child).XFOOTNOTEX {
 	padding: 6px 0 0 4px !important;
 }
 
@@ -1290,7 +1349,7 @@ hr {
 }
 */
 
-table.imt tbody tr._FOOTNOTE_ {
+table.imt tbody tr.XFOOTNOTEX {
 	padding-left: 4px !important;
 }
 
@@ -1361,37 +1420,37 @@ table.imt tbody tr._FOOTNOTE_ {
 }
 
 /* Blockquoted ordinary footnote rows. */
-.bq_fn_div table.imt tr._FOOTNOTE_, .bq_icb table.imt tr._FOOTNOTE_ {
+.bq_fn_div table.imt tr.XFOOTNOTEX, .bq_icb table.imt tr.XFOOTNOTEX {
 	padding-top: 0;
 	margin: 0;
 	border-top: 6px solid #F2F8F2;
 }
 
-.bq1_fn_div table.imt tr._FOOTNOTE_, .bq1_icb table.imt tr._FOOTNOTE_ {
+.bq1_fn_div table.imt tr.XFOOTNOTEX, .bq1_icb table.imt tr.XFOOTNOTEX {
 	padding-top: 0;
 	margin: 0;
 	border-top: 6px solid #F2F8F2;
 }
 
-.bq2_fn_div table.imt tr._FOOTNOTE_, .bq2_icb table.imt tr._FOOTNOTE_ {
+.bq2_fn_div table.imt tr.XFOOTNOTEX, .bq2_icb table.imt tr.XFOOTNOTEX {
 	padding-top: 0;
 	margin: 0;
 	border-top: 6px solid #F2F8F2;
 }
 
-.bq3_fn_div table.imt tr._FOOTNOTE_, .bq3_icb table.imt tr._FOOTNOTE_ {
+.bq3_fn_div table.imt tr.XFOOTNOTEX, .bq3_icb table.imt tr.XFOOTNOTEX {
 	padding-top: 0;
 	margin: 0;
 	border-top: 6px solid #F2F8F2;
 }
 
-.bq4_fn_div table.imt tr._FOOTNOTE_, .bq4_icb table.imt tr._FOOTNOTE_ {
+.bq4_fn_div table.imt tr.XFOOTNOTEX, .bq4_icb table.imt tr.XFOOTNOTEX {
 	padding-top: 0;
 	margin: 0;
 	border-top: 6px solid #F2F8F2;
 }
 
-.bq5_fn_div table.imt tr._FOOTNOTE_, .bq5_icb table.imt tr._FOOTNOTE_ {
+.bq5_fn_div table.imt tr.XFOOTNOTEX, .bq5_icb table.imt tr.XFOOTNOTEX {
 	padding-top: 0;
 	margin: 0;
 	border-top: 6px solid #F2F8F2;
@@ -1402,12 +1461,12 @@ table.imt tbody tr._FOOTNOTE_ {
 	padding-bottom: 2px !important;
 }
 
-table.imt tr._FOOTNOTE_ td h1, table.imt tr._FOOTNOTE_ td h2, table.imt tr._FOOTNOTE_ td h3, table.imt tr._FOOTNOTE_ td h4 {
+table.imt tr.XFOOTNOTEX td h1, table.imt tr.XFOOTNOTEX td h2, table.imt tr.XFOOTNOTEX td h3, table.imt tr.XFOOTNOTEX td h4 {
 	background-color: #F2F8F2;      /* Light green */
 }
 
 
-tr._FOOTNOTE_ td {
+tr.XFOOTNOTEX td {
 	padding-left: 4px !important;
 	padding-right: 4px !important;
 }
@@ -1424,37 +1483,37 @@ tr._FOOTNOTE_ td {
 	padding-right: 4px !important;
 }
 
-tr._FOOTNOTE_ td.bq_fn, table.imt tr td.bq_fn, .gloss_div table :nth-child(1) td.bq_fn p {
+tr.XFOOTNOTEX td.bq_fn, table.imt tr td.bq_fn, .gloss_div table :nth-child(1) td.bq_fn p {
 	background-color: #F2F8F2 !important;      /* Light green */
 	/*padding-left: 40px;
 	border-left: 1px solid #bbb;*/
 }
 
-tr._FOOTNOTE_ td.bq1_fn, table.imt tr td.bq1_fn, .gloss_div table :nth-child(1) td.bq1_fn p {
+tr.XFOOTNOTEX td.bq1_fn, table.imt tr td.bq1_fn, .gloss_div table :nth-child(1) td.bq1_fn p {
 	background-color: #F2F8F2 !important;      /* Light green */
 	/*padding-left: 60px;
 	border-left: 1px solid #bbb;*/
 }
 
-tr._FOOTNOTE_ td.bq2_fn, table.imt tr td.bq2_fn, .gloss_div table :nth-child(1) td.bq2_fn p {
+tr.XFOOTNOTEX td.bq2_fn, table.imt tr td.bq2_fn, .gloss_div table :nth-child(1) td.bq2_fn p {
 	background-color: #F2F8F2 !important;      /* Light green */
 	/*padding-left: 80px;
 	border-left: 1px solid #bbb;*/
 }
 
-tr._FOOTNOTE_ td.bq3_fn, table.imt tr td.bq3_fn, .gloss_div table :nth-child(1) td.bq3_fn p {
+tr.XFOOTNOTEX td.bq3_fn, table.imt tr td.bq3_fn, .gloss_div table :nth-child(1) td.bq3_fn p {
 	background-color: #F2F8F2 !important;      /* Light green */
 	/*padding-left: 100px;
 	border-left: 1px solid #bbb;*/
 }
 
-tr._FOOTNOTE_ td.bq4_fn, table.imt tr td.bq4_fn, .gloss_div table :nth-child(1) td.bq4_fn p {
+tr.XFOOTNOTEX td.bq4_fn, table.imt tr td.bq4_fn, .gloss_div table :nth-child(1) td.bq4_fn p {
 	background-color: #F2F8F2 !important;      /* Light green */
 	/*padding-left: 120px;
 	border-left: 1px solid #bbb;*/
 }
 
-tr._FOOTNOTE_ td.bq5_fn, table.imt tr td.bq5_fn, .gloss_div table :nth-child(1) td.bq5_fn p {
+tr.XFOOTNOTEX td.bq5_fn, table.imt tr td.bq5_fn, .gloss_div table :nth-child(1) td.bq5_fn p {
 	background-color: #F2F8F2 !important;      /* Light green */
 	/*padding-left: 140px;
 	border-left: 1px solid #bbb;*/
@@ -1469,7 +1528,7 @@ tr._FOOTNOTE_ td.bq5_fn, table.imt tr td.bq5_fn, .gloss_div table :nth-child(1) 
 	border-left: 1px solid #bbb;
 }
 
-tr._FOOTNOTE_ td::before {
+tr.XFOOTNOTEX td::before {
     content: none !important;
 }
 
@@ -1741,11 +1800,11 @@ table.bordered.imt tr th:first-child {
 	padding-left: 4px;
 }
 
-.INDENTED_TABLE_PLACEHOLDER table.bordered tr._FOOTNOTE_, .INDENTED_TABLE_PLACEHOLDER table.bordered tr._FOOTNOTE_ :nth-child(1) {
+.INDENTED_TABLE_PLACEHOLDER table.bordered tr.XFOOTNOTEX, .INDENTED_TABLE_PLACEHOLDER table.bordered tr.XFOOTNOTEX :nth-child(1) {
 	background-color: #F2F8F2 !important;      /* Light green */
 }
 
-.INDENTED_TABLE_PLACEHOLDER table.bordered tr._FOOTNOTE_ th:first-child {
+.INDENTED_TABLE_PLACEHOLDER table.bordered tr.XFOOTNOTEX th:first-child {
 	background-color: #dce9f9 !important;
 }
 
@@ -2709,7 +2768,7 @@ span.ll-com { /* comments */
 <li class='h2' im-text-ln='89'><a href='#where-are-you'>Where are you?</a></li></ul></div><div id='scrollTextRightOfContents'><span id='top-of-document'></span><table class='imt'><tr id='R1'><td n='1'></td><td><h1 id="configuring-folders-to-index-and-monitor">Configuring folders to index and monitor</h1></td></tr>
 <tr class='shrunkrow'><td></td><td></td></tr>
 <tr id='R3'><td n='3'></td><td></td></tr>
-<tr id='R4'><td n='4'></td><td>The list of directories that you put in <strong>data/search_directories.txt</strong> will be used to tell <a class='glossary' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EElasticsearch%3C%2Fstrong%3E%3A%20Arguably%20the%20best%20free%20search%20engine.%20IntraMine%20uses%20Elasticsearch%20for%20indexing%20source%20and%20text%20files%2C%20and%20searching%20them.%20It_SQR_s%20a%20bit%20huge%2C%20details%20can%20be%20found%20at%20%3Ca%20href_EQR__SQR_https%3A%2F%2Fwww.elastic.co%2Felasticsearch%2F_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_https%3A%2F%2Fwww.elastic.co%2Felas%3Cspan%20class_EQR__DQR_noshow_DQR_%3E%3C%2Fspan%3Eticsearch%2F_DQR_%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Elasticsearch</a> which directories to index, and also to create an XML config file for the <a class='glossary' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EFile%20Watcher%3C%2Fstrong%3E%3A%20the%20name%20for%20intramine_filewatcher.pl%2C%20a%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3EBACKGROUND%20service%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EBackground%20service%3C%2Fstrong%3E%3A%20has%20no%20navigation%20bar%20entry%2C%20and%20typically%20no%20JavaScript.%20It%20lurks%20in%20the%20background.%20Two%20are%20supplied%20with%20IntraMine%3A%20the%20Watcher%20service%20monitors%20the%20file%20system%20for%20changes%2C%20and%20WS%20handles%20WebSockets%20communication.%20There%20can%20be%20only%20one%20running%20instance%20of%20a%20background%20service.%20See%20data%2Fserverlist.txt%20for%20a%20list%20of%20services.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EAlt%3A%20background%20server%2C%20background%20services%2C%20background%20servers%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20that%20monitors%20directories%20for%20changes%20based%20on%20your%20directory%20list%20in%20data%2Fsearch_directories.txt.%20It%20checks%20in%20regularly%20with%20the%20log%20from%20File%20Watcher%20Utilities%2C%20and%20also%20runs%20and%20listens%20to%20bats%2Ffoldermonitore.ps1%2C%20which%20pushes%20change%20notifications%20more%20quickly.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EAlt%3A%20FILEWATCHER%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">File Watcher</a> service that tells it which directories to monitor for changes, so that the changed files can be re-indexed. Specific subfolders can also be ignored (skipped) for indexing and monitoring.</td></tr>
+<tr id='R4'><td n='4'></td><td>The list of directories that you put in <strong>data/search_directories.txt</strong> will be used to tell <a class='glossary' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EElasticsearch%3C%2Fstrong%3E%3A%20Arguably%20the%20best%20free%20search%20engine.%20IntraMine%20uses%20Elasticsearch%20for%20indexing%20source%20and%20text%20files%2C%20and%20searching%20them.%20ItXSQRXs%20a%20bit%20huge%2C%20details%20can%20be%20found%20at%20%3Ca%20hrefXEQRXXSQRXhttps%3A%2F%2Fwww.elastic.co%2Felasticsearch%2FXSQRX%20targetXEQRXXSQRX_blankXSQRX%3EXDQRXhttps%3A%2F%2Fwww.elastic.co%2Felas%3Cspan%20classXEQRXXDQRXnoshowXDQRX%3E%3C%2Fspan%3Eticsearch%2FXDQRX%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Elasticsearch</a> which directories to index, and also to create an XML config file for the <a class='glossary' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EFile%20Watcher%3C%2Fstrong%3E%3A%20the%20name%20for%20intramine_filewatcher.pl%2C%20a%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3EBACKGROUND%20service%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EBackground%20service%3C%2Fstrong%3E%3A%20has%20no%20navigation%20bar%20entry%2C%20and%20typically%20no%20JavaScript.%20It%20lurks%20in%20the%20background.%20Two%20are%20supplied%20with%20IntraMine%3A%20the%20Watcher%20service%20monitors%20the%20file%20system%20for%20changes%2C%20and%20WS%20handles%20WebSockets%20communication.%20There%20can%20be%20only%20one%20running%20instance%20of%20a%20background%20service.%20See%20data%2Fserverlist.txt%20for%20a%20list%20of%20services.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EAlt%3A%20background%20server%2C%20background%20services%2C%20background%20servers%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20that%20monitors%20directories%20for%20changes%20based%20on%20your%20directory%20list%20in%20data%2Fsearch_directories.txt.%20It%20checks%20in%20regularly%20with%20the%20log%20from%20File%20Watcher%20Utilities%2C%20and%20also%20runs%20and%20listens%20to%20bats%2Ffoldermonitore.ps1%2C%20which%20pushes%20change%20notifications%20more%20quickly.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EAlt%3A%20FILEWATCHER%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">File Watcher</a> service that tells it which directories to monitor for changes, so that the changed files can be re-indexed. Specific subfolders can also be ignored (skipped) for indexing and monitoring.</td></tr>
 <tr id='R5'><td n='5'></td><td></td></tr>
 <tr id='R6'><td n='6'></td><td>Open up your <a href='../data/search_directories.html' target='_blank'>data/search_directories.txt</a> and let's get to it.</td></tr>
 <tr id='R7'><td n='7'></td><td></td></tr>
@@ -2721,11 +2780,11 @@ AAAOwgAADsIBFShKgAAAABh0RVh0U29mdHdhcmUAcGFpbnQubmV0IDQuMC45bDN+TgAAADNJREFU
 aEPt1rENACAMBDH2ny4lXUZ5hMQIpLN1Q9wKAACMubvZuyRJkqTvvd0EAIARyQF9AZMaj4RsiwAA
 AABJRU5ErkJggg==
 " width='98%' height='3' /></td></tr>
-<tr id='R12'><td n='12'></td><td><strong>Location</strong>: IntraMine can index files in directories on <a class='glossary' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3ENAS%3C%2Fstrong%3E%3A%20Network%20Attached%20Storage.%20These%20are%20drives%20accessed%20over%20Ethernet%2C%20as%20opposed%20to%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3Elocally%20attached%20storage%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3ELocally%20attached%20storage%3C%2Fstrong%3E%3A%20Storage%20attached%20directly%20to%20your%20computer%2C%20typically%20via%20USB%20or%20SATA.%20Drives%20on%20your%20network%20are%20called%20NAS%20%28Network%20Attached%20Storage%29.%20IntraMine%20can%20index%20all%20source%20and%20text%20files%20on%20local%20storage%2C%20and%20also%20monitor%20them%20for%20changes%20and%20re-index.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20which%20is%20connected%20directly%20to%20your%20PC%20via%20USB%20or%20SATA.%20IntraMine%20can%20index%20files%20on%20NAS%2C%20but%20cannot%20monitor%20them%20for%20changes%2C%20so%20static%20source%20files%20in%20a%20library%20are%20fine%2C%20but%20constantly%20changing%20source%20files%20in%20a%20project%20you_SQR_re%20working%20on%20would%20require%20regular%20manual%20re-indexing%20in%20order%20for%20IntraMine%20to%20show%20up-to-date%20search%20results.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">NAS</a>, but can't monitor them for changes. You <em>can</em> index NAS directories, but changes won't be picked up, so searches will be out of date. Any directory on local attached storage (SATA, USB plugged directly into your IntraMine box) can be both indexed and monitored.</td></tr>
+<tr id='R12'><td n='12'></td><td><strong>Location</strong>: IntraMine can index files in directories on <a class='glossary' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3ENAS%3C%2Fstrong%3E%3A%20Network%20Attached%20Storage.%20These%20are%20drives%20accessed%20over%20Ethernet%2C%20as%20opposed%20to%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3Elocally%20attached%20storage%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3ELocally%20attached%20storage%3C%2Fstrong%3E%3A%20Storage%20attached%20directly%20to%20your%20computer%2C%20typically%20via%20USB%20or%20SATA.%20Drives%20on%20your%20network%20are%20called%20NAS%20%28Network%20Attached%20Storage%29.%20IntraMine%20can%20index%20all%20source%20and%20text%20files%20on%20local%20storage%2C%20and%20also%20monitor%20them%20for%20changes%20and%20re-index.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20which%20is%20connected%20directly%20to%20your%20PC%20via%20USB%20or%20SATA.%20IntraMine%20can%20index%20files%20on%20NAS%2C%20but%20cannot%20monitor%20them%20for%20changes%2C%20so%20static%20source%20files%20in%20a%20library%20are%20fine%2C%20but%20constantly%20changing%20source%20files%20in%20a%20project%20youXSQRXre%20working%20on%20would%20require%20regular%20manual%20re-indexing%20in%20order%20for%20IntraMine%20to%20show%20up-to-date%20search%20results.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">NAS</a>, but can't monitor them for changes. You <em>can</em> index NAS directories, but changes won't be picked up, so searches will be out of date. Any directory on local attached storage (SATA, USB plugged directly into your IntraMine box) can be both indexed and monitored.</td></tr>
 <tr id='R13'><td n='13'></td><td></td></tr>
 <tr id='R14'><td n='14'></td><td><strong>Index</strong>: set the Index field to 1 for folders that you want to index. For the first run, all entries should be set to 1. Later, if you want to add a folder without losing your current index, Index should be set to 0 for all folders except the new entry. For more about maintaining your search index, see <a href='./Indexing additional files.html' target='_blank'>"Indexing additional files.txt"</a>.</td></tr>
 <tr id='R15'><td n='15'></td><td></td></tr>
-<tr id='R16'><td n='16'></td><td><strong>Monitor</strong>: set the Monitor field to 1 for all local storage, and set it to 0 for all <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3ENAS%3C%2Fstrong%3E%3A%20Network%20Attached%20Storage.%20These%20are%20drives%20accessed%20over%20Ethernet%2C%20as%20opposed%20to%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3Elocally%20attached%20storage%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3ELocally%20attached%20storage%3C%2Fstrong%3E%3A%20Storage%20attached%20directly%20to%20your%20computer%2C%20typically%20via%20USB%20or%20SATA.%20Drives%20on%20your%20network%20are%20called%20NAS%20%28Network%20Attached%20Storage%29.%20IntraMine%20can%20index%20all%20source%20and%20text%20files%20on%20local%20storage%2C%20and%20also%20monitor%20them%20for%20changes%20and%20re-index.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20which%20is%20connected%20directly%20to%20your%20PC%20via%20USB%20or%20SATA.%20IntraMine%20can%20index%20files%20on%20NAS%2C%20but%20cannot%20monitor%20them%20for%20changes%2C%20so%20static%20source%20files%20in%20a%20library%20are%20fine%2C%20but%20constantly%20changing%20source%20files%20in%20a%20project%20you_SQR_re%20working%20on%20would%20require%20regular%20manual%20re-indexing%20in%20order%20for%20IntraMine%20to%20show%20up-to-date%20search%20results.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">NAS</a> (network attached storage).</td></tr>
+<tr id='R16'><td n='16'></td><td><strong>Monitor</strong>: set the Monitor field to 1 for all local storage, and set it to 0 for all <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3ENAS%3C%2Fstrong%3E%3A%20Network%20Attached%20Storage.%20These%20are%20drives%20accessed%20over%20Ethernet%2C%20as%20opposed%20to%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3Elocally%20attached%20storage%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3ELocally%20attached%20storage%3C%2Fstrong%3E%3A%20Storage%20attached%20directly%20to%20your%20computer%2C%20typically%20via%20USB%20or%20SATA.%20Drives%20on%20your%20network%20are%20called%20NAS%20%28Network%20Attached%20Storage%29.%20IntraMine%20can%20index%20all%20source%20and%20text%20files%20on%20local%20storage%2C%20and%20also%20monitor%20them%20for%20changes%20and%20re-index.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20which%20is%20connected%20directly%20to%20your%20PC%20via%20USB%20or%20SATA.%20IntraMine%20can%20index%20files%20on%20NAS%2C%20but%20cannot%20monitor%20them%20for%20changes%2C%20so%20static%20source%20files%20in%20a%20library%20are%20fine%2C%20but%20constantly%20changing%20source%20files%20in%20a%20project%20youXSQRXre%20working%20on%20would%20require%20regular%20manual%20re-indexing%20in%20order%20for%20IntraMine%20to%20show%20up-to-date%20search%20results.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">NAS</a> (network attached storage).</td></tr>
 <tr id='R17'><td n='17'></td><td class='vam'><img style='display: block;' src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA3oAAAADCAIAAABK9Oq7AAAABGdBTUEAALGPC/xhBQAAAAlwSFlz
 AAAOwgAADsIBFShKgAAAABh0RVh0U29mdHdhcmUAcGFpbnQubmV0IDQuMC45bDN+TgAAADNJREFU
 aEPt1rENACAMBDH2ny4lXUZ5hMQIpLN1Q9wKAACMubvZuyRJkqTvvd0EAIARyQF9AZMaj4RsiwAA
@@ -2756,23 +2815,23 @@ AABJRU5ErkJggg==
 <tr id='R32'><td n='32'></td><td>project51 will be indexed and monitored,</td></tr>
 <tr id='R33'><td n='33'></td><td>however its \test and \logs subfolders will be skipped for both indexing and monitoring.</td></tr>
 <tr id='R34'><td n='34'></td><td></td></tr>
-<tr id='R35'><td n='35'></td><td><h2 id="nas-locations"><a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3ENAS%3C%2Fstrong%3E%3A%20Network%20Attached%20Storage.%20These%20are%20drives%20accessed%20over%20Ethernet%2C%20as%20opposed%20to%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3Elocally%20attached%20storage%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3ELocally%20attached%20storage%3C%2Fstrong%3E%3A%20Storage%20attached%20directly%20to%20your%20computer%2C%20typically%20via%20USB%20or%20SATA.%20Drives%20on%20your%20network%20are%20called%20NAS%20%28Network%20Attached%20Storage%29.%20IntraMine%20can%20index%20all%20source%20and%20text%20files%20on%20local%20storage%2C%20and%20also%20monitor%20them%20for%20changes%20and%20re-index.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20which%20is%20connected%20directly%20to%20your%20PC%20via%20USB%20or%20SATA.%20IntraMine%20can%20index%20files%20on%20NAS%2C%20but%20cannot%20monitor%20them%20for%20changes%2C%20so%20static%20source%20files%20in%20a%20library%20are%20fine%2C%20but%20constantly%20changing%20source%20files%20in%20a%20project%20you_SQR_re%20working%20on%20would%20require%20regular%20manual%20re-indexing%20in%20order%20for%20IntraMine%20to%20show%20up-to-date%20search%20results.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">NAS</a> locations</h2></td></tr>
+<tr id='R35'><td n='35'></td><td><h2 id="nas-locations"><a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3ENAS%3C%2Fstrong%3E%3A%20Network%20Attached%20Storage.%20These%20are%20drives%20accessed%20over%20Ethernet%2C%20as%20opposed%20to%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3Elocally%20attached%20storage%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3ELocally%20attached%20storage%3C%2Fstrong%3E%3A%20Storage%20attached%20directly%20to%20your%20computer%2C%20typically%20via%20USB%20or%20SATA.%20Drives%20on%20your%20network%20are%20called%20NAS%20%28Network%20Attached%20Storage%29.%20IntraMine%20can%20index%20all%20source%20and%20text%20files%20on%20local%20storage%2C%20and%20also%20monitor%20them%20for%20changes%20and%20re-index.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20which%20is%20connected%20directly%20to%20your%20PC%20via%20USB%20or%20SATA.%20IntraMine%20can%20index%20files%20on%20NAS%2C%20but%20cannot%20monitor%20them%20for%20changes%2C%20so%20static%20source%20files%20in%20a%20library%20are%20fine%2C%20but%20constantly%20changing%20source%20files%20in%20a%20project%20youXSQRXre%20working%20on%20would%20require%20regular%20manual%20re-indexing%20in%20order%20for%20IntraMine%20to%20show%20up-to-date%20search%20results.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">NAS</a> locations</h2></td></tr>
 <tr class='shrunkrow'><td></td><td></td></tr>
-<tr id='R37'><td n='37'></td><td>To specify a <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3ENAS%3C%2Fstrong%3E%3A%20Network%20Attached%20Storage.%20These%20are%20drives%20accessed%20over%20Ethernet%2C%20as%20opposed%20to%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3Elocally%20attached%20storage%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3ELocally%20attached%20storage%3C%2Fstrong%3E%3A%20Storage%20attached%20directly%20to%20your%20computer%2C%20typically%20via%20USB%20or%20SATA.%20Drives%20on%20your%20network%20are%20called%20NAS%20%28Network%20Attached%20Storage%29.%20IntraMine%20can%20index%20all%20source%20and%20text%20files%20on%20local%20storage%2C%20and%20also%20monitor%20them%20for%20changes%20and%20re-index.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20which%20is%20connected%20directly%20to%20your%20PC%20via%20USB%20or%20SATA.%20IntraMine%20can%20index%20files%20on%20NAS%2C%20but%20cannot%20monitor%20them%20for%20changes%2C%20so%20static%20source%20files%20in%20a%20library%20are%20fine%2C%20but%20constantly%20changing%20source%20files%20in%20a%20project%20you_SQR_re%20working%20on%20would%20require%20regular%20manual%20re-indexing%20in%20order%20for%20IntraMine%20to%20show%20up-to-date%20search%20results.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">NAS</a> directory as a Location:</td></tr>
+<tr id='R37'><td n='37'></td><td>To specify a <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3ENAS%3C%2Fstrong%3E%3A%20Network%20Attached%20Storage.%20These%20are%20drives%20accessed%20over%20Ethernet%2C%20as%20opposed%20to%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3Elocally%20attached%20storage%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3ELocally%20attached%20storage%3C%2Fstrong%3E%3A%20Storage%20attached%20directly%20to%20your%20computer%2C%20typically%20via%20USB%20or%20SATA.%20Drives%20on%20your%20network%20are%20called%20NAS%20%28Network%20Attached%20Storage%29.%20IntraMine%20can%20index%20all%20source%20and%20text%20files%20on%20local%20storage%2C%20and%20also%20monitor%20them%20for%20changes%20and%20re-index.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20which%20is%20connected%20directly%20to%20your%20PC%20via%20USB%20or%20SATA.%20IntraMine%20can%20index%20files%20on%20NAS%2C%20but%20cannot%20monitor%20them%20for%20changes%2C%20so%20static%20source%20files%20in%20a%20library%20are%20fine%2C%20but%20constantly%20changing%20source%20files%20in%20a%20project%20youXSQRXre%20working%20on%20would%20require%20regular%20manual%20re-indexing%20in%20order%20for%20IntraMine%20to%20show%20up-to-date%20search%20results.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">NAS</a> directory as a Location:</td></tr>
 <tr id='R38'><td n='38'></td><td><p class="ol-1">1. First share it, of course</p></td></tr>
 <tr id='R39'><td n='39'></td><td><p class="ol-1">2. Note the \\host-name\share-name of the directory you want to share</p></td></tr>
-<tr id='R40'><td n='40'></td><td><p class="ol-1">3. Use "<a class='glossary' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EMap%20network%20drive%3C%2Fstrong%3E%3A%20Open%20a%20File%20Explorer%20window%2C%20click%20on%20_DQR_This%20PC_DQR_%20on%20the%20left%2C%20and%20then%20select%20_DQR_Map%20network%20drive_DQR_%20at%20the%20top.%20Enter%20the%20_BSR__BSR__BSR__BSR_host-name_BSR__BSR_share-name%20you%20want%20to%20map%2C%20and%20then%20select%20a%20drive%20letter%20to%20map%20it%20to%20on%20the%20PC%20you_SQR_re%20sitting%20at.%20Whether%20or%20not%20you_SQR_ll%20want%20to%20reconnect%20using%20a%20different%20account%20is%20up%20to%20you%2C%20depending%20on%20how%20you_SQR_ve%20set%20things%20up.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Map network drive</a>" to map it to a drive letter on your IntraMine box</p></td></tr>
+<tr id='R40'><td n='40'></td><td><p class="ol-1">3. Use "<a class='glossary' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EMap%20network%20drive%3C%2Fstrong%3E%3A%20Open%20a%20File%20Explorer%20window%2C%20click%20on%20XDQRXThis%20PCXDQRX%20on%20the%20left%2C%20and%20then%20select%20XDQRXMap%20network%20driveXDQRX%20at%20the%20top.%20Enter%20the%20XBSRXXBSRXXBSRXXBSRXhost-nameXBSRXXBSRXshare-name%20you%20want%20to%20map%2C%20and%20then%20select%20a%20drive%20letter%20to%20map%20it%20to%20on%20the%20PC%20youXSQRXre%20sitting%20at.%20Whether%20or%20not%20youXSQRXll%20want%20to%20reconnect%20using%20a%20different%20account%20is%20up%20to%20you%2C%20depending%20on%20how%20youXSQRXve%20set%20things%20up.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Map network drive</a>" to map it to a drive letter on your IntraMine box</p></td></tr>
 <tr id='R41'><td n='41'></td><td><p class="ol-1">4. And then use the drive letter with a colon (eg "H:") as the Location.</p></td></tr>
 <tr id='R42'><td n='42'></td><td></td></tr>
-<tr id='R43'><td n='43'></td><td>Unfortunately, <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EFile%20Watcher%3C%2Fstrong%3E%3A%20the%20name%20for%20intramine_filewatcher.pl%2C%20a%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3EBACKGROUND%20service%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EBackground%20service%3C%2Fstrong%3E%3A%20has%20no%20navigation%20bar%20entry%2C%20and%20typically%20no%20JavaScript.%20It%20lurks%20in%20the%20background.%20Two%20are%20supplied%20with%20IntraMine%3A%20the%20Watcher%20service%20monitors%20the%20file%20system%20for%20changes%2C%20and%20WS%20handles%20WebSockets%20communication.%20There%20can%20be%20only%20one%20running%20instance%20of%20a%20background%20service.%20See%20data%2Fserverlist.txt%20for%20a%20list%20of%20services.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EAlt%3A%20background%20server%2C%20background%20services%2C%20background%20servers%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20that%20monitors%20directories%20for%20changes%20based%20on%20your%20directory%20list%20in%20data%2Fsearch_directories.txt.%20It%20checks%20in%20regularly%20with%20the%20log%20from%20File%20Watcher%20Utilities%2C%20and%20also%20runs%20and%20listens%20to%20bats%2Ffoldermonitore.ps1%2C%20which%20pushes%20change%20notifications%20more%20quickly.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EAlt%3A%20FILEWATCHER%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">File Watcher</a> cannot easily or reliably monitor network attached storage (<a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3ENAS%3C%2Fstrong%3E%3A%20Network%20Attached%20Storage.%20These%20are%20drives%20accessed%20over%20Ethernet%2C%20as%20opposed%20to%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3Elocally%20attached%20storage%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3ELocally%20attached%20storage%3C%2Fstrong%3E%3A%20Storage%20attached%20directly%20to%20your%20computer%2C%20typically%20via%20USB%20or%20SATA.%20Drives%20on%20your%20network%20are%20called%20NAS%20%28Network%20Attached%20Storage%29.%20IntraMine%20can%20index%20all%20source%20and%20text%20files%20on%20local%20storage%2C%20and%20also%20monitor%20them%20for%20changes%20and%20re-index.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20which%20is%20connected%20directly%20to%20your%20PC%20via%20USB%20or%20SATA.%20IntraMine%20can%20index%20files%20on%20NAS%2C%20but%20cannot%20monitor%20them%20for%20changes%2C%20so%20static%20source%20files%20in%20a%20library%20are%20fine%2C%20but%20constantly%20changing%20source%20files%20in%20a%20project%20you_SQR_re%20working%20on%20would%20require%20regular%20manual%20re-indexing%20in%20order%20for%20IntraMine%20to%20show%20up-to-date%20search%20results.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">NAS</a>) directories for changes. You <em>can</em> index NAS directories, but changes won't be picked up, so searches will be out of date. For NAS directories, set the "Index" field to 1, and the "Monitor" field to 0.</td></tr>
+<tr id='R43'><td n='43'></td><td>Unfortunately, <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EFile%20Watcher%3C%2Fstrong%3E%3A%20the%20name%20for%20intramine_filewatcher.pl%2C%20a%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3EBACKGROUND%20service%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EBackground%20service%3C%2Fstrong%3E%3A%20has%20no%20navigation%20bar%20entry%2C%20and%20typically%20no%20JavaScript.%20It%20lurks%20in%20the%20background.%20Two%20are%20supplied%20with%20IntraMine%3A%20the%20Watcher%20service%20monitors%20the%20file%20system%20for%20changes%2C%20and%20WS%20handles%20WebSockets%20communication.%20There%20can%20be%20only%20one%20running%20instance%20of%20a%20background%20service.%20See%20data%2Fserverlist.txt%20for%20a%20list%20of%20services.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EAlt%3A%20background%20server%2C%20background%20services%2C%20background%20servers%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20that%20monitors%20directories%20for%20changes%20based%20on%20your%20directory%20list%20in%20data%2Fsearch_directories.txt.%20It%20checks%20in%20regularly%20with%20the%20log%20from%20File%20Watcher%20Utilities%2C%20and%20also%20runs%20and%20listens%20to%20bats%2Ffoldermonitore.ps1%2C%20which%20pushes%20change%20notifications%20more%20quickly.%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EAlt%3A%20FILEWATCHER%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">File Watcher</a> cannot easily or reliably monitor network attached storage (<a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3ENAS%3C%2Fstrong%3E%3A%20Network%20Attached%20Storage.%20These%20are%20drives%20accessed%20over%20Ethernet%2C%20as%20opposed%20to%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3Elocally%20attached%20storage%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3ELocally%20attached%20storage%3C%2Fstrong%3E%3A%20Storage%20attached%20directly%20to%20your%20computer%2C%20typically%20via%20USB%20or%20SATA.%20Drives%20on%20your%20network%20are%20called%20NAS%20%28Network%20Attached%20Storage%29.%20IntraMine%20can%20index%20all%20source%20and%20text%20files%20on%20local%20storage%2C%20and%20also%20monitor%20them%20for%20changes%20and%20re-index.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20which%20is%20connected%20directly%20to%20your%20PC%20via%20USB%20or%20SATA.%20IntraMine%20can%20index%20files%20on%20NAS%2C%20but%20cannot%20monitor%20them%20for%20changes%2C%20so%20static%20source%20files%20in%20a%20library%20are%20fine%2C%20but%20constantly%20changing%20source%20files%20in%20a%20project%20youXSQRXre%20working%20on%20would%20require%20regular%20manual%20re-indexing%20in%20order%20for%20IntraMine%20to%20show%20up-to-date%20search%20results.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">NAS</a>) directories for changes. You <em>can</em> index NAS directories, but changes won't be picked up, so searches will be out of date. For NAS directories, set the "Index" field to 1, and the "Monitor" field to 0.</td></tr>
 <tr id='R44'><td n='44'></td><td></td></tr>
-<tr id='R45'><td n='45'></td><td>Any directory on <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3ELocally%20attached%20storage%3C%2Fstrong%3E%3A%20Storage%20attached%20directly%20to%20your%20computer%2C%20typically%20via%20USB%20or%20SATA.%20Drives%20on%20your%20network%20are%20called%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3ENAS%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3ENAS%3C%2Fstrong%3E%3A%20Network%20Attached%20Storage.%20These%20are%20drives%20accessed%20over%20Ethernet%2C%20as%20opposed%20to%20locally%20attached%20storage%20which%20is%20connected%20directly%20to%20your%20PC%20via%20USB%20or%20SATA.%20IntraMine%20can%20index%20files%20on%20NAS%2C%20but%20cannot%20monitor%20them%20for%20changes%2C%20so%20static%20source%20files%20in%20a%20library%20are%20fine%2C%20but%20constantly%20changing%20source%20files%20in%20a%20project%20you_SQR_re%20working%20on%20would%20require%20regular%20manual%20re-indexing%20in%20order%20for%20IntraMine%20to%20show%20up-to-date%20search%20results.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20%28Network%20Attached%20Storage%29.%20IntraMine%20can%20index%20all%20source%20and%20text%20files%20on%20local%20storage%2C%20and%20also%20monitor%20them%20for%20changes%20and%20re-index.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">locally attached storage</a> (drives plugged directly into your IntraMine box) can be indexed and monitored. For directories on locally attached drives, set both "Index" and "Monitor" to 1.</td></tr>
+<tr id='R45'><td n='45'></td><td>Any directory on <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3ELocally%20attached%20storage%3C%2Fstrong%3E%3A%20Storage%20attached%20directly%20to%20your%20computer%2C%20typically%20via%20USB%20or%20SATA.%20Drives%20on%20your%20network%20are%20called%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3ENAS%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3ENAS%3C%2Fstrong%3E%3A%20Network%20Attached%20Storage.%20These%20are%20drives%20accessed%20over%20Ethernet%2C%20as%20opposed%20to%20locally%20attached%20storage%20which%20is%20connected%20directly%20to%20your%20PC%20via%20USB%20or%20SATA.%20IntraMine%20can%20index%20files%20on%20NAS%2C%20but%20cannot%20monitor%20them%20for%20changes%2C%20so%20static%20source%20files%20in%20a%20library%20are%20fine%2C%20but%20constantly%20changing%20source%20files%20in%20a%20project%20youXSQRXre%20working%20on%20would%20require%20regular%20manual%20re-indexing%20in%20order%20for%20IntraMine%20to%20show%20up-to-date%20search%20results.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20%28Network%20Attached%20Storage%29.%20IntraMine%20can%20index%20all%20source%20and%20text%20files%20on%20local%20storage%2C%20and%20also%20monitor%20them%20for%20changes%20and%20re-index.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">locally attached storage</a> (drives plugged directly into your IntraMine box) can be indexed and monitored. For directories on locally attached drives, set both "Index" and "Monitor" to 1.</td></tr>
 <tr id='R46'><td n='46'></td><td></td></tr>
 <tr id='R47'><td n='47'></td><td><h2 id="enter-your-directories-and-drives">Enter your directories and drives</h2></td></tr>
 <tr class='shrunkrow'><td></td><td></td></tr>
 <tr id='R49'><td n='49'></td><td>Enter the path to the directory, and then a 1 or 0 under the Index and Monitor columns, separating the three fields with one or more tabs. Forward slashes or backslashes can be used. Directory paths should not be enclosed in quotes. And no trailing slash please on the path.</td></tr>
 <tr id='R50'><td n='50'></td><td></td></tr>
-<tr id='R51'><td n='51'></td><td>So, with your list in hand, put in the paths of all the directories containing source or text files that you'll be interested in searching. Here's my personal list, as an example (H: is a "<a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3ENAS%3C%2Fstrong%3E%3A%20Network%20Attached%20Storage.%20These%20are%20drives%20accessed%20over%20Ethernet%2C%20as%20opposed%20to%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3Elocally%20attached%20storage%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3ELocally%20attached%20storage%3C%2Fstrong%3E%3A%20Storage%20attached%20directly%20to%20your%20computer%2C%20typically%20via%20USB%20or%20SATA.%20Drives%20on%20your%20network%20are%20called%20NAS%20%28Network%20Attached%20Storage%29.%20IntraMine%20can%20index%20all%20source%20and%20text%20files%20on%20local%20storage%2C%20and%20also%20monitor%20them%20for%20changes%20and%20re-index.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20which%20is%20connected%20directly%20to%20your%20PC%20via%20USB%20or%20SATA.%20IntraMine%20can%20index%20files%20on%20NAS%2C%20but%20cannot%20monitor%20them%20for%20changes%2C%20so%20static%20source%20files%20in%20a%20library%20are%20fine%2C%20but%20constantly%20changing%20source%20files%20in%20a%20project%20you_SQR_re%20working%20on%20would%20require%20regular%20manual%20re-indexing%20in%20order%20for%20IntraMine%20to%20show%20up-to-date%20search%20results.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">NAS</a>" location mapped to a shared folder on a different PC):</td></tr>
+<tr id='R51'><td n='51'></td><td>So, with your list in hand, put in the paths of all the directories containing source or text files that you'll be interested in searching. Here's my personal list, as an example (H: is a "<a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3ENAS%3C%2Fstrong%3E%3A%20Network%20Attached%20Storage.%20These%20are%20drives%20accessed%20over%20Ethernet%2C%20as%20opposed%20to%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3Elocally%20attached%20storage%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3ELocally%20attached%20storage%3C%2Fstrong%3E%3A%20Storage%20attached%20directly%20to%20your%20computer%2C%20typically%20via%20USB%20or%20SATA.%20Drives%20on%20your%20network%20are%20called%20NAS%20%28Network%20Attached%20Storage%29.%20IntraMine%20can%20index%20all%20source%20and%20text%20files%20on%20local%20storage%2C%20and%20also%20monitor%20them%20for%20changes%20and%20re-index.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20which%20is%20connected%20directly%20to%20your%20PC%20via%20USB%20or%20SATA.%20IntraMine%20can%20index%20files%20on%20NAS%2C%20but%20cannot%20monitor%20them%20for%20changes%2C%20so%20static%20source%20files%20in%20a%20library%20are%20fine%2C%20but%20constantly%20changing%20source%20files%20in%20a%20project%20youXSQRXre%20working%20on%20would%20require%20regular%20manual%20re-indexing%20in%20order%20for%20IntraMine%20to%20show%20up-to-date%20search%20results.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">NAS</a>" location mapped to a shared folder on a different PC):</td></tr>
 <tr id='R52'><td n='52'></td><td class='vam'><img style='display: block;' src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA3oAAAADCAIAAABK9Oq7AAAABGdBTUEAALGPC/xhBQAAAAlwSFlz
 AAAOwgAADsIBFShKgAAAABh0RVh0U29mdHdhcmUAcGFpbnQubmV0IDQuMC45bDN+TgAAADNJREFU
 aEPt1rENACAMBDH2ny4lXUZ5hMQIpLN1Q9wKAACMubvZuyRJkqTvvd0EAIARyQF9AZMaj4RsiwAA
@@ -2794,7 +2853,7 @@ aEPt1rENACAMBDH2ny4lXUZ5hMQIpLN1Q9wKAACMubvZuyRJkqTvvd0EAIARyQF9AZMaj4RsiwAA
 AABJRU5ErkJggg==
 " width='98%' height='3' /></td></tr>
 <tr id='R64'><td n='64'></td><td></td></tr>
-<tr id='R65'><td n='65'></td><td>Reminder, put a 1 in the Index column for all directories, and a 1 in the Monitor column for all directories on <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3ELocally%20attached%20storage%3C%2Fstrong%3E%3A%20Storage%20attached%20directly%20to%20your%20computer%2C%20typically%20via%20USB%20or%20SATA.%20Drives%20on%20your%20network%20are%20called%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3ENAS%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3ENAS%3C%2Fstrong%3E%3A%20Network%20Attached%20Storage.%20These%20are%20drives%20accessed%20over%20Ethernet%2C%20as%20opposed%20to%20locally%20attached%20storage%20which%20is%20connected%20directly%20to%20your%20PC%20via%20USB%20or%20SATA.%20IntraMine%20can%20index%20files%20on%20NAS%2C%20but%20cannot%20monitor%20them%20for%20changes%2C%20so%20static%20source%20files%20in%20a%20library%20are%20fine%2C%20but%20constantly%20changing%20source%20files%20in%20a%20project%20you_SQR_re%20working%20on%20would%20require%20regular%20manual%20re-indexing%20in%20order%20for%20IntraMine%20to%20show%20up-to-date%20search%20results.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20%28Network%20Attached%20Storage%29.%20IntraMine%20can%20index%20all%20source%20and%20text%20files%20on%20local%20storage%2C%20and%20also%20monitor%20them%20for%20changes%20and%20re-index.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">locally attached storage</a>, with a 0 for <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3ENAS%3C%2Fstrong%3E%3A%20Network%20Attached%20Storage.%20These%20are%20drives%20accessed%20over%20Ethernet%2C%20as%20opposed%20to%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3Elocally%20attached%20storage%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3ELocally%20attached%20storage%3C%2Fstrong%3E%3A%20Storage%20attached%20directly%20to%20your%20computer%2C%20typically%20via%20USB%20or%20SATA.%20Drives%20on%20your%20network%20are%20called%20NAS%20%28Network%20Attached%20Storage%29.%20IntraMine%20can%20index%20all%20source%20and%20text%20files%20on%20local%20storage%2C%20and%20also%20monitor%20them%20for%20changes%20and%20re-index.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20which%20is%20connected%20directly%20to%20your%20PC%20via%20USB%20or%20SATA.%20IntraMine%20can%20index%20files%20on%20NAS%2C%20but%20cannot%20monitor%20them%20for%20changes%2C%20so%20static%20source%20files%20in%20a%20library%20are%20fine%2C%20but%20constantly%20changing%20source%20files%20in%20a%20project%20you_SQR_re%20working%20on%20would%20require%20regular%20manual%20re-indexing%20in%20order%20for%20IntraMine%20to%20show%20up-to-date%20search%20results.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">NAS</a> locations. That's what you see in the example above ("H:" is a shared folder on another PC in my setup).</td></tr>
+<tr id='R65'><td n='65'></td><td>Reminder, put a 1 in the Index column for all directories, and a 1 in the Monitor column for all directories on <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3ELocally%20attached%20storage%3C%2Fstrong%3E%3A%20Storage%20attached%20directly%20to%20your%20computer%2C%20typically%20via%20USB%20or%20SATA.%20Drives%20on%20your%20network%20are%20called%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3ENAS%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3ENAS%3C%2Fstrong%3E%3A%20Network%20Attached%20Storage.%20These%20are%20drives%20accessed%20over%20Ethernet%2C%20as%20opposed%20to%20locally%20attached%20storage%20which%20is%20connected%20directly%20to%20your%20PC%20via%20USB%20or%20SATA.%20IntraMine%20can%20index%20files%20on%20NAS%2C%20but%20cannot%20monitor%20them%20for%20changes%2C%20so%20static%20source%20files%20in%20a%20library%20are%20fine%2C%20but%20constantly%20changing%20source%20files%20in%20a%20project%20youXSQRXre%20working%20on%20would%20require%20regular%20manual%20re-indexing%20in%20order%20for%20IntraMine%20to%20show%20up-to-date%20search%20results.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20%28Network%20Attached%20Storage%29.%20IntraMine%20can%20index%20all%20source%20and%20text%20files%20on%20local%20storage%2C%20and%20also%20monitor%20them%20for%20changes%20and%20re-index.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">locally attached storage</a>, with a 0 for <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3ENAS%3C%2Fstrong%3E%3A%20Network%20Attached%20Storage.%20These%20are%20drives%20accessed%20over%20Ethernet%2C%20as%20opposed%20to%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3Elocally%20attached%20storage%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3ELocally%20attached%20storage%3C%2Fstrong%3E%3A%20Storage%20attached%20directly%20to%20your%20computer%2C%20typically%20via%20USB%20or%20SATA.%20Drives%20on%20your%20network%20are%20called%20NAS%20%28Network%20Attached%20Storage%29.%20IntraMine%20can%20index%20all%20source%20and%20text%20files%20on%20local%20storage%2C%20and%20also%20monitor%20them%20for%20changes%20and%20re-index.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20which%20is%20connected%20directly%20to%20your%20PC%20via%20USB%20or%20SATA.%20IntraMine%20can%20index%20files%20on%20NAS%2C%20but%20cannot%20monitor%20them%20for%20changes%2C%20so%20static%20source%20files%20in%20a%20library%20are%20fine%2C%20but%20constantly%20changing%20source%20files%20in%20a%20project%20youXSQRXre%20working%20on%20would%20require%20regular%20manual%20re-indexing%20in%20order%20for%20IntraMine%20to%20show%20up-to-date%20search%20results.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">NAS</a> locations. That's what you see in the example above ("H:" is a shared folder on another PC in my setup).</td></tr>
 <tr id='R66'><td n='66'></td><td></td></tr>
 <tr id='R67'><td n='67'></td><td><h2 id="folders-and-files-not-indexed">Folders and files not indexed</h2></td></tr>
 <tr class='shrunkrow'><td></td><td></td></tr>
@@ -2808,14 +2867,14 @@ AABJRU5ErkJggg==
 <tr id='R76'><td n='76'></td><td></td></tr>
 <tr id='R77'><td n='77'></td><td><h2 id="adding-a-directory">Adding a directory</h2></td></tr>
 <tr class='shrunkrow'><td></td><td></td></tr>
-<tr id='R79'><td n='79'></td><td>After running IntraMine for a bit, you might want to add a directory or two and not have to completely rebuild your <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EElasticsearch%3C%2Fstrong%3E%3A%20Arguably%20the%20best%20free%20search%20engine.%20IntraMine%20uses%20Elasticsearch%20for%20indexing%20source%20and%20text%20files%2C%20and%20searching%20them.%20It_SQR_s%20a%20bit%20huge%2C%20details%20can%20be%20found%20at%20%3Ca%20href_EQR__SQR_https%3A%2F%2Fwww.elastic.co%2Felasticsearch%2F_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_https%3A%2F%2Fwww.elastic.co%2Felas%3Cspan%20class_EQR__DQR_noshow_DQR_%3E%3C%2Fspan%3Eticsearch%2F_DQR_%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Elasticsearch</a> index (which can take some time). To do that, see <a href='./Indexing additional files.html' target='_blank'>"Indexing additional files.txt"</a>.</td></tr>
+<tr id='R79'><td n='79'></td><td>After running IntraMine for a bit, you might want to add a directory or two and not have to completely rebuild your <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EElasticsearch%3C%2Fstrong%3E%3A%20Arguably%20the%20best%20free%20search%20engine.%20IntraMine%20uses%20Elasticsearch%20for%20indexing%20source%20and%20text%20files%2C%20and%20searching%20them.%20ItXSQRXs%20a%20bit%20huge%2C%20details%20can%20be%20found%20at%20%3Ca%20hrefXEQRXXSQRXhttps%3A%2F%2Fwww.elastic.co%2Felasticsearch%2FXSQRX%20targetXEQRXXSQRX_blankXSQRX%3EXDQRXhttps%3A%2F%2Fwww.elastic.co%2Felas%3Cspan%20classXEQRXXDQRXnoshowXDQRX%3E%3C%2Fspan%3Eticsearch%2FXDQRX%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Elasticsearch</a> index (which can take some time). To do that, see <a href='./Indexing additional files.html' target='_blank'>"Indexing additional files.txt"</a>.</td></tr>
 <tr id='R80'><td n='80'></td><td></td></tr>
 <tr id='R81'><td n='81'></td><td>You might prefer to just do a complete reindex instead, since it doesn't take that long. To do that, see <a href='./Reindex.html' target='_blank'>"Reindex.html"</a>.</td></tr>
 <tr id='R82'><td n='82'></td><td></td></tr>
 <tr id='R83'><td n='83'></td><td><h2 id="why-the-index-and-monitor-fields">Why the Index and Monitor fields?</h2></td></tr>
 <tr class='shrunkrow'><td></td><td></td></tr>
 <tr id='R85'><td n='85'></td><td>There are situations where changing the 0's an 1's can be useful:</td></tr>
-<tr id='R86'><td n='86'></td><td><p class="outdent-unordered">&nbsp;&bull; if you want to add a folder later, you can set all of the Index entries to 0 except for the folder you're adding, and run IM_ADD_INDEX.bat to add the files in the new folder to your <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EElasticsearch%3C%2Fstrong%3E%3A%20Arguably%20the%20best%20free%20search%20engine.%20IntraMine%20uses%20Elasticsearch%20for%20indexing%20source%20and%20text%20files%2C%20and%20searching%20them.%20It_SQR_s%20a%20bit%20huge%2C%20details%20can%20be%20found%20at%20%3Ca%20href_EQR__SQR_https%3A%2F%2Fwww.elastic.co%2Felasticsearch%2F_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_https%3A%2F%2Fwww.elastic.co%2Felas%3Cspan%20class_EQR__DQR_noshow_DQR_%3E%3C%2Fspan%3Eticsearch%2F_DQR_%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Elasticsearch</a> index without deleting your current index. Set Monitor for the new folder as above, to 1 if it's locally attached, 0 if it's a <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3ENAS%3C%2Fstrong%3E%3A%20Network%20Attached%20Storage.%20These%20are%20drives%20accessed%20over%20Ethernet%2C%20as%20opposed%20to%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3Elocally%20attached%20storage%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3ELocally%20attached%20storage%3C%2Fstrong%3E%3A%20Storage%20attached%20directly%20to%20your%20computer%2C%20typically%20via%20USB%20or%20SATA.%20Drives%20on%20your%20network%20are%20called%20NAS%20%28Network%20Attached%20Storage%29.%20IntraMine%20can%20index%20all%20source%20and%20text%20files%20on%20local%20storage%2C%20and%20also%20monitor%20them%20for%20changes%20and%20re-index.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20which%20is%20connected%20directly%20to%20your%20PC%20via%20USB%20or%20SATA.%20IntraMine%20can%20index%20files%20on%20NAS%2C%20but%20cannot%20monitor%20them%20for%20changes%2C%20so%20static%20source%20files%20in%20a%20library%20are%20fine%2C%20but%20constantly%20changing%20source%20files%20in%20a%20project%20you_SQR_re%20working%20on%20would%20require%20regular%20manual%20re-indexing%20in%20order%20for%20IntraMine%20to%20show%20up-to-date%20search%20results.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">NAS</a> location. For the whole description of adding a directory, see <a href='./Indexing additional files.html' target='_blank'>"Indexing additional files.txt"</a>.</p></td></tr>
+<tr id='R86'><td n='86'></td><td><p class="outdent-unordered">&nbsp;&bull; if you want to add a folder later, you can set all of the Index entries to 0 except for the folder you're adding, and run IM_ADD_INDEX.bat to add the files in the new folder to your <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EElasticsearch%3C%2Fstrong%3E%3A%20Arguably%20the%20best%20free%20search%20engine.%20IntraMine%20uses%20Elasticsearch%20for%20indexing%20source%20and%20text%20files%2C%20and%20searching%20them.%20ItXSQRXs%20a%20bit%20huge%2C%20details%20can%20be%20found%20at%20%3Ca%20hrefXEQRXXSQRXhttps%3A%2F%2Fwww.elastic.co%2Felasticsearch%2FXSQRX%20targetXEQRXXSQRX_blankXSQRX%3EXDQRXhttps%3A%2F%2Fwww.elastic.co%2Felas%3Cspan%20classXEQRXXDQRXnoshowXDQRX%3E%3C%2Fspan%3Eticsearch%2FXDQRX%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Elasticsearch</a> index without deleting your current index. Set Monitor for the new folder as above, to 1 if it's locally attached, 0 if it's a <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3ENAS%3C%2Fstrong%3E%3A%20Network%20Attached%20Storage.%20These%20are%20drives%20accessed%20over%20Ethernet%2C%20as%20opposed%20to%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3Elocally%20attached%20storage%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3ELocally%20attached%20storage%3C%2Fstrong%3E%3A%20Storage%20attached%20directly%20to%20your%20computer%2C%20typically%20via%20USB%20or%20SATA.%20Drives%20on%20your%20network%20are%20called%20NAS%20%28Network%20Attached%20Storage%29.%20IntraMine%20can%20index%20all%20source%20and%20text%20files%20on%20local%20storage%2C%20and%20also%20monitor%20them%20for%20changes%20and%20re-index.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20which%20is%20connected%20directly%20to%20your%20PC%20via%20USB%20or%20SATA.%20IntraMine%20can%20index%20files%20on%20NAS%2C%20but%20cannot%20monitor%20them%20for%20changes%2C%20so%20static%20source%20files%20in%20a%20library%20are%20fine%2C%20but%20constantly%20changing%20source%20files%20in%20a%20project%20youXSQRXre%20working%20on%20would%20require%20regular%20manual%20re-indexing%20in%20order%20for%20IntraMine%20to%20show%20up-to-date%20search%20results.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">NAS</a> location. For the whole description of adding a directory, see <a href='./Indexing additional files.html' target='_blank'>"Indexing additional files.txt"</a>.</p></td></tr>
 <tr id='R87'><td n='87'></td><td><p class="outdent-unordered">&nbsp;&bull; if a directory on a local drive, eg "C:\boost" contains files that will not change, you can set Monitor to 0 for it, and not bother monitoring for changes.</p></td></tr>
 <tr id='R88'><td n='88'></td><td></td></tr>
 <tr id='R89'><td n='89'></td><td><h2 id="where-are-you">Where are you?</h2></td></tr>
@@ -2950,6 +3009,14 @@ const secondaryWrapperClass = 'popup-wrapper'; // wrapper is also called "target
 const secondaryContentClass = 'popup-content';
 const tertiaryWrapperClass = 'popup-wrapper3';
 const tertiaryContentClass = 'popup-content3';
+
+// Mouse move detection, no show if the mouse moves a lot.
+let shdefStartingX = 0;
+let shdefStartingY = 0;
+let shmaximumDeltaX = 30;
+let shmaximumDeltaY = 30;
+let shmouseHasMovedALot = false;
+let shdefinitionMouseMoveTimeout = 500; // milliseconds
 
 // Set the main IntraMine port, 81 by default.
 function setMainPort() {
@@ -3546,8 +3613,37 @@ function tipTopAndLeft(bestDirection, x, y, hintWidth, hintHeight, windowWidth, 
 }
 
 // The main event.
-async function showhint(hintContents, obj, e, tipwidth, isAnImage, shouldDecode) {
-	"use strict";
+async function showhint(hintContents, obj, e, tipwidth, isAnImage, shouldDecode, skipTimeouts=false) {
+	if (skipTimeouts)
+		{
+		shdefinitionMouseMoveTimeout = 10;
+		}
+	else
+		{
+		shdefinitionMouseMoveTimeout = 500;
+		}
+
+	// Note initial mouse position. We haven't moved much yet.
+	shdefStartingX = e.pageX;
+	shdefStartingY = e.pageY;
+	shmouseHasMovedALot = false;
+
+	// Install a temporary mousemove tracker.
+	window.addEventListener('mousemove', showhintMonitorMouseMoves);
+
+	setTimeout(function() {
+        showhintIfMouseDidNotMoveMuch(hintContents, obj, e, tipwidth, isAnImage, shouldDecode);
+		}, shdefinitionMouseMoveTimeout);
+	}
+
+async function showhintIfMouseDidNotMoveMuch(hintContents, obj, e, tipwidth, isAnImage, shouldDecode) {
+	// Remove temporary mousemove tracker.
+	window.removeEventListener('mousemove', showhintMonitorMouseMoves);
+
+	if (shmouseHasMovedALot)
+		{
+		return;
+		}
 
 	if (shouldDecode === undefined)
 		{
@@ -3578,25 +3674,19 @@ async function showhint(hintContents, obj, e, tipwidth, isAnImage, shouldDecode)
 			}
 		}
 	
-	// hintContents comes from <a onmouseover=showhint(hintContents)..., and has <table>, <div>
-	// etc elements that won't display properly as-is. So they are "de-natured" in
-	// gloss.pm#Gloss() at the end, replacing eg " with__DQUOTE_REP__and restored here
-	// by doing the opposite. See horrible.js.
-	////hintContents = horribleUnescape(hintContents);
-
 	if (shouldDecode)
 		{
 		setTimeout(function() {
 			showWithFreshPort(decodeHint(hintContents), obj, e, tipwidth, isAnImage);
-			}, 350);
+			}, 200);
 		}
 	else
 		{
 		setTimeout(function() {
 			showWithFreshPort(horribleUnescape(hintContents), obj, e, tipwidth, isAnImage);
-			}, 350);
+			}, 200);
 		}
-	}
+}
 
 function decodeHint(text) {
 	text = decodeURIComponent(text);
@@ -3604,7 +3694,33 @@ function decodeHint(text) {
 
 	text = putRealQuotes(text);
 
+	text = text.replace(/\%/g, '%25');
+
 	return(text);
+}
+
+function showhintMonitorMouseMoves(event) {
+	if (shmouseHasMovedALot)
+		{
+		return;
+		}
+	
+	let currentX = event.pageX;
+	let currentY = event.pageY;
+	let currentDeltaX = currentX - shdefStartingX;
+	if (currentDeltaX < 0)
+		{
+		currentDeltaX = -currentDeltaX;
+		}
+	let currentDeltaY = currentY - shdefStartingY;
+	if (currentDeltaY < 0)
+		{
+		currentDeltaY = -currentDeltaY;
+		}
+	if (currentDeltaX > shmaximumDeltaX || currentDeltaY > shmaximumDeltaY)
+		{
+			shmouseHasMovedALot = true;
+		}
 }
 
 // Special handling for some images: if hintContents looks like
@@ -3789,6 +3905,7 @@ function showhintAtferSettingHTML(hintContents, obj, e, tipwidth, isAnImage) {
 
 	// Horrible hack
 	hintContents = hintContents.replace(/__IMSPC__/g, "%20");
+	hintContents = hintContents.replace(/XXIMSPCXX/g, "%20");
 
 	hintParams.hintContents = hintContents;
 	hintParams.x = e.clientX;
@@ -5214,6 +5331,11 @@ function getTocWidthPixels() {
 		}
 	
 	let leftPaneWidthStr = localStorage.getItem(leftPaneWidthKey);
+	if (leftPaneWidthStr === null)
+		{
+		leftPaneWidthStr = "100.0";
+		}
+	
 	widthLeftPane = parseFloat(leftPaneWidthStr);
 	if (widthLeftPane < 50)
 		{
@@ -5324,33 +5446,51 @@ window.addEventListener("load", function() {
 // editing, and also in gloss.pm#Gloss() when applying Gloss to the
 // description.
 function horribleEscape(text) {
-	text = text.replace(/\=/g, '_EQR_');
-	text = text.replace(/\"/g, '_DQR_');
-	text = text.replace(/\'/g, '_SQR_');
-	text = text.replace(/\+/g, '_PSR_');
-	text = text.replace(/\%/g, '_PCR_');
-	text = text.replace(/\&/g, '_AMR_');
-	text = text.replace(/\\t/g, '_TR_');
-	text = text.replace(/\\/g, '_BSR_');
+	text = text.replace(/\=/g, 'XEQRX');
+	text = text.replace(/\"/g, 'XDQRX');
+	text = text.replace(/\'/g, 'XSQRX');
+	text = text.replace(/\+/g, 'XPSRX');
+	text = text.replace(/\%/g, 'XPCRX');
+	text = text.replace(/\&/g, 'XAMRX');
+	text = text.replace(/\\t/g, 'XTRX');
+	text = text.replace(/\\/g, 'XBSRX');
 
 	return(text);        
 }
 
 // Reverse of horribleEscape just above.
 function horribleUnescape(text) {
-	text = text.replace(/_EQR_/g, '=');
-	text = text.replace(/_DQR_/g, '\"');
-	text = text.replace(/_SQR_/g, '\'');
-	text = text.replace(/_PSR_/g, '+');
-	text = text.replace(/_PCR_/g, '%');
-	text = text.replace(/_AMR_/g, '&');
-	text = text.replace(/_TR_/g, '\\t');
-	text = text.replace(/_BSR_/g, '\\');
+	text = text.replace(/XEQRX/g, '=');
+	text = text.replace(/XDQRX/g, '\"');
+	text = text.replace(/XSQRX/g, '\'');
+	text = text.replace(/XPSRX/g, '+');
+	text = text.replace(/XPCRX/g, '%');
+	text = text.replace(/XAMRX/g, '&');
+	text = text.replace(/XTRX/g, '\\t');
+	text = text.replace(/XBSRX/g, '\\');
 
 	return(text);
 }
 
 function horribleUnescapeOldAndNew(text) {
+	text = text.replace(/XXEQUALSIGN_REPXX/g, '=');
+	text = text.replace(/XXDQUOTE_REPXX/g, '\"');
+	text = text.replace(/XXONEQUOTE_REPXX/g, '\'');
+	text = text.replace(/XXPLUSSIGN_REPXX/g, '+');
+	text = text.replace(/XXPERCENTSIGN_REPXX/g, '%');
+	text = text.replace(/XXAMPERSANDSIGN_REPXX/g, '&');
+	text = text.replace(/XXTABERINOXX/g, '\\t');
+	text = text.replace(/XXBSINOXX/g, '\\');
+
+	text = text.replace(/XEQRX/g, '=');
+	text = text.replace(/XDQRX/g, '\"');
+	text = text.replace(/XSQRX/g, '\'');
+	text = text.replace(/XPSRX/g, '+');
+	text = text.replace(/XPCRX/g, '%');
+	text = text.replace(/XAMRX/g, '&');
+	text = text.replace(/XTRX/g, '\\t');
+	text = text.replace(/XBSRX/g, '\\');
+	
 	text = text.replace(/__EQUALSIGN_REP__/g, '=');
 	text = text.replace(/__DQUOTE_REP__/g, '\"');
 	text = text.replace(/__ONEQUOTE_REP__/g, '\'');
@@ -5377,7 +5517,6 @@ function putRealQuotes(text) {
 
 	return(text);
 }
-
 </script>
 <script type="text/javascript">
 // viewerStart.js: used for non-CodeMirror views in intramine_viewer.pl.
@@ -6152,7 +6291,7 @@ function positionViewItems() {
 
 function finishStartup(reloading = false) {
 
-	if (thePath.match(/\.(txt|log|bat)$/))
+	if (thePath.match(/\.(txt|log|bat|pod)$/))
 		{
 		// use lolight highlighting, and process footnote popup math
 		putInLolightElements();
@@ -6217,10 +6356,10 @@ async function reloadNonCM(shortServerName, port, useEditorCache) {
 					{
 					if (typeof MathJax.typesetPromise !== 'undefined')
 						{
-						MathJax.typesetPromise([contentDiv]).then(() => {
-							;//console.log('Typesetting complete');
-						}).catch((err) => console.log(err.message));
-	
+						MathJax.startup.promise.then(() => {
+							return MathJax.typesetPromise([contentDiv]);
+						});
+						
 						setTimeout(doPopupMath, 100);
 						}
 					}
@@ -6316,7 +6455,7 @@ function finishReload() {
 
 	addToggleScrollListener();
 
-	reloadDiffs(diffScrollMarkerClass);
+	delayedReloadDiffs(diffScrollMarkerClass);
 
 	forgetLinesSeen();
 	addScrollListenerAndSetMarkdown();
@@ -6344,11 +6483,11 @@ function putInLolightElements() {
 		putInLolightPreAndClassForFootnoteRefs(el);
 	});
 
-	document.querySelectorAll('tr._FOOTNOTE_ td').forEach((el) => {
+	document.querySelectorAll('tr.XFOOTNOTEX td').forEach((el) => {
 		putInLolightPreAndClassForFootnoteRefsSTARTEND(el);
 	});
 
-	document.querySelectorAll('tr._FOOTNOTE_ td').forEach((el) => {
+	document.querySelectorAll('tr.XFOOTNOTEX td').forEach((el) => {
 		putInLolightPreAndClassForFootnoteRefs(el);
 	});
 
@@ -6368,7 +6507,7 @@ function putInLolightElements() {
 function putInLolightPreAndClass(el) {
 	let text = el.innerHTML;
 
-	let codeMarkerPosition = text.indexOf('X_STARTCB_X');
+	let codeMarkerPosition = text.indexOf('XSTARTCB');
 	if (codeMarkerPosition >= 0)
 		{
 		// FL = First/Last line of a code block. These are
@@ -6378,7 +6517,7 @@ function putInLolightPreAndClass(el) {
 		// them up when the document is ready.
 
 		let it = el.textContent;
-		if (it.indexOf('XX_STARTCB_XFL_X') == 0)
+		if (it.indexOf('XSTARTCB_FLX') == 0)
 			{
 			el.innerHTML = '';
 
@@ -6387,16 +6526,16 @@ function putInLolightPreAndClass(el) {
 
 			el.parentNode.firstElementChild.removeAttribute("n");
 			}
-		else if (it.indexOf('X_STARTCB_X') == 0)
+		else if (it.indexOf('XSTARTCBX') == 0)
 			{
 			//text = text.substring(9);
-			text = text.replace("X_STARTCB_X", "");
-			if (it.indexOf('X_STARTCB_XENDCODE') == 0)
+			text = text.replace("XSTARTCBX", "");
+			if (it.indexOf('_STARTCB_ENDCODE') == 0)
 				{
 				text = text.replace("ENDCODE", "");
 				}
 
-			text = text.replace("X_ENDCB_X", "");
+			text = text.replace("XENDCBX", "");
 			
 			el.innerHTML = '<pre class="lolight">' + text + '</pre>';
 			el.style.backgroundColor = "#f3f3f3";
@@ -6408,9 +6547,9 @@ function putInLolightPreAndClass(el) {
 function putInLolightPreAndClassForFootnoteRefsSIMPLE(el) {
 	let text = el.innerHTML;
 
-	text = text.replaceAll("XX_STARTCB_XFL_X", "");
-	text = text.replaceAll("X_STARTCB_X", "<pre class=&quot;lolight&quot; style=&quot;color: DarkRed; background-color: #f3f3f3;&quot;>");
-	text = text.replaceAll("X_ENDCB_X", "</pre>");
+	text = text.replaceAll("XSTARTCB_FLX", "");
+	text = text.replaceAll("XSTARTCBX", "<pre class=&quot;lolight&quot; style=&quot;color: DarkRed; background-color: #f3f3f3;&quot;>");
+	text = text.replaceAll("XENDCBX", "</pre>");
 	el.innerHTML = text;
 }
 
@@ -6429,12 +6568,12 @@ function putInLolightPreAndClassForFootnoteRefsSTARTEND(el) {
 	
 	let text = el.innerHTML;
 
-	text = text.replaceAll("XX_STARTCB_XFL_X", "");
+	text = text.replaceAll("XSTARTCB_FLX", "");
 
 	el.innerHTML = text;	
 }
 
-// repeatedly extract X_STARTCB_X...X_ENDCB_X chunks,
+// repeatedly extract XSTARTCBX...XENDCBX chunks,
 // "decode",
 // tokenize with lolight.tok(), get the innerHTML,
 // "encode",
@@ -6456,15 +6595,15 @@ function putInLolightPreAndClassForFootnoteRefs(el) {
 	let text = el.innerHTML;
 
 	// Fancy approach: decodeURIComponent, apply lolight, encodeURIComponent
-	text = text.replace(/X_STARTCB_X(.*?)X_ENDCB_X/g, (match) => {return lolightit(match)});
+	text = text.replace(/XSTARTCBX(.*?)XENDCBX/g, (match) => {return lolightit(match)});
 
 	el.innerHTML = text;
 }
 
 // Man, this one was fun.
 function lolightit(text) {
-	text = text.replace("X_STARTCB_X", "");
-	text = text.replace("X_ENDCB_X", "");
+	text = text.replace("XSTARTCBX", "");
+	text = text.replace("XENDCBX", "");
 	
 	text = decodeURIComponent(text);
 	text = horribleUnescape(text);
@@ -6527,6 +6666,8 @@ function doPopupMath() {
 						putInMathForPopups(el);
 					});
 				}
+
+			putGutterDiffMarksForMathJax();
 			}
 		}
 }
@@ -6549,15 +6690,15 @@ function putInMathForPopups(el) {
 	// Now MathJax.
 	if (typeof MathJax !== 'undefined')
 		{
-		text = text.replace(/_START_MATH_(.*?)_END_MATH_/g, (match) => {return mathit(match)});
+		text = text.replace(/XSTART_MATHX(.*?)XEND_MATHX/g, (match) => {return mathit(match)});
 		}
 	
 	el.innerHTML = text;
 }
 
 function mathit(text) {
-	text = text.replace("_START_MATH_", "");
-	text = text.replace("_END_MATH_", "");
+	text = text.replace("XSTART_MATHX", "");
+	text = text.replace("XEND_MATHX", "");
 	text = decodeURIComponent(text);
 	if (typeof text !== 'undefined' && text !== null)
 		{
@@ -6573,7 +6714,15 @@ function mathit(text) {
 	return(text);
 }
 
-
+function putGutterDiffMarksForMathJax() {
+	return;
+	document.querySelectorAll('.mathJaxWrapper').forEach((el) => {
+		//console.log("mathJaxWrapper");
+		let first = el.getAttribute('data-first-line');
+		let last = el.getAttribute('data-last-line');
+		console.log("F,L: |" + first + "|, |" + last + "|");
+	});
+}
 
 function doFootnoteMermaidDiagrams() {
 	if (thePath.match(/\.(txt|log|bat)$/))
@@ -6591,9 +6740,9 @@ async function putInMermaidForPopups() {
 			.replace(/&gt;/g, ">")
 			.replace(/&lt;/g, "<");
 
-		if (text.indexOf('__START_MERMAID__') >= 0)
+		if (text.indexOf('XXSTART_MERMAIDXX') >= 0)
 			{
-			const matches = [...text.matchAll(/__START_MERMAID__(.*?)__END_MERMAID__/gs)];
+			const matches = [...text.matchAll(/XXSTART_MERMAIDXX(.*?)XXEND_MERMAIDXX/gs)];
 			for (const match of matches)
 				{
 				const fullMatchText = match[0];
@@ -6620,9 +6769,9 @@ async function putInMermaidForFootnoteBodies(el) {
 	let text = el.innerHTML;
 
 
-	if (text.indexOf('__START_MERMAID__') >= 0) {
+	if (text.indexOf('XXSTART_MERMAIDXX') >= 0) {
 		// 1. Convert matchAll into a true array
-		const matches = [...text.matchAll(/__START_MERMAID__(.*?)__END_MERMAID__/gs)];
+		const matches = [...text.matchAll(/XXSTART_MERMAIDXX(.*?)XXEND_MERMAIDXX/gs)];
 		
 		for (const match of matches) {
 			// FIX: Extract index 0 to get the actual text string, not the match array object!
@@ -6640,8 +6789,8 @@ async function putInMermaidForFootnoteBodies(el) {
 }
 
 async function mermaidit(text) {
-	text = text.replace("__START_MERMAID__", "");
-	text = text.replace("__END_MERMAID__", "");
+	text = text.replace("XXSTART_MERMAIDXX", "");
+	text = text.replace("XXEND_MERMAIDXX", "");
 	text = decodeURIComponent(text);
 	if (typeof text !== 'undefined' && text !== null)
 		{
@@ -6664,8 +6813,8 @@ async function mermaidit(text) {
 }
 
 async function mermaiditForFootnoteBodies(text) {
-	text = text.replace("__START_MERMAID__", "");
-	text = text.replace("__END_MERMAID__", "");
+	text = text.replace("XXSTART_MERMAIDXX", "");
+	text = text.replace("XXEND_MERMAIDXX", "");
 	text = decodeURIComponent(text);
 	if (typeof text !== 'undefined' && text !== null)
 		{
@@ -7214,7 +7363,7 @@ function markHitsInScrollbar(textClassName, scrollHitClassName) {
 		}
 }
 
-function markDiffsInScrollbar(scrollHitClassName) {
+function delayedMarkDiffsInScrollbar(scrollHitClassName) {	
 	// Remove any current scroll markers (for when we are reloading).
 	removeElementsByClass(scrollHitClassName);
 
@@ -7282,7 +7431,7 @@ function markDiffsInScrollbar(scrollHitClassName) {
 	for (let i = 0; i < numDiffArrayEntries; ++i)
 		{
 		let lineTypeNum = textDiffChangedLines[i];
-		if (lineTypeNum === '0')
+		if (lineTypeNum === '0' || lineTypeNum === '')
 			{
 			continue;
 			}
@@ -7294,10 +7443,14 @@ function markDiffsInScrollbar(scrollHitClassName) {
 			continue;
 			}
 		
-		let rowElem = document.getElementById("R" + lineNum);
-		if (rowElem !== null)
+		let elem = document.getElementById("R" + lineNum);
+		if (elem === null)
 			{
-			let elementBoundRect = rowElem.getBoundingClientRect();
+			elem = getNonBodyElementForLineNum(lineNum);
+			}
+		if (elem !== null)
+			{
+			let elementBoundRect = elem.getBoundingClientRect();
 			let textHitY = elementBoundRect.top;
 			let positionInDoc = mainScrollY + textHitY - yTop;
 			let positionRatio = positionInDoc / mainScrolllHeight;
@@ -7314,9 +7467,77 @@ function markDiffsInScrollbar(scrollHitClassName) {
 	maintainShowHideDiffs();
 }
 
+// Delayed, to allow MathJax and Mermaid to finish rendering.
+function markDiffsInScrollbar(scrollHitClassName) {
+	setTimeout(function() {
+		delayedMarkDiffsInScrollbar(scrollHitClassName);
+		}, 3000);
+}
+
+// For raw HTML chunks and footnote bodies, retrieve elements based on having
+// custom data-first-line and data-last-line attributes.
+// Check if lineNum is in that range, return found element or null.
+function getNonBodyElementForLineNum(lineNum) {
+	let elements = document.querySelectorAll('[data-first-line]');
+	if (elements.length > 0)
+		{
+		for (let element of elements)
+			{
+			let first = element.getAttribute('data-first-line');
+			let last = element.getAttribute('data-last-line');
+			if (first !== null && last !== null)
+				{
+				first = parseInt(first, 10);
+				last = parseInt(last, 10);
+				if (lineNum >= first && lineNum <= last)
+					{
+					return(element);
+					}
+				}
+			}
+		}
+	
+	return(null);
+}
+
+async function delayedReloadDiffs(scrollHitClassName) {
+	setTimeout(function() {
+		reloadDiffs(scrollHitClassName);
+		}, 500);
+}
+
 async function reloadDiffs(scrollHitClassName) {
 	let theAction = 'http://' + mainIP + ':' + ourServerPort + '/?req=reloadDiffs' + '&FULLPATH=' + encodeURIComponent(thePath);
 
+	document.querySelectorAll('.diffRowGutterMarker').forEach(el => {
+		let nAttr = el.getAttribute('n');
+		if (nAttr !== null)
+			{
+			let strippedN = nAttr.split(" ")[0];
+			el.setAttribute('n', strippedN);
+			}
+		el.removeEventListener('click', diffMarkerClicked);
+		el.removeEventListener('mouseover', overDiffMarker);
+		el.removeEventListener('mouseout', outOfDiffMarker);
+		el.classList.remove('diffRowGutterMarker');
+	  });
+
+
+	document.querySelectorAll('.diffGutterMarker').forEach(el => {
+		el.classList.remove('diffGutterMarker');
+	  });
+	document.querySelectorAll('.diffGutterMarkerForFootnotes').forEach(el => {
+		el.classList.remove('diffGutterMarkerForFootnotes');
+	  });
+	  document.querySelectorAll('.diffGutterMarkerMathJax').forEach(el => {
+		el.classList.remove('diffGutterMarkerMathJax');
+	  });
+
+	if (typeof textDiffChangedLines === 'undefined')
+		{
+		console.log("textDiffChangedLines is undefined!");
+		return;
+		}
 	textDiffChangedLines.length = 0;
 
 	try {
@@ -7367,6 +7588,7 @@ async function reloadDiffs(scrollHitClassName) {
 								firstTD.addEventListener("click", diffMarkerClicked);
 								firstTD.addEventListener("mouseover", overDiffMarker);
 								firstTD.addEventListener("mouseout", outOfDiffMarker);
+								firstTD.classList.add("diffRowGutterMarker");
 								}
 							else if (type === 'D')
 								{
@@ -7374,6 +7596,7 @@ async function reloadDiffs(scrollHitClassName) {
 								firstTD.addEventListener("click", diffMarkerClicked);
 								firstTD.addEventListener("mouseover", overDiffMarker);
 								firstTD.addEventListener("mouseout", outOfDiffMarker);
+								firstTD.classList.add("diffRowGutterMarker");
 								}
 							}
 
@@ -7381,7 +7604,44 @@ async function reloadDiffs(scrollHitClassName) {
 						}
 					}
 
-				markDiffsInScrollbar(scrollHitClassName);
+				// Now look for raw HTML and footnote changes.
+				let elements = document.querySelectorAll('[data-first-line]');
+				if (elements.length > 0)
+					{
+					elements.forEach((element) => 
+						{
+						let first = element.getAttribute('data-first-line');
+						let last = element.getAttribute('data-last-line');
+						if (first !== null && last !== null)
+							{
+							first = parseInt(first, 10);
+							last = parseInt(last, 10);
+							for (let i = 0; i < diffsLen; ++i)
+								{
+								let type = diffs[i].substring(0, 1);
+								let lineNum = diffs[i].substring(1);
+								let lnum = parseInt(lineNum, 10);
+								if (lnum >= first && lnum <= last)
+									{
+									let gutterClass = 'diffGutterMarkerForFootnotes';
+									if (hasClass(element, 'rawHTML'))
+										{
+										gutterClass = 'diffGutterMarker';
+										}
+									else if (hasClass(element, 'mathJaxWrapper'))
+										{
+										gutterClass = 'diffGutterMarkerMathJax';
+										}
+									element.classList.add(gutterClass);
+									element.addEventListener("click", nonBodyMarkerClicked);
+									element.addEventListener("mouseover", overNonBodyMarker);
+									element.addEventListener("mouseout", outOfNonBodyMarker);
+									textDiffChangedLines.push(diffs[i]);
+									}
+								}
+							}
+						});
+					}
 				}
 			}
 		else
@@ -7956,7 +8216,6 @@ if (((typeof usingMathJax !== 'undefined') && usingMathJax) || ((typeof usingMer
 	{
 	ready(checkAndRunMathJaxAndMermaidForPopups);
 	}
-
 </script>
 <script type="text/javascript">
 /**

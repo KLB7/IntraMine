@@ -1,7 +1,7 @@
 The navigation bar
 ===================
 
-IntraMine puts a top navigation bar on each page, listing top-level page services. A service is top-level if its Page name and Short name are the same, and it's not a BACKGROUND service (see the table just below).
+IntraMine puts a top navigation bar on each page, listing top-level page services. A service is top-level if its Page name and Short name are the same, and it's not a BACKGROUND service (for a list of services see "Using IntraMine.txt#Supplied services").
 
 2019-10-04 12_51_51-Full Text Search.png.
 

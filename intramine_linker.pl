@@ -3351,7 +3351,7 @@ sub GetChangedLinesForRange {
 				{
 				if ($right >= 4)
 					{
-					$firstDiffLineNumInChunk = $right + 3 - 1;
+					$firstDiffLineNumInChunk = $right + 3;
 					$lastDiffLineNumInChunk  = $firstDiffLineNumInChunk + $3 - 6 + 1;
 					}
 				else
@@ -3364,7 +3364,7 @@ sub GetChangedLinesForRange {
 				{
 				if ($right >= 4)
 					{
-					$firstDiffLineNumInChunk = $right + 3 - 1;
+					$firstDiffLineNumInChunk = $right + 3;
 					}
 				else
 					{
@@ -3378,10 +3378,18 @@ sub GetChangedLinesForRange {
 				$lastDiffLineNumInChunk = $firstDiffLineNumInChunk;
 				}
 
+			# To pick up changes at end of document:
+			$lastDiffLineNumInChunk += 3;
+
 			if (
-				$firstLineNum >= $firstDiffLineNumInChunk
-				&& ($firstLineNum <= $lastDiffLineNumInChunk
-					|| ($lastLineNum > 0 && $lastLineNum <= $lastDiffLineNumInChunk))
+				(
+					   $lastLineNum == 0
+					&& $firstLineNum >= $firstDiffLineNumInChunk
+					&& $firstLineNum <= $lastDiffLineNumInChunk
+				)
+				|| (   $lastLineNum > 0
+					&& $firstLineNum <= $lastDiffLineNumInChunk
+					&& $firstDiffLineNumInChunk <= $lastLineNum)
 				)
 				{
 				$atatLineStart   = $right;
@@ -3394,14 +3402,6 @@ sub GetChangedLinesForRange {
 				{
 				$inTheRightChunk = 0;
 				}
-
-			# TEST ONLY
-			# print("\@\@: |$line|\n");
-			# TEST ONLY
-			# 			print(
-			# "\$firstDiffLineNumInChunk $firstDiffLineNumInChunk, \$atatLineStart $atatLineStart, \$lastDiffLineNumInChunk $lastDiffLineNumInChunk vs \$firstLineNum $firstLineNum\n"
-			#			);
-
 			}
 		else
 			{
@@ -3423,7 +3423,7 @@ sub GetChangedLinesForRange {
 					$negSeen = 1;
 					++$left;
 					}
-				else    # context line
+				elsif (index($line, '@@') != 0)    # context line
 					{
 					push @$changedLinesArr, $line;
 					my $lineNumEntry = 'C' . $left . 'S' . $right;
@@ -3432,7 +3432,8 @@ sub GetChangedLinesForRange {
 					++$right;
 					}
 				}
-			elsif ($wantedChunkSeen)
+			elsif ($wantedChunkSeen
+				&& ($lastLineNum == 0 || $firstDiffLineNumInChunk > $lastLineNum))
 				{
 				last;
 				}

@@ -920,9 +920,59 @@ a.embedded_image {
 	font: normal 10pt Consolas, Lucida Console, Lucida Sans Unicode, Lucida Grande, monospace;
 }
 
+.mathJaxWrapper {
+	position: relative;
+	border-left: 120px solid #F7F7F7;
+}
+
+.diffGutterMarkerMathJax::before {
+	content: "";
+	 position: absolute;
+	 left: -80px;
+	 top: 4px;
+	 width: 2px;
+	 height: 12px;
+	 background-color: #007bff;
+	 /*border-radius: 50%;  Makes a small circle */
+	 opacity: 0.5;
+}
+
+/*Git diff marker for raw HTML. */
+.diffGutterMarker::before {
+	content: "";
+	 position: absolute;
+	 left: 40px;
+	 top: 4px;
+	 width: 2px;
+	 height: 12px;
+	 background-color: #007bff;
+	 /*border-radius: 50%;  Makes a small circle */
+	 opacity: 0.5;
+ }
+
+ /*Git diff marker for footnote bodies. */
+ .diffGutterMarkerForFootnotes::before {
+	content: "";
+	 position: absolute;
+	 left: 1px;
+	 top: 4px;
+	 width: 2px;
+	 height: 12px;
+	 background-color: #007bff;
+	 /*border-radius: 50%;  Makes a small circle */
+	 opacity: 0.5;
+
+ }
+ 
 .gloss_div {
 	margin-bottom: 6px;
 }
+
+/* For footnotes with git diff markers (which are absolute). */
+.gloss_div {
+	position: relative;
+}
+
 
 /* footnote tables proper: */
 
@@ -935,7 +985,7 @@ a.embedded_image {
 	padding-left: 26px !important;
 }
 
-.gloss_div table:not(:first-child) tbody tr:first-child._FOOTNOTE_ {
+.gloss_div table:not(:first-child) tbody tr:first-child.XFOOTNOTEX {
 	padding-left: 4px !important;
 }
 
@@ -1040,6 +1090,10 @@ a.embedded_image {
 	padding: 0;
 	z-index:1000;
 	pointer-events: none;
+}
+
+.diffRowGutterMarker {
+	background-color: white;
 }
 
 .initial-hits-highlight {
@@ -1206,7 +1260,12 @@ code {
 	padding-left: 60px;
 }
 
-/* Footnoe inline HTML, less indent because there are no line numbers. */
+/* For git diff marker display for raw HTML. */
+.rawHTML {
+	position: relative;
+}
+
+/* Footnote inline HTML, less indent because there are no line numbers. */
 .gloss_div .rawHTML {
 	padding-left: 26px;
 }
@@ -1223,7 +1282,7 @@ p {
 }
 
 /*  Horizontal rule */
-tr._FOOTNOTE_ td .divhr {
+tr.XFOOTNOTEX td .divhr {
 	/*border-top: 1px solid #ccc; */
 	border: none;
 	margin: 0;
@@ -1232,7 +1291,7 @@ tr._FOOTNOTE_ td .divhr {
 	/*width: 600px;*/
 }
 
-tr._FOOTNOTE_ td .divhrThick {
+tr.XFOOTNOTEX td .divhrThick {
 	/*border-top: 2px solid #ccc; */
 	border: none;
 	margin: 0;
@@ -1280,7 +1339,7 @@ hr {
 
 /* Block quotes */
 /*
-.gloss_div table:not(:first-child) tbody tr:first-child.FOOTNOTE_, .gloss_div table:not(:first-child) tbody tr:first-child._FOOTNOTE_, .gloss_div table tbody tr:not(first-child)._FOOTNOTE_ {
+.gloss_div table:not(:first-child) tbody tr:first-child.FOOTNOTE_, .gloss_div table:not(:first-child) tbody tr:first-child.XFOOTNOTEX, .gloss_div table tbody tr:not(first-child).XFOOTNOTEX {
 	padding: 6px 0 0 4px !important;
 }
 
@@ -1290,7 +1349,7 @@ hr {
 }
 */
 
-table.imt tbody tr._FOOTNOTE_ {
+table.imt tbody tr.XFOOTNOTEX {
 	padding-left: 4px !important;
 }
 
@@ -1361,37 +1420,37 @@ table.imt tbody tr._FOOTNOTE_ {
 }
 
 /* Blockquoted ordinary footnote rows. */
-.bq_fn_div table.imt tr._FOOTNOTE_, .bq_icb table.imt tr._FOOTNOTE_ {
+.bq_fn_div table.imt tr.XFOOTNOTEX, .bq_icb table.imt tr.XFOOTNOTEX {
 	padding-top: 0;
 	margin: 0;
 	border-top: 6px solid #F2F8F2;
 }
 
-.bq1_fn_div table.imt tr._FOOTNOTE_, .bq1_icb table.imt tr._FOOTNOTE_ {
+.bq1_fn_div table.imt tr.XFOOTNOTEX, .bq1_icb table.imt tr.XFOOTNOTEX {
 	padding-top: 0;
 	margin: 0;
 	border-top: 6px solid #F2F8F2;
 }
 
-.bq2_fn_div table.imt tr._FOOTNOTE_, .bq2_icb table.imt tr._FOOTNOTE_ {
+.bq2_fn_div table.imt tr.XFOOTNOTEX, .bq2_icb table.imt tr.XFOOTNOTEX {
 	padding-top: 0;
 	margin: 0;
 	border-top: 6px solid #F2F8F2;
 }
 
-.bq3_fn_div table.imt tr._FOOTNOTE_, .bq3_icb table.imt tr._FOOTNOTE_ {
+.bq3_fn_div table.imt tr.XFOOTNOTEX, .bq3_icb table.imt tr.XFOOTNOTEX {
 	padding-top: 0;
 	margin: 0;
 	border-top: 6px solid #F2F8F2;
 }
 
-.bq4_fn_div table.imt tr._FOOTNOTE_, .bq4_icb table.imt tr._FOOTNOTE_ {
+.bq4_fn_div table.imt tr.XFOOTNOTEX, .bq4_icb table.imt tr.XFOOTNOTEX {
 	padding-top: 0;
 	margin: 0;
 	border-top: 6px solid #F2F8F2;
 }
 
-.bq5_fn_div table.imt tr._FOOTNOTE_, .bq5_icb table.imt tr._FOOTNOTE_ {
+.bq5_fn_div table.imt tr.XFOOTNOTEX, .bq5_icb table.imt tr.XFOOTNOTEX {
 	padding-top: 0;
 	margin: 0;
 	border-top: 6px solid #F2F8F2;
@@ -1402,12 +1461,12 @@ table.imt tbody tr._FOOTNOTE_ {
 	padding-bottom: 2px !important;
 }
 
-table.imt tr._FOOTNOTE_ td h1, table.imt tr._FOOTNOTE_ td h2, table.imt tr._FOOTNOTE_ td h3, table.imt tr._FOOTNOTE_ td h4 {
+table.imt tr.XFOOTNOTEX td h1, table.imt tr.XFOOTNOTEX td h2, table.imt tr.XFOOTNOTEX td h3, table.imt tr.XFOOTNOTEX td h4 {
 	background-color: #F2F8F2;      /* Light green */
 }
 
 
-tr._FOOTNOTE_ td {
+tr.XFOOTNOTEX td {
 	padding-left: 4px !important;
 	padding-right: 4px !important;
 }
@@ -1424,37 +1483,37 @@ tr._FOOTNOTE_ td {
 	padding-right: 4px !important;
 }
 
-tr._FOOTNOTE_ td.bq_fn, table.imt tr td.bq_fn, .gloss_div table :nth-child(1) td.bq_fn p {
+tr.XFOOTNOTEX td.bq_fn, table.imt tr td.bq_fn, .gloss_div table :nth-child(1) td.bq_fn p {
 	background-color: #F2F8F2 !important;      /* Light green */
 	/*padding-left: 40px;
 	border-left: 1px solid #bbb;*/
 }
 
-tr._FOOTNOTE_ td.bq1_fn, table.imt tr td.bq1_fn, .gloss_div table :nth-child(1) td.bq1_fn p {
+tr.XFOOTNOTEX td.bq1_fn, table.imt tr td.bq1_fn, .gloss_div table :nth-child(1) td.bq1_fn p {
 	background-color: #F2F8F2 !important;      /* Light green */
 	/*padding-left: 60px;
 	border-left: 1px solid #bbb;*/
 }
 
-tr._FOOTNOTE_ td.bq2_fn, table.imt tr td.bq2_fn, .gloss_div table :nth-child(1) td.bq2_fn p {
+tr.XFOOTNOTEX td.bq2_fn, table.imt tr td.bq2_fn, .gloss_div table :nth-child(1) td.bq2_fn p {
 	background-color: #F2F8F2 !important;      /* Light green */
 	/*padding-left: 80px;
 	border-left: 1px solid #bbb;*/
 }
 
-tr._FOOTNOTE_ td.bq3_fn, table.imt tr td.bq3_fn, .gloss_div table :nth-child(1) td.bq3_fn p {
+tr.XFOOTNOTEX td.bq3_fn, table.imt tr td.bq3_fn, .gloss_div table :nth-child(1) td.bq3_fn p {
 	background-color: #F2F8F2 !important;      /* Light green */
 	/*padding-left: 100px;
 	border-left: 1px solid #bbb;*/
 }
 
-tr._FOOTNOTE_ td.bq4_fn, table.imt tr td.bq4_fn, .gloss_div table :nth-child(1) td.bq4_fn p {
+tr.XFOOTNOTEX td.bq4_fn, table.imt tr td.bq4_fn, .gloss_div table :nth-child(1) td.bq4_fn p {
 	background-color: #F2F8F2 !important;      /* Light green */
 	/*padding-left: 120px;
 	border-left: 1px solid #bbb;*/
 }
 
-tr._FOOTNOTE_ td.bq5_fn, table.imt tr td.bq5_fn, .gloss_div table :nth-child(1) td.bq5_fn p {
+tr.XFOOTNOTEX td.bq5_fn, table.imt tr td.bq5_fn, .gloss_div table :nth-child(1) td.bq5_fn p {
 	background-color: #F2F8F2 !important;      /* Light green */
 	/*padding-left: 140px;
 	border-left: 1px solid #bbb;*/
@@ -1469,7 +1528,7 @@ tr._FOOTNOTE_ td.bq5_fn, table.imt tr td.bq5_fn, .gloss_div table :nth-child(1) 
 	border-left: 1px solid #bbb;
 }
 
-tr._FOOTNOTE_ td::before {
+tr.XFOOTNOTEX td::before {
     content: none !important;
 }
 
@@ -1741,11 +1800,11 @@ table.bordered.imt tr th:first-child {
 	padding-left: 4px;
 }
 
-.INDENTED_TABLE_PLACEHOLDER table.bordered tr._FOOTNOTE_, .INDENTED_TABLE_PLACEHOLDER table.bordered tr._FOOTNOTE_ :nth-child(1) {
+.INDENTED_TABLE_PLACEHOLDER table.bordered tr.XFOOTNOTEX, .INDENTED_TABLE_PLACEHOLDER table.bordered tr.XFOOTNOTEX :nth-child(1) {
 	background-color: #F2F8F2 !important;      /* Light green */
 }
 
-.INDENTED_TABLE_PLACEHOLDER table.bordered tr._FOOTNOTE_ th:first-child {
+.INDENTED_TABLE_PLACEHOLDER table.bordered tr.XFOOTNOTEX th:first-child {
 	background-color: #dce9f9 !important;
 }
 
@@ -2717,11 +2776,11 @@ span.ll-com { /* comments */
 <tr id='R3'><td n='3'></td><td></td></tr>
 <tr id='R4'><td n='4'></td><td><h2 id="you-probably-dont-want-to-be-here">YOU PROBABLY DON'T WANT TO BE HERE</h2></td></tr>
 <tr class='shrunkrow'><td></td><td></td></tr>
-<tr id='R6'><td n='6'></td><td>This document starts off the slow and very hands-on but flexible approach to installing IntraMine. The mostly automated alternative is described in <a href='../__START_HERE_INTRAMINE_INSTALLER/1 READ ME FIRST how to install IntraMine.html' target='_blank'>"../__START_HERE_INTRAMINE_INSTALLER/1 READ ME FIRST how to install IntraMine.html"</a>. There you'll find a quicker way. The only drawback is that specific versions of various needed services and apps will be installed. Unless you're already using <a class='glossary' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EElasticsearch%3C%2Fstrong%3E%3A%20Arguably%20the%20best%20free%20search%20engine.%20IntraMine%20uses%20Elasticsearch%20for%20indexing%20source%20and%20text%20files%2C%20and%20searching%20them.%20It_SQR_s%20a%20bit%20huge%2C%20details%20can%20be%20found%20at%20%3Ca%20href_EQR__SQR_https%3A%2F%2Fwww.elastic.co%2Felasticsearch%2F_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_https%3A%2F%2Fwww.elastic.co%2Felas%3Cspan%20class_EQR__DQR_noshow_DQR_%3E%3C%2Fspan%3Eticsearch%2F_DQR_%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Elasticsearch</a>, you should be able to use that "Quick Install" approach instead of this one.</td></tr>
+<tr id='R6'><td n='6'></td><td>This document starts off the slow and very hands-on but flexible approach to installing IntraMine. The mostly automated alternative is described in <a href='../__START_HERE_INTRAMINE_INSTALLER/1 READ ME FIRST how to install IntraMine.html' target='_blank'>"../__START_HERE_INTRAMINE_INSTALLER/1 READ ME FIRST how to install IntraMine.html"</a>. There you'll find a quicker way. The only drawback is that specific versions of various needed services and apps will be installed. Unless you're already using <a class='glossary' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EElasticsearch%3C%2Fstrong%3E%3A%20Arguably%20the%20best%20free%20search%20engine.%20IntraMine%20uses%20Elasticsearch%20for%20indexing%20source%20and%20text%20files%2C%20and%20searching%20them.%20ItXSQRXs%20a%20bit%20huge%2C%20details%20can%20be%20found%20at%20%3Ca%20hrefXEQRXXSQRXhttps%3A%2F%2Fwww.elastic.co%2Felasticsearch%2FXSQRX%20targetXEQRXXSQRX_blankXSQRX%3EXDQRXhttps%3A%2F%2Fwww.elastic.co%2Felas%3Cspan%20classXEQRXXDQRXnoshowXDQRX%3E%3C%2Fspan%3Eticsearch%2FXDQRX%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Elasticsearch</a>, you should be able to use that "Quick Install" approach instead of this one.</td></tr>
 <tr id='R7'><td n='7'></td><td></td></tr>
 <tr id='R8'><td n='8'></td><td>Still here? Ok let's go.</td></tr>
 <tr id='R9'><td n='9'></td><td></td></tr>
-<tr id='R10'><td n='10'></td><td>There are a few steps to getting IntraMine up and running, but the first step consists of putting your IntraMine folder somewhere appropriate, making your own data/ folder, installing <a class='glossary' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EStrawberry%20Perl%3C%2Fstrong%3E%3A%20An%20open%20source%20version%20of%20Perl%20for%20Windows.%20See%20%3Ca%20href_EQR__SQR_https%3A%2F%2Fstrawberryperl.com%2F_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_https%3A%2F%2Fstrawberryperl.com%2F%3Cspan%20class_EQR__DQR_noshow_DQR_%3E%3C%2Fspan%3E_DQR_%3C%2Fa%3E%20for%20details.%20IntraMine%20uses%20Strawberry%20Perl.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Strawberry Perl</a>, and installing some modules for Strawberry Perl that IntraMine needs. Each step has a link at the bottom to the next step.</td></tr>
+<tr id='R10'><td n='10'></td><td>There are a few steps to getting IntraMine up and running, but the first step consists of putting your IntraMine folder somewhere appropriate, making your own data/ folder, installing <a class='glossary' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EStrawberry%20Perl%3C%2Fstrong%3E%3A%20An%20open%20source%20version%20of%20Perl%20for%20Windows.%20See%20%3Ca%20hrefXEQRXXSQRXhttps%3A%2F%2Fstrawberryperl.com%2FXSQRX%20targetXEQRXXSQRX_blankXSQRX%3EXDQRXhttps%3A%2F%2Fstrawberryperl.com%2F%3Cspan%20classXEQRXXDQRXnoshowXDQRX%3E%3C%2Fspan%3EXDQRX%3C%2Fa%3E%20for%20details.%20IntraMine%20uses%20Strawberry%20Perl.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Strawberry Perl</a>, and installing some modules for Strawberry Perl that IntraMine needs. Each step has a link at the bottom to the next step.</td></tr>
 <tr id='R11'><td n='11'></td><td></td></tr>
 <tr id='R12'><td n='12'></td><td>IntraMine is available at</td></tr>
 <tr id='R13'><td n='13'></td><td><a href='https://github.com/KLB7/IntraMine' target='_blank'>https://github.com/KLB7/IntraMine</a></td></tr>
@@ -2730,13 +2789,13 @@ span.ll-com { /* comments */
 <tr id='R16'><td n='16'></td><td></td></tr>
 <tr id='R17'><td n='17'></td><td><h2 id="ipv4-must-be-enabled">IPv4 must be enabled</h2></td></tr>
 <tr class='shrunkrow'><td></td><td></td></tr>
-<tr id='R19'><td n='19'></td><td>You can enable or disable IPv6 as you please and IntraMine will work. However, IPv4 must be enabled. This is overwhelming the default for new Windows installs (unless your company is very very concerned about security). If you're not sure, run "ipconfig /all" at a <a class='glossary' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3ECommand%20prompt%3C%2Fstrong%3E%3A%20The%20command%20prompt%20window%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cimg%20src_EQR__DQR_data%3Aimage%2Fpng%3Bbase64%2C__img__cache__00001_DQR_%20%20%2F%3E%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EThe%20flashing%20insertion%20point%20in%20the%20window%20that%20comes%20up%20when%20you%20run%20C%3A%2FWindows%2FSystem32%2Fcmd.exe%20or%20PowerShell.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">command prompt</a> and look for "IPv4 Address" under the adapter you're using (either Ethernet of Wireless): if you see an NNN.NNN.NNN.NN address such as 192.168.40.8 listed, you have IPv4 enabled.</td></tr>
+<tr id='R19'><td n='19'></td><td>You can enable or disable IPv6 as you please and IntraMine will work. However, IPv4 must be enabled. This is overwhelming the default for new Windows installs (unless your company is very very concerned about security). If you're not sure, run "ipconfig /all" at a <a class='glossary' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3ECommand%20prompt%3C%2Fstrong%3E%3A%20The%20command%20prompt%20window%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cimg%20srcXEQRXXDQRXdata%3Aimage%2Fpng%3Bbase64%2C__img__cache__00001XDQRX%20%20%2F%3E%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EThe%20flashing%20insertion%20point%20in%20the%20window%20that%20comes%20up%20when%20you%20run%20C%3A%2FWindows%2FSystem32%2Fcmd.exe%20or%20PowerShell.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">command prompt</a> and look for "IPv4 Address" under the adapter you're using (either Ethernet of Wireless): if you see an NNN.NNN.NNN.NN address such as 192.168.40.8 listed, you have IPv4 enabled.</td></tr>
 <tr id='R20'><td n='20'></td><td></td></tr>
 <tr id='R21'><td n='21'></td><td>To enable or disable IPv6 or IPv4: search on your PC for "Network connections", right-click on your network adapter and pick "Properties", and select or de-select IPv4 or IPv6. For pictures and more words, see "<a href='https://www.windowscentral.com/software-apps/windows-11/how-to-disable-tcpipv6-ipv6-on-windows-11' target='_blank'>https://www.windowscentral.com/software-apps/windows-11/how-to-disable-tcpipv6-ipv6-on-windows-11</a>".</td></tr>
 <tr id='R22'><td n='22'></td><td></td></tr>
 <tr id='R23'><td n='23'></td><td><h2 id="moving-and-renaming-your-intramine-folder">Moving and renaming your IntraMine folder</h2></td></tr>
 <tr class='shrunkrow'><td></td><td></td></tr>
-<tr id='R25'><td n='25'></td><td>If you've downloaded a zip file for IntraMine rather than cloning it, and unzipped it somewhere, take a look inside the unzipped folder and you'll see a subfolder called "IntraMine". Copy or move that "IntraMine" subfolder to anywhere you want on your local storage (C: drive is fine, just not a <a class='glossary' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3ENAS%3C%2Fstrong%3E%3A%20Network%20Attached%20Storage.%20These%20are%20drives%20accessed%20over%20Ethernet%2C%20as%20opposed%20to%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3Elocally%20attached%20storage%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3ELocally%20attached%20storage%3C%2Fstrong%3E%3A%20Storage%20attached%20directly%20to%20your%20computer%2C%20typically%20via%20USB%20or%20SATA.%20Drives%20on%20your%20network%20are%20called%20NAS%20%28Network%20Attached%20Storage%29.%20IntraMine%20can%20index%20all%20source%20and%20text%20files%20on%20local%20storage%2C%20and%20also%20monitor%20them%20for%20changes%20and%20re-index.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20which%20is%20connected%20directly%20to%20your%20PC%20via%20USB%20or%20SATA.%20IntraMine%20can%20index%20files%20on%20NAS%2C%20but%20cannot%20monitor%20them%20for%20changes%2C%20so%20static%20source%20files%20in%20a%20library%20are%20fine%2C%20but%20constantly%20changing%20source%20files%20in%20a%20project%20you_SQR_re%20working%20on%20would%20require%20regular%20manual%20re-indexing%20in%20order%20for%20IntraMine%20to%20show%20up-to-date%20search%20results.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">NAS</a> drive), preferably near or at the top of a drive, so paths to files within your IntraMine folder don't become excessively long. You can rename your new main "IntraMine" folder if you like, that won't bother anything, but life is probably simpler if you don't.</td></tr>
+<tr id='R25'><td n='25'></td><td>If you've downloaded a zip file for IntraMine rather than cloning it, and unzipped it somewhere, take a look inside the unzipped folder and you'll see a subfolder called "IntraMine". Copy or move that "IntraMine" subfolder to anywhere you want on your local storage (C: drive is fine, just not a <a class='glossary' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3ENAS%3C%2Fstrong%3E%3A%20Network%20Attached%20Storage.%20These%20are%20drives%20accessed%20over%20Ethernet%2C%20as%20opposed%20to%20%3Cspan%20class%3D%26quot%3Bpopup-wrapper%26quot%3B%3Elocally%20attached%20storage%3Cspan%20class%3D%26quot%3Bpopup-content%26quot%3B%3E%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3ELocally%20attached%20storage%3C%2Fstrong%3E%3A%20Storage%20attached%20directly%20to%20your%20computer%2C%20typically%20via%20USB%20or%20SATA.%20Drives%20on%20your%20network%20are%20called%20NAS%20%28Network%20Attached%20Storage%29.%20IntraMine%20can%20index%20all%20source%20and%20text%20files%20on%20local%20storage%2C%20and%20also%20monitor%20them%20for%20changes%20and%20re-index.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E%3C%2Fspan%3E%3C%2Fspan%3E%20which%20is%20connected%20directly%20to%20your%20PC%20via%20USB%20or%20SATA.%20IntraMine%20can%20index%20files%20on%20NAS%2C%20but%20cannot%20monitor%20them%20for%20changes%2C%20so%20static%20source%20files%20in%20a%20library%20are%20fine%2C%20but%20constantly%20changing%20source%20files%20in%20a%20project%20youXSQRXre%20working%20on%20would%20require%20regular%20manual%20re-indexing%20in%20order%20for%20IntraMine%20to%20show%20up-to-date%20search%20results.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">NAS</a> drive), preferably near or at the top of a drive, so paths to files within your IntraMine folder don't become excessively long. You can rename your new main "IntraMine" folder if you like, that won't bother anything, but life is probably simpler if you don't.</td></tr>
 <tr id='R26'><td n='26'></td><td></td></tr>
 <tr id='R27'><td n='27'></td><td>If you cloned IntraMine, wherever it ended up is ok, no need to move or rename it.</td></tr>
 <tr id='R28'><td n='28'></td><td></td></tr>
@@ -2779,13 +2838,13 @@ AABJRU5ErkJggg==
 <tr id='R49'><td n='49'></td><td><em>End digression</em></td></tr>
 <tr id='R50'><td n='50'></td><td>]</td></tr>
 <tr id='R51'><td n='51'></td><td></td></tr>
-<tr id='R52'><td n='52'></td><td><h2 id="installing-strawberry-perl">Installing <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EStrawberry%20Perl%3C%2Fstrong%3E%3A%20An%20open%20source%20version%20of%20Perl%20for%20Windows.%20See%20%3Ca%20href_EQR__SQR_https%3A%2F%2Fstrawberryperl.com%2F_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_https%3A%2F%2Fstrawberryperl.com%2F%3Cspan%20class_EQR__DQR_noshow_DQR_%3E%3C%2Fspan%3E_DQR_%3C%2Fa%3E%20for%20details.%20IntraMine%20uses%20Strawberry%20Perl.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Strawberry Perl</a></h2></td></tr>
+<tr id='R52'><td n='52'></td><td><h2 id="installing-strawberry-perl">Installing <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EStrawberry%20Perl%3C%2Fstrong%3E%3A%20An%20open%20source%20version%20of%20Perl%20for%20Windows.%20See%20%3Ca%20hrefXEQRXXSQRXhttps%3A%2F%2Fstrawberryperl.com%2FXSQRX%20targetXEQRXXSQRX_blankXSQRX%3EXDQRXhttps%3A%2F%2Fstrawberryperl.com%2F%3Cspan%20classXEQRXXDQRXnoshowXDQRX%3E%3C%2Fspan%3EXDQRX%3C%2Fa%3E%20for%20details.%20IntraMine%20uses%20Strawberry%20Perl.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Strawberry Perl</a></h2></td></tr>
 <tr class='shrunkrow'><td></td><td></td></tr>
-<tr id='R54'><td n='54'></td><td>If you already have <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EStrawberry%20Perl%3C%2Fstrong%3E%3A%20An%20open%20source%20version%20of%20Perl%20for%20Windows.%20See%20%3Ca%20href_EQR__SQR_https%3A%2F%2Fstrawberryperl.com%2F_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_https%3A%2F%2Fstrawberryperl.com%2F%3Cspan%20class_EQR__DQR_noshow_DQR_%3E%3C%2Fspan%3E_DQR_%3C%2Fa%3E%20for%20details.%20IntraMine%20uses%20Strawberry%20Perl.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Strawberry Perl</a> installed, whatever you have should be fine. However, I'm sorry that I can't predict how far back you can go. Anything before version 5.8 is not recommended, but that was released in 2002 and if your Perl is that old then something has gone wrong and it's time to upgrade.</td></tr>
+<tr id='R54'><td n='54'></td><td>If you already have <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EStrawberry%20Perl%3C%2Fstrong%3E%3A%20An%20open%20source%20version%20of%20Perl%20for%20Windows.%20See%20%3Ca%20hrefXEQRXXSQRXhttps%3A%2F%2Fstrawberryperl.com%2FXSQRX%20targetXEQRXXSQRX_blankXSQRX%3EXDQRXhttps%3A%2F%2Fstrawberryperl.com%2F%3Cspan%20classXEQRXXDQRXnoshowXDQRX%3E%3C%2Fspan%3EXDQRX%3C%2Fa%3E%20for%20details.%20IntraMine%20uses%20Strawberry%20Perl.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Strawberry Perl</a> installed, whatever you have should be fine. However, I'm sorry that I can't predict how far back you can go. Anything before version 5.8 is not recommended, but that was released in 2002 and if your Perl is that old then something has gone wrong and it's time to upgrade.</td></tr>
 <tr id='R55'><td n='55'></td><td></td></tr>
-<tr id='R56'><td n='56'></td><td>You can skip ahead slightly to <a href="#installing-additional-strawberry-perl-modules">"Installing additional Strawberry Perl modules"</a> if you have <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EStrawberry%20Perl%3C%2Fstrong%3E%3A%20An%20open%20source%20version%20of%20Perl%20for%20Windows.%20See%20%3Ca%20href_EQR__SQR_https%3A%2F%2Fstrawberryperl.com%2F_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_https%3A%2F%2Fstrawberryperl.com%2F%3Cspan%20class_EQR__DQR_noshow_DQR_%3E%3C%2Fspan%3E_DQR_%3C%2Fa%3E%20for%20details.%20IntraMine%20uses%20Strawberry%20Perl.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Strawberry perl</a> installed.</td></tr>
+<tr id='R56'><td n='56'></td><td>You can skip ahead slightly to <a href="#installing-additional-strawberry-perl-modules">"Installing additional Strawberry Perl modules"</a> if you have <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EStrawberry%20Perl%3C%2Fstrong%3E%3A%20An%20open%20source%20version%20of%20Perl%20for%20Windows.%20See%20%3Ca%20hrefXEQRXXSQRXhttps%3A%2F%2Fstrawberryperl.com%2FXSQRX%20targetXEQRXXSQRX_blankXSQRX%3EXDQRXhttps%3A%2F%2Fstrawberryperl.com%2F%3Cspan%20classXEQRXXDQRXnoshowXDQRX%3E%3C%2Fspan%3EXDQRX%3C%2Fa%3E%20for%20details.%20IntraMine%20uses%20Strawberry%20Perl.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Strawberry perl</a> installed.</td></tr>
 <tr id='R57'><td n='57'></td><td></td></tr>
-<tr id='R58'><td n='58'></td><td>If you don't have <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EStrawberry%20Perl%3C%2Fstrong%3E%3A%20An%20open%20source%20version%20of%20Perl%20for%20Windows.%20See%20%3Ca%20href_EQR__SQR_https%3A%2F%2Fstrawberryperl.com%2F_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_https%3A%2F%2Fstrawberryperl.com%2F%3Cspan%20class_EQR__DQR_noshow_DQR_%3E%3C%2Fspan%3E_DQR_%3C%2Fa%3E%20for%20details.%20IntraMine%20uses%20Strawberry%20Perl.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Strawberry Perl</a> yet:</td></tr>
+<tr id='R58'><td n='58'></td><td>If you don't have <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EStrawberry%20Perl%3C%2Fstrong%3E%3A%20An%20open%20source%20version%20of%20Perl%20for%20Windows.%20See%20%3Ca%20hrefXEQRXXSQRXhttps%3A%2F%2Fstrawberryperl.com%2FXSQRX%20targetXEQRXXSQRX_blankXSQRX%3EXDQRXhttps%3A%2F%2Fstrawberryperl.com%2F%3Cspan%20classXEQRXXDQRXnoshowXDQRX%3E%3C%2Fspan%3EXDQRX%3C%2Fa%3E%20for%20details.%20IntraMine%20uses%20Strawberry%20Perl.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Strawberry Perl</a> yet:</td></tr>
 <tr id='R59'><td n='59'></td><td></td></tr>
 <tr id='R60'><td n='60'></td><td>Head off to</td></tr>
 <tr id='R61'><td n='61'></td><td class='vam'><img style='display: block;' src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA3oAAAADCAIAAABK9Oq7AAAABGdBTUEAALGPC/xhBQAAAAlwSFlz
@@ -2799,7 +2858,7 @@ AAAOwgAADsIBFShKgAAAABh0RVh0U29mdHdhcmUAcGFpbnQubmV0IDQuMC45bDN+TgAAADNJREFU
 aEPt1rENACAMBDH2ny4lXUZ5hMQIpLN1Q9wKAACMubvZuyRJkqTvvd0EAIARyQF9AZMaj4RsiwAA
 AABJRU5ErkJggg==
 " width='98%' height='3' /></td></tr>
-<tr id='R64'><td n='64'></td><td>Download the "Recommended version" or "System installer version" from the pink box on the right. IntraMine has been tested with <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EStrawberry%20Perl%3C%2Fstrong%3E%3A%20An%20open%20source%20version%20of%20Perl%20for%20Windows.%20See%20%3Ca%20href_EQR__SQR_https%3A%2F%2Fstrawberryperl.com%2F_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_https%3A%2F%2Fstrawberryperl.com%2F%3Cspan%20class_EQR__DQR_noshow_DQR_%3E%3C%2Fspan%3E_DQR_%3C%2Fa%3E%20for%20details.%20IntraMine%20uses%20Strawberry%20Perl.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Strawberry Perl</a> 5.30.1 and 5.32.1.1 64bit, but a later version should work fine.</td></tr>
+<tr id='R64'><td n='64'></td><td>Download the "Recommended version" or "System installer version" from the pink box on the right. IntraMine has been tested with <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EStrawberry%20Perl%3C%2Fstrong%3E%3A%20An%20open%20source%20version%20of%20Perl%20for%20Windows.%20See%20%3Ca%20hrefXEQRXXSQRXhttps%3A%2F%2Fstrawberryperl.com%2FXSQRX%20targetXEQRXXSQRX_blankXSQRX%3EXDQRXhttps%3A%2F%2Fstrawberryperl.com%2F%3Cspan%20classXEQRXXDQRXnoshowXDQRX%3E%3C%2Fspan%3EXDQRX%3C%2Fa%3E%20for%20details.%20IntraMine%20uses%20Strawberry%20Perl.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Strawberry Perl</a> 5.30.1 and 5.32.1.1 64bit, but a later version should work fine.</td></tr>
 <tr id='R65'><td n='65'></td><td><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXwAAABiCAIAAADcLv/CAAAAAXNSR0IArs4c6QAAAARnQU1BAACx
 jwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAASdEVYdFNvZnR3YXJlAEdyZWVuc2hvdF5VCAUA
 AA7dSURBVHhe7Z0/blw5EsZ9BV9JUGoYewFjo4GgyNAZpMRjGJtuYgEewNiFgwka8MCOFc062kRn
@@ -2873,11 +2932,11 @@ AElFTkSuQmCC
 "  /></td></tr>
 <tr id='R66'><td n='66'></td><td>(<em>the pink box is for an earlier version of Perl, 5.40 64bit is the latest version that's been tested</em>)</td></tr>
 <tr id='R67'><td n='67'></td><td></td></tr>
-<tr id='R68'><td n='68'></td><td>After downloading, run the msi file to install <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EStrawberry%20Perl%3C%2Fstrong%3E%3A%20An%20open%20source%20version%20of%20Perl%20for%20Windows.%20See%20%3Ca%20href_EQR__SQR_https%3A%2F%2Fstrawberryperl.com%2F_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_https%3A%2F%2Fstrawberryperl.com%2F%3Cspan%20class_EQR__DQR_noshow_DQR_%3E%3C%2Fspan%3E_DQR_%3C%2Fa%3E%20for%20details.%20IntraMine%20uses%20Strawberry%20Perl.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Strawberry Perl</a>.</td></tr>
+<tr id='R68'><td n='68'></td><td>After downloading, run the msi file to install <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EStrawberry%20Perl%3C%2Fstrong%3E%3A%20An%20open%20source%20version%20of%20Perl%20for%20Windows.%20See%20%3Ca%20hrefXEQRXXSQRXhttps%3A%2F%2Fstrawberryperl.com%2FXSQRX%20targetXEQRXXSQRX_blankXSQRX%3EXDQRXhttps%3A%2F%2Fstrawberryperl.com%2F%3Cspan%20classXEQRXXDQRXnoshowXDQRX%3E%3C%2Fspan%3EXDQRX%3C%2Fa%3E%20for%20details.%20IntraMine%20uses%20Strawberry%20Perl.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Strawberry Perl</a>.</td></tr>
 <tr id='R69'><td n='69'></td><td></td></tr>
-<tr id='R70'><td n='70'></td><td><h2 id="verifying-strawberry-perl-is-installed">Verifying <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EStrawberry%20Perl%3C%2Fstrong%3E%3A%20An%20open%20source%20version%20of%20Perl%20for%20Windows.%20See%20%3Ca%20href_EQR__SQR_https%3A%2F%2Fstrawberryperl.com%2F_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_https%3A%2F%2Fstrawberryperl.com%2F%3Cspan%20class_EQR__DQR_noshow_DQR_%3E%3C%2Fspan%3E_DQR_%3C%2Fa%3E%20for%20details.%20IntraMine%20uses%20Strawberry%20Perl.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Strawberry Perl</a> is installed</h2></td></tr>
+<tr id='R70'><td n='70'></td><td><h2 id="verifying-strawberry-perl-is-installed">Verifying <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EStrawberry%20Perl%3C%2Fstrong%3E%3A%20An%20open%20source%20version%20of%20Perl%20for%20Windows.%20See%20%3Ca%20hrefXEQRXXSQRXhttps%3A%2F%2Fstrawberryperl.com%2FXSQRX%20targetXEQRXXSQRX_blankXSQRX%3EXDQRXhttps%3A%2F%2Fstrawberryperl.com%2F%3Cspan%20classXEQRXXDQRXnoshowXDQRX%3E%3C%2Fspan%3EXDQRX%3C%2Fa%3E%20for%20details.%20IntraMine%20uses%20Strawberry%20Perl.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Strawberry Perl</a> is installed</h2></td></tr>
 <tr class='shrunkrow'><td></td><td></td></tr>
-<tr id='R72'><td n='72'></td><td>Open a <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3ECommand%20prompt%3C%2Fstrong%3E%3A%20The%20command%20prompt%20window%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cimg%20src_EQR__DQR_data%3Aimage%2Fpng%3Bbase64%2C__img__cache__00002_DQR_%20%20%2F%3E%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EThe%20flashing%20insertion%20point%20in%20the%20window%20that%20comes%20up%20when%20you%20run%20C%3A%2FWindows%2FSystem32%2Fcmd.exe%20or%20PowerShell.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">command prompt</a>, and type the usual</td></tr>
+<tr id='R72'><td n='72'></td><td>Open a <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3ECommand%20prompt%3C%2Fstrong%3E%3A%20The%20command%20prompt%20window%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cimg%20srcXEQRXXDQRXdata%3Aimage%2Fpng%3Bbase64%2C__img__cache__00002XDQRX%20%20%2F%3E%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EThe%20flashing%20insertion%20point%20in%20the%20window%20that%20comes%20up%20when%20you%20run%20C%3A%2FWindows%2FSystem32%2Fcmd.exe%20or%20PowerShell.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">command prompt</a>, and type the usual</td></tr>
 <tr id='R73'><td n='73'></td><td class='vam'><img style='display: block;' src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA3oAAAADCAIAAABK9Oq7AAAABGdBTUEAALGPC/xhBQAAAAlwSFlz
 AAAOwgAADsIBFShKgAAAABh0RVh0U29mdHdhcmUAcGFpbnQubmV0IDQuMC45bDN+TgAAADNJREFU
 aEPt1rENACAMBDH2ny4lXUZ5hMQIpLN1Q9wKAACMubvZuyRJkqTvvd0EAIARyQF9AZMaj4RsiwAA
@@ -2889,11 +2948,11 @@ AAAOwgAADsIBFShKgAAAABh0RVh0U29mdHdhcmUAcGFpbnQubmV0IDQuMC45bDN+TgAAADNJREFU
 aEPt1rENACAMBDH2ny4lXUZ5hMQIpLN1Q9wKAACMubvZuyRJkqTvvd0EAIARyQF9AZMaj4RsiwAA
 AABJRU5ErkJggg==
 " width='98%' height='3' /></td></tr>
-<tr id='R76'><td n='76'></td><td>If <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EStrawberry%20Perl%3C%2Fstrong%3E%3A%20An%20open%20source%20version%20of%20Perl%20for%20Windows.%20See%20%3Ca%20href_EQR__SQR_https%3A%2F%2Fstrawberryperl.com%2F_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_https%3A%2F%2Fstrawberryperl.com%2F%3Cspan%20class_EQR__DQR_noshow_DQR_%3E%3C%2Fspan%3E_DQR_%3C%2Fa%3E%20for%20details.%20IntraMine%20uses%20Strawberry%20Perl.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Strawberry Perl</a> has been installed, you'll see some version info. If not, well I don't know what to tell you, it should have worked. Talk to a friend, try again!</td></tr>
+<tr id='R76'><td n='76'></td><td>If <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EStrawberry%20Perl%3C%2Fstrong%3E%3A%20An%20open%20source%20version%20of%20Perl%20for%20Windows.%20See%20%3Ca%20hrefXEQRXXSQRXhttps%3A%2F%2Fstrawberryperl.com%2FXSQRX%20targetXEQRXXSQRX_blankXSQRX%3EXDQRXhttps%3A%2F%2Fstrawberryperl.com%2F%3Cspan%20classXEQRXXDQRXnoshowXDQRX%3E%3C%2Fspan%3EXDQRX%3C%2Fa%3E%20for%20details.%20IntraMine%20uses%20Strawberry%20Perl.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Strawberry Perl</a> has been installed, you'll see some version info. If not, well I don't know what to tell you, it should have worked. Talk to a friend, try again!</td></tr>
 <tr id='R77'><td n='77'></td><td></td></tr>
 <tr id='R78'><td n='78'></td><td><h2 id="tell-windows-what-a-perl-file-is-for">Tell Windows what a Perl file is for</h2></td></tr>
 <tr class='shrunkrow'><td></td><td></td></tr>
-<tr id='R80'><td n='80'></td><td>If you haven't used Perl before on the PC where you just installed <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EStrawberry%20Perl%3C%2Fstrong%3E%3A%20An%20open%20source%20version%20of%20Perl%20for%20Windows.%20See%20%3Ca%20href_EQR__SQR_https%3A%2F%2Fstrawberryperl.com%2F_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_https%3A%2F%2Fstrawberryperl.com%2F%3Cspan%20class_EQR__DQR_noshow_DQR_%3E%3C%2Fspan%3E_DQR_%3C%2Fa%3E%20for%20details.%20IntraMine%20uses%20Strawberry%20Perl.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Strawberry Perl</a>:</td></tr>
+<tr id='R80'><td n='80'></td><td>If you haven't used Perl before on the PC where you just installed <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EStrawberry%20Perl%3C%2Fstrong%3E%3A%20An%20open%20source%20version%20of%20Perl%20for%20Windows.%20See%20%3Ca%20hrefXEQRXXSQRXhttps%3A%2F%2Fstrawberryperl.com%2FXSQRX%20targetXEQRXXSQRX_blankXSQRX%3EXDQRXhttps%3A%2F%2Fstrawberryperl.com%2F%3Cspan%20classXEQRXXDQRXnoshowXDQRX%3E%3C%2Fspan%3EXDQRX%3C%2Fa%3E%20for%20details.%20IntraMine%20uses%20Strawberry%20Perl.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Strawberry Perl</a>:</td></tr>
 <tr id='R81'><td n='81'></td><td><p class="outdent-unordered">&nbsp;&bull; right-click on any of the .pl files at the top of your IntraMine folder (eg "codemirror_extensions.pl")</p></td></tr>
 <tr id='R82'><td n='82'></td><td><p class="outdent-unordered">&nbsp;&bull; pick Properties</p></td></tr>
 <tr id='R83'><td n='83'></td><td><p class="outdent-unordered">&nbsp;&bull; if needed, change "Opens with:" to "Perl interpreter".</p></td></tr>
@@ -2910,14 +2969,14 @@ AABJRU5ErkJggg==
 <tr id='R94'><td n='94'></td><td></td></tr>
 <tr id='R95'><td n='95'></td><td>Now you'll want to grab a few modules.</td></tr>
 <tr id='R96'><td n='96'></td><td></td></tr>
-<tr id='R97'><td n='97'></td><td><h2 id="installing-additional-strawberry-perl-modules">Installing additional <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EStrawberry%20Perl%3C%2Fstrong%3E%3A%20An%20open%20source%20version%20of%20Perl%20for%20Windows.%20See%20%3Ca%20href_EQR__SQR_https%3A%2F%2Fstrawberryperl.com%2F_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_https%3A%2F%2Fstrawberryperl.com%2F%3Cspan%20class_EQR__DQR_noshow_DQR_%3E%3C%2Fspan%3E_DQR_%3C%2Fa%3E%20for%20details.%20IntraMine%20uses%20Strawberry%20Perl.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Strawberry Perl</a> modules</h2></td></tr>
+<tr id='R97'><td n='97'></td><td><h2 id="installing-additional-strawberry-perl-modules">Installing additional <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EStrawberry%20Perl%3C%2Fstrong%3E%3A%20An%20open%20source%20version%20of%20Perl%20for%20Windows.%20See%20%3Ca%20hrefXEQRXXSQRXhttps%3A%2F%2Fstrawberryperl.com%2FXSQRX%20targetXEQRXXSQRX_blankXSQRX%3EXDQRXhttps%3A%2F%2Fstrawberryperl.com%2F%3Cspan%20classXEQRXXDQRXnoshowXDQRX%3E%3C%2Fspan%3EXDQRX%3C%2Fa%3E%20for%20details.%20IntraMine%20uses%20Strawberry%20Perl.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Strawberry Perl</a> modules</h2></td></tr>
 <tr class='shrunkrow'><td></td><td></td></tr>
 <tr id='R99'><td n='99'></td><td></td></tr>
 <tr id='R100'><td n='100'></td><td><h3 id="all-at-once">All at once</h3></td></tr>
 <tr class='shrunkrow'><td></td><td></td></tr>
-<tr id='R102'><td n='102'></td><td>Find /bats/INSTALL_MODULES.bat in your new IntraMine folder, and run it at a <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3ECommand%20prompt%3C%2Fstrong%3E%3A%20The%20command%20prompt%20window%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cimg%20src_EQR__DQR_data%3Aimage%2Fpng%3Bbase64%2C__img__cache__00003_DQR_%20%20%2F%3E%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EThe%20flashing%20insertion%20point%20in%20the%20window%20that%20comes%20up%20when%20you%20run%20C%3A%2FWindows%2FSystem32%2Fcmd.exe%20or%20PowerShell.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">command prompt</a>. If you don't have a habitual way of bring up a command window, here's one: in the Search box at the left end of your Task Bar, type "cmd" and then select "Command Prompt" from the list that pops up.</td></tr>
+<tr id='R102'><td n='102'></td><td>Find /bats/INSTALL_MODULES.bat in your new IntraMine folder, and run it at a <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3ECommand%20prompt%3C%2Fstrong%3E%3A%20The%20command%20prompt%20window%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cimg%20srcXEQRXXDQRXdata%3Aimage%2Fpng%3Bbase64%2C__img__cache__00003XDQRX%20%20%2F%3E%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EThe%20flashing%20insertion%20point%20in%20the%20window%20that%20comes%20up%20when%20you%20run%20C%3A%2FWindows%2FSystem32%2Fcmd.exe%20or%20PowerShell.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">command prompt</a>. If you don't have a habitual way of bring up a command window, here's one: in the Search box at the left end of your Task Bar, type "cmd" and then select "Command Prompt" from the list that pops up.</td></tr>
 <tr id='R103'><td n='103'></td><td></td></tr>
-<tr id='R104'><td n='104'></td><td>And the quickest way to run that .bat file is to find it with File Explorer and then drag it into your <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3ECommand%20prompt%3C%2Fstrong%3E%3A%20The%20command%20prompt%20window%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cimg%20src_EQR__DQR_data%3Aimage%2Fpng%3Bbase64%2C__img__cache__00004_DQR_%20%20%2F%3E%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EThe%20flashing%20insertion%20point%20in%20the%20window%20that%20comes%20up%20when%20you%20run%20C%3A%2FWindows%2FSystem32%2Fcmd.exe%20or%20PowerShell.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Command Prompt</a> window. Press Enter and off it goes.</td></tr>
+<tr id='R104'><td n='104'></td><td>And the quickest way to run that .bat file is to find it with File Explorer and then drag it into your <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3ECommand%20prompt%3C%2Fstrong%3E%3A%20The%20command%20prompt%20window%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cimg%20srcXEQRXXDQRXdata%3Aimage%2Fpng%3Bbase64%2C__img__cache__00004XDQRX%20%20%2F%3E%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EThe%20flashing%20insertion%20point%20in%20the%20window%20that%20comes%20up%20when%20you%20run%20C%3A%2FWindows%2FSystem32%2Fcmd.exe%20or%20PowerShell.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Command Prompt</a> window. Press Enter and off it goes.</td></tr>
 <tr id='R105'><td n='105'></td><td></td></tr>
 <tr id='R106'><td n='106'></td><td>You can also run it by entering its full path and pressing Enter.</td></tr>
 <tr id='R107'><td n='107'></td><td></td></tr>
@@ -2930,18 +2989,18 @@ AABJRU5ErkJggg==
 <tr class='shrunkrow'><td></td><td></td></tr>
 <tr id='R115'><td n='115'></td><td>If for some reason you don't want to install the needed Perl modules all at once, you can do them one by one.</td></tr>
 <tr id='R116'><td n='116'></td><td></td></tr>
-<tr id='R117'><td n='117'></td><td>Installing modules for <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EStrawberry%20Perl%3C%2Fstrong%3E%3A%20An%20open%20source%20version%20of%20Perl%20for%20Windows.%20See%20%3Ca%20href_EQR__SQR_https%3A%2F%2Fstrawberryperl.com%2F_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_https%3A%2F%2Fstrawberryperl.com%2F%3Cspan%20class_EQR__DQR_noshow_DQR_%3E%3C%2Fspan%3E_DQR_%3C%2Fa%3E%20for%20details.%20IntraMine%20uses%20Strawberry%20Perl.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Strawberry Perl</a> one at a time is nicely straightforward: if you want "X::Y" installed, type "cpan X::Y" at a <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3ECommand%20prompt%3C%2Fstrong%3E%3A%20The%20command%20prompt%20window%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cimg%20src_EQR__DQR_data%3Aimage%2Fpng%3Bbase64%2C__img__cache__00005_DQR_%20%20%2F%3E%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EThe%20flashing%20insertion%20point%20in%20the%20window%20that%20comes%20up%20when%20you%20run%20C%3A%2FWindows%2FSystem32%2Fcmd.exe%20or%20PowerShell.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">command prompt</a>. (cpanm is not recommended since it doesn't always stumble past "do you accept the license?" prompt; I had no luck with it.)</td></tr>
+<tr id='R117'><td n='117'></td><td>Installing modules for <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EStrawberry%20Perl%3C%2Fstrong%3E%3A%20An%20open%20source%20version%20of%20Perl%20for%20Windows.%20See%20%3Ca%20hrefXEQRXXSQRXhttps%3A%2F%2Fstrawberryperl.com%2FXSQRX%20targetXEQRXXSQRX_blankXSQRX%3EXDQRXhttps%3A%2F%2Fstrawberryperl.com%2F%3Cspan%20classXEQRXXDQRXnoshowXDQRX%3E%3C%2Fspan%3EXDQRX%3C%2Fa%3E%20for%20details.%20IntraMine%20uses%20Strawberry%20Perl.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Strawberry Perl</a> one at a time is nicely straightforward: if you want "X::Y" installed, type "cpan X::Y" at a <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3ECommand%20prompt%3C%2Fstrong%3E%3A%20The%20command%20prompt%20window%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cimg%20srcXEQRXXDQRXdata%3Aimage%2Fpng%3Bbase64%2C__img__cache__00005XDQRX%20%20%2F%3E%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EThe%20flashing%20insertion%20point%20in%20the%20window%20that%20comes%20up%20when%20you%20run%20C%3A%2FWindows%2FSystem32%2Fcmd.exe%20or%20PowerShell.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">command prompt</a>. (cpanm is not recommended since it doesn't always stumble past "do you accept the license?" prompt; I had no luck with it.)</td></tr>
 <tr id='R118'><td n='118'></td><td></td></tr>
 <tr id='R119'><td n='119'></td><td>cpan can be a bit laconic, so remember patience is a virtue. It's not dead, just thinking hard.</td></tr>
 <tr id='R120'><td n='120'></td><td></td></tr>
-<tr id='R121'><td n='121'></td><td>Here's the list of modules to install for IntraMine. To install the modules, copy each line below to a <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3ECommand%20prompt%3C%2Fstrong%3E%3A%20The%20command%20prompt%20window%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cimg%20src_EQR__DQR_data%3Aimage%2Fpng%3Bbase64%2C__img__cache__00006_DQR_%20%20%2F%3E%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EThe%20flashing%20insertion%20point%20in%20the%20window%20that%20comes%20up%20when%20you%20run%20C%3A%2FWindows%2FSystem32%2Fcmd.exe%20or%20PowerShell.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">command prompt</a> and press Enter:</td></tr>
+<tr id='R121'><td n='121'></td><td>Here's the list of modules to install for IntraMine. To install the modules, copy each line below to a <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3ECommand%20prompt%3C%2Fstrong%3E%3A%20The%20command%20prompt%20window%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cimg%20srcXEQRXXDQRXdata%3Aimage%2Fpng%3Bbase64%2C__img__cache__00006XDQRX%20%20%2F%3E%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EThe%20flashing%20insertion%20point%20in%20the%20window%20that%20comes%20up%20when%20you%20run%20C%3A%2FWindows%2FSystem32%2Fcmd.exe%20or%20PowerShell.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">command prompt</a> and press Enter:</td></tr>
 <tr id='R122'><td n='122'></td><td class='vam'><img style='display: block;' src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA3oAAAADCAIAAABK9Oq7AAAABGdBTUEAALGPC/xhBQAAAAlwSFlz
 AAAOwgAADsIBFShKgAAAABh0RVh0U29mdHdhcmUAcGFpbnQubmV0IDQuMC45bDN+TgAAADNJREFU
 aEPt1rENACAMBDH2ny4lXUZ5hMQIpLN1Q9wKAACMubvZuyRJkqTvvd0EAIARyQF9AZMaj4RsiwAA
 AABJRU5ErkJggg==
 " width='98%' height='3' /></td></tr>
 <tr id='R123'><td n='123'></td><td>cpan PREACTION/Log-Any-1.716.tar.gz</td></tr>
-<tr id='R124'><td n='124'></td><td>cpan Search::<a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3EElasticsearch%3C%2Fstrong%3E%3A%20Arguably%20the%20best%20free%20search%20engine.%20IntraMine%20uses%20Elasticsearch%20for%20indexing%20source%20and%20text%20files%2C%20and%20searching%20them.%20It_SQR_s%20a%20bit%20huge%2C%20details%20can%20be%20found%20at%20%3Ca%20href_EQR__SQR_https%3A%2F%2Fwww.elastic.co%2Felasticsearch%2F_SQR_%20target_EQR__SQR__blank_SQR_%3E_DQR_https%3A%2F%2Fwww.elastic.co%2Felas%3Cspan%20class_EQR__DQR_noshow_DQR_%3E%3C%2Fspan%3Eticsearch%2F_DQR_%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Elasticsearch</a></td></tr>
+<tr id='R124'><td n='124'></td><td>cpan Search::<a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3EElasticsearch%3C%2Fstrong%3E%3A%20Arguably%20the%20best%20free%20search%20engine.%20IntraMine%20uses%20Elasticsearch%20for%20indexing%20source%20and%20text%20files%2C%20and%20searching%20them.%20ItXSQRXs%20a%20bit%20huge%2C%20details%20can%20be%20found%20at%20%3Ca%20hrefXEQRXXSQRXhttps%3A%2F%2Fwww.elastic.co%2Felasticsearch%2FXSQRX%20targetXEQRXXSQRX_blankXSQRX%3EXDQRXhttps%3A%2F%2Fwww.elastic.co%2Felas%3Cspan%20classXEQRXXDQRXnoshowXDQRX%3E%3C%2Fspan%3Eticsearch%2FXDQRX%3C%2Fa%3E.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">Elasticsearch</a></td></tr>
 <tr id='R125'><td n='125'></td><td>cpan ExportAbove</td></tr>
 <tr id='R126'><td n='126'></td><td>cpan Math::SimpleHisto::XS</td></tr>
 <tr id='R127'><td n='127'></td><td>cpan File::ReadBackwards</td></tr>
@@ -2969,7 +3028,7 @@ AABJRU5ErkJggg==
 <tr id='R145'><td n='145'></td><td></td></tr>
 <tr id='R146'><td n='146'></td><td>IntraMine includes extract_method.pl, which can be used to extract a chunk of Perl code into a new sub. It can be called from Eclipse and other editors: you copy the code for the new sub, run extract_method.pl, choose whether undeclared variables should be passed in by value or reference or ignored, and then the resulting sub is on your clipboard. See <a href='./Other Perl programs.html#extract_method.pl' target='_blank'>"Other Perl programs.txt#extract_method.pl"</a> for more.</td></tr>
 <tr id='R147'><td n='147'></td><td></td></tr>
-<tr id='R148'><td n='148'></td><td>If you want to try it you'll need to install Tk, which is a bit large. To install the Tk modules needed by extract_method.pl, use the line below at a <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3ECommand%20prompt%3C%2Fstrong%3E%3A%20The%20command%20prompt%20window%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cimg%20src_EQR__DQR_data%3Aimage%2Fpng%3Bbase64%2C__img__cache__00007_DQR_%20%20%2F%3E%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EThe%20flashing%20insertion%20point%20in%20the%20window%20that%20comes%20up%20when%20you%20run%20C%3A%2FWindows%2FSystem32%2Fcmd.exe%20or%20PowerShell.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">command prompt</a>:</td></tr>
+<tr id='R148'><td n='148'></td><td>If you want to try it you'll need to install Tk, which is a bit large. To install the Tk modules needed by extract_method.pl, use the line below at a <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3ECommand%20prompt%3C%2Fstrong%3E%3A%20The%20command%20prompt%20window%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cimg%20srcXEQRXXDQRXdata%3Aimage%2Fpng%3Bbase64%2C__img__cache__00007XDQRX%20%20%2F%3E%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EThe%20flashing%20insertion%20point%20in%20the%20window%20that%20comes%20up%20when%20you%20run%20C%3A%2FWindows%2FSystem32%2Fcmd.exe%20or%20PowerShell.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">command prompt</a>:</td></tr>
 <tr id='R149'><td n='149'></td><td class='vam'><img style='display: block;' src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA3oAAAADCAIAAABK9Oq7AAAABGdBTUEAALGPC/xhBQAAAAlwSFlz
 AAAOwgAADsIBFShKgAAAABh0RVh0U29mdHdhcmUAcGFpbnQubmV0IDQuMC45bDN+TgAAADNJREFU
 aEPt1rENACAMBDH2ny4lXUZ5hMQIpLN1Q9wKAACMubvZuyRJkqTvvd0EAIARyQF9AZMaj4RsiwAA
@@ -2991,7 +3050,7 @@ AABJRU5ErkJggg==
 <tr class='shrunkrow'><td></td><td></td></tr>
 <tr id='R160'><td n='160'></td><td>When it's time to start up IntraMine not long from now at the end of installation, you'll see complaints if there are any missing modules.</td></tr>
 <tr id='R161'><td n='161'></td><td></td></tr>
-<tr id='R162'><td n='162'></td><td>The fix for a missing module is as simple as you might guess: if "X::Y" is missing then run "cpan X::Y" at a <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20class_EQR__AMR_quot%3Bgloss_div_AMR_quot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cstrong%3ECommand%20prompt%3C%2Fstrong%3E%3A%20The%20command%20prompt%20window%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3E%3Cimg%20src_EQR__DQR_data%3Aimage%2Fpng%3Bbase64%2C__img__cache__00008_DQR_%20%20%2F%3E%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20class_EQR__DQR__FOOTNOTE__DQR_%3E%3Ctd%3EThe%20flashing%20insertion%20point%20in%20the%20window%20that%20comes%20up%20when%20you%20run%20C%3A%2FWindows%2FSystem32%2Fcmd.exe%20or%20PowerShell.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">command prompt</a>. However, this falls in the "shouldn't happen" category if you've managed to heroically stay the course.</td></tr>
+<tr id='R162'><td n='162'></td><td>The fix for a missing module is as simple as you might guess: if "X::Y" is missing then run "cpan X::Y" at a <a class='glossary term-seen' href="#" onmouseover="loadAndShowImageHint('%3Cdiv%20classXEQRXXAMRXquot%3Bgloss_divXAMRXquot%3B%3E%3Ctable%3E%3Ctbody%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cstrong%3ECommand%20prompt%3C%2Fstrong%3E%3A%20The%20command%20prompt%20window%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3E%3Cimg%20srcXEQRXXDQRXdata%3Aimage%2Fpng%3Bbase64%2C__img__cache__00008XDQRX%20%20%2F%3E%3C%2Ftd%3E%3C%2Ftr%3E%3Ctr%20classXEQRXXDQRXXFOOTNOTEXXDQRX%3E%3Ctd%3EThe%20flashing%20insertion%20point%20in%20the%20window%20that%20comes%20up%20when%20you%20run%20C%3A%2FWindows%2FSystem32%2Fcmd.exe%20or%20PowerShell.%3C%2Ftd%3E%3C%2Ftr%3E%3C%2Ftbody%3E%3C%2Ftable%3E%3C%2Fdiv%3E', this, event, '600px', false, true);">command prompt</a>. However, this falls in the "shouldn't happen" category if you've managed to heroically stay the course.</td></tr>
 <tr id='R163'><td n='163'></td><td></td></tr>
 <tr id='R164'><td n='164'></td><td>Next: <a href='./Installing Elasticsearch.html' target='_blank'>Installing Elasticsearch.txt</a></td></tr>
 <tr id='R165'><td n='165'></td><td></td></tr>
@@ -3123,6 +3182,14 @@ const secondaryWrapperClass = 'popup-wrapper'; // wrapper is also called "target
 const secondaryContentClass = 'popup-content';
 const tertiaryWrapperClass = 'popup-wrapper3';
 const tertiaryContentClass = 'popup-content3';
+
+// Mouse move detection, no show if the mouse moves a lot.
+let shdefStartingX = 0;
+let shdefStartingY = 0;
+let shmaximumDeltaX = 30;
+let shmaximumDeltaY = 30;
+let shmouseHasMovedALot = false;
+let shdefinitionMouseMoveTimeout = 500; // milliseconds
 
 // Set the main IntraMine port, 81 by default.
 function setMainPort() {
@@ -3719,8 +3786,37 @@ function tipTopAndLeft(bestDirection, x, y, hintWidth, hintHeight, windowWidth, 
 }
 
 // The main event.
-async function showhint(hintContents, obj, e, tipwidth, isAnImage, shouldDecode) {
-	"use strict";
+async function showhint(hintContents, obj, e, tipwidth, isAnImage, shouldDecode, skipTimeouts=false) {
+	if (skipTimeouts)
+		{
+		shdefinitionMouseMoveTimeout = 10;
+		}
+	else
+		{
+		shdefinitionMouseMoveTimeout = 500;
+		}
+
+	// Note initial mouse position. We haven't moved much yet.
+	shdefStartingX = e.pageX;
+	shdefStartingY = e.pageY;
+	shmouseHasMovedALot = false;
+
+	// Install a temporary mousemove tracker.
+	window.addEventListener('mousemove', showhintMonitorMouseMoves);
+
+	setTimeout(function() {
+        showhintIfMouseDidNotMoveMuch(hintContents, obj, e, tipwidth, isAnImage, shouldDecode);
+		}, shdefinitionMouseMoveTimeout);
+	}
+
+async function showhintIfMouseDidNotMoveMuch(hintContents, obj, e, tipwidth, isAnImage, shouldDecode) {
+	// Remove temporary mousemove tracker.
+	window.removeEventListener('mousemove', showhintMonitorMouseMoves);
+
+	if (shmouseHasMovedALot)
+		{
+		return;
+		}
 
 	if (shouldDecode === undefined)
 		{
@@ -3751,25 +3847,19 @@ async function showhint(hintContents, obj, e, tipwidth, isAnImage, shouldDecode)
 			}
 		}
 	
-	// hintContents comes from <a onmouseover=showhint(hintContents)..., and has <table>, <div>
-	// etc elements that won't display properly as-is. So they are "de-natured" in
-	// gloss.pm#Gloss() at the end, replacing eg " with__DQUOTE_REP__and restored here
-	// by doing the opposite. See horrible.js.
-	////hintContents = horribleUnescape(hintContents);
-
 	if (shouldDecode)
 		{
 		setTimeout(function() {
 			showWithFreshPort(decodeHint(hintContents), obj, e, tipwidth, isAnImage);
-			}, 350);
+			}, 200);
 		}
 	else
 		{
 		setTimeout(function() {
 			showWithFreshPort(horribleUnescape(hintContents), obj, e, tipwidth, isAnImage);
-			}, 350);
+			}, 200);
 		}
-	}
+}
 
 function decodeHint(text) {
 	text = decodeURIComponent(text);
@@ -3777,7 +3867,33 @@ function decodeHint(text) {
 
 	text = putRealQuotes(text);
 
+	text = text.replace(/\%/g, '%25');
+
 	return(text);
+}
+
+function showhintMonitorMouseMoves(event) {
+	if (shmouseHasMovedALot)
+		{
+		return;
+		}
+	
+	let currentX = event.pageX;
+	let currentY = event.pageY;
+	let currentDeltaX = currentX - shdefStartingX;
+	if (currentDeltaX < 0)
+		{
+		currentDeltaX = -currentDeltaX;
+		}
+	let currentDeltaY = currentY - shdefStartingY;
+	if (currentDeltaY < 0)
+		{
+		currentDeltaY = -currentDeltaY;
+		}
+	if (currentDeltaX > shmaximumDeltaX || currentDeltaY > shmaximumDeltaY)
+		{
+			shmouseHasMovedALot = true;
+		}
 }
 
 // Special handling for some images: if hintContents looks like
@@ -3962,6 +4078,7 @@ function showhintAtferSettingHTML(hintContents, obj, e, tipwidth, isAnImage) {
 
 	// Horrible hack
 	hintContents = hintContents.replace(/__IMSPC__/g, "%20");
+	hintContents = hintContents.replace(/XXIMSPCXX/g, "%20");
 
 	hintParams.hintContents = hintContents;
 	hintParams.x = e.clientX;
@@ -5387,6 +5504,11 @@ function getTocWidthPixels() {
 		}
 	
 	let leftPaneWidthStr = localStorage.getItem(leftPaneWidthKey);
+	if (leftPaneWidthStr === null)
+		{
+		leftPaneWidthStr = "100.0";
+		}
+	
 	widthLeftPane = parseFloat(leftPaneWidthStr);
 	if (widthLeftPane < 50)
 		{
@@ -5497,33 +5619,51 @@ window.addEventListener("load", function() {
 // editing, and also in gloss.pm#Gloss() when applying Gloss to the
 // description.
 function horribleEscape(text) {
-	text = text.replace(/\=/g, '_EQR_');
-	text = text.replace(/\"/g, '_DQR_');
-	text = text.replace(/\'/g, '_SQR_');
-	text = text.replace(/\+/g, '_PSR_');
-	text = text.replace(/\%/g, '_PCR_');
-	text = text.replace(/\&/g, '_AMR_');
-	text = text.replace(/\\t/g, '_TR_');
-	text = text.replace(/\\/g, '_BSR_');
+	text = text.replace(/\=/g, 'XEQRX');
+	text = text.replace(/\"/g, 'XDQRX');
+	text = text.replace(/\'/g, 'XSQRX');
+	text = text.replace(/\+/g, 'XPSRX');
+	text = text.replace(/\%/g, 'XPCRX');
+	text = text.replace(/\&/g, 'XAMRX');
+	text = text.replace(/\\t/g, 'XTRX');
+	text = text.replace(/\\/g, 'XBSRX');
 
 	return(text);        
 }
 
 // Reverse of horribleEscape just above.
 function horribleUnescape(text) {
-	text = text.replace(/_EQR_/g, '=');
-	text = text.replace(/_DQR_/g, '\"');
-	text = text.replace(/_SQR_/g, '\'');
-	text = text.replace(/_PSR_/g, '+');
-	text = text.replace(/_PCR_/g, '%');
-	text = text.replace(/_AMR_/g, '&');
-	text = text.replace(/_TR_/g, '\\t');
-	text = text.replace(/_BSR_/g, '\\');
+	text = text.replace(/XEQRX/g, '=');
+	text = text.replace(/XDQRX/g, '\"');
+	text = text.replace(/XSQRX/g, '\'');
+	text = text.replace(/XPSRX/g, '+');
+	text = text.replace(/XPCRX/g, '%');
+	text = text.replace(/XAMRX/g, '&');
+	text = text.replace(/XTRX/g, '\\t');
+	text = text.replace(/XBSRX/g, '\\');
 
 	return(text);
 }
 
 function horribleUnescapeOldAndNew(text) {
+	text = text.replace(/XXEQUALSIGN_REPXX/g, '=');
+	text = text.replace(/XXDQUOTE_REPXX/g, '\"');
+	text = text.replace(/XXONEQUOTE_REPXX/g, '\'');
+	text = text.replace(/XXPLUSSIGN_REPXX/g, '+');
+	text = text.replace(/XXPERCENTSIGN_REPXX/g, '%');
+	text = text.replace(/XXAMPERSANDSIGN_REPXX/g, '&');
+	text = text.replace(/XXTABERINOXX/g, '\\t');
+	text = text.replace(/XXBSINOXX/g, '\\');
+
+	text = text.replace(/XEQRX/g, '=');
+	text = text.replace(/XDQRX/g, '\"');
+	text = text.replace(/XSQRX/g, '\'');
+	text = text.replace(/XPSRX/g, '+');
+	text = text.replace(/XPCRX/g, '%');
+	text = text.replace(/XAMRX/g, '&');
+	text = text.replace(/XTRX/g, '\\t');
+	text = text.replace(/XBSRX/g, '\\');
+	
 	text = text.replace(/__EQUALSIGN_REP__/g, '=');
 	text = text.replace(/__DQUOTE_REP__/g, '\"');
 	text = text.replace(/__ONEQUOTE_REP__/g, '\'');
@@ -5550,7 +5690,6 @@ function putRealQuotes(text) {
 
 	return(text);
 }
-
 </script>
 <script type="text/javascript">
 // viewerStart.js: used for non-CodeMirror views in intramine_viewer.pl.
@@ -6325,7 +6464,7 @@ function positionViewItems() {
 
 function finishStartup(reloading = false) {
 
-	if (thePath.match(/\.(txt|log|bat)$/))
+	if (thePath.match(/\.(txt|log|bat|pod)$/))
 		{
 		// use lolight highlighting, and process footnote popup math
 		putInLolightElements();
@@ -6390,10 +6529,10 @@ async function reloadNonCM(shortServerName, port, useEditorCache) {
 					{
 					if (typeof MathJax.typesetPromise !== 'undefined')
 						{
-						MathJax.typesetPromise([contentDiv]).then(() => {
-							;//console.log('Typesetting complete');
-						}).catch((err) => console.log(err.message));
-	
+						MathJax.startup.promise.then(() => {
+							return MathJax.typesetPromise([contentDiv]);
+						});
+						
 						setTimeout(doPopupMath, 100);
 						}
 					}
@@ -6489,7 +6628,7 @@ function finishReload() {
 
 	addToggleScrollListener();
 
-	reloadDiffs(diffScrollMarkerClass);
+	delayedReloadDiffs(diffScrollMarkerClass);
 
 	forgetLinesSeen();
 	addScrollListenerAndSetMarkdown();
@@ -6517,11 +6656,11 @@ function putInLolightElements() {
 		putInLolightPreAndClassForFootnoteRefs(el);
 	});
 
-	document.querySelectorAll('tr._FOOTNOTE_ td').forEach((el) => {
+	document.querySelectorAll('tr.XFOOTNOTEX td').forEach((el) => {
 		putInLolightPreAndClassForFootnoteRefsSTARTEND(el);
 	});
 
-	document.querySelectorAll('tr._FOOTNOTE_ td').forEach((el) => {
+	document.querySelectorAll('tr.XFOOTNOTEX td').forEach((el) => {
 		putInLolightPreAndClassForFootnoteRefs(el);
 	});
 
@@ -6541,7 +6680,7 @@ function putInLolightElements() {
 function putInLolightPreAndClass(el) {
 	let text = el.innerHTML;
 
-	let codeMarkerPosition = text.indexOf('X_STARTCB_X');
+	let codeMarkerPosition = text.indexOf('XSTARTCB');
 	if (codeMarkerPosition >= 0)
 		{
 		// FL = First/Last line of a code block. These are
@@ -6551,7 +6690,7 @@ function putInLolightPreAndClass(el) {
 		// them up when the document is ready.
 
 		let it = el.textContent;
-		if (it.indexOf('XX_STARTCB_XFL_X') == 0)
+		if (it.indexOf('XSTARTCB_FLX') == 0)
 			{
 			el.innerHTML = '';
 
@@ -6560,16 +6699,16 @@ function putInLolightPreAndClass(el) {
 
 			el.parentNode.firstElementChild.removeAttribute("n");
 			}
-		else if (it.indexOf('X_STARTCB_X') == 0)
+		else if (it.indexOf('XSTARTCBX') == 0)
 			{
 			//text = text.substring(9);
-			text = text.replace("X_STARTCB_X", "");
-			if (it.indexOf('X_STARTCB_XENDCODE') == 0)
+			text = text.replace("XSTARTCBX", "");
+			if (it.indexOf('_STARTCB_ENDCODE') == 0)
 				{
 				text = text.replace("ENDCODE", "");
 				}
 
-			text = text.replace("X_ENDCB_X", "");
+			text = text.replace("XENDCBX", "");
 			
 			el.innerHTML = '<pre class="lolight">' + text + '</pre>';
 			el.style.backgroundColor = "#f3f3f3";
@@ -6581,9 +6720,9 @@ function putInLolightPreAndClass(el) {
 function putInLolightPreAndClassForFootnoteRefsSIMPLE(el) {
 	let text = el.innerHTML;
 
-	text = text.replaceAll("XX_STARTCB_XFL_X", "");
-	text = text.replaceAll("X_STARTCB_X", "<pre class=&quot;lolight&quot; style=&quot;color: DarkRed; background-color: #f3f3f3;&quot;>");
-	text = text.replaceAll("X_ENDCB_X", "</pre>");
+	text = text.replaceAll("XSTARTCB_FLX", "");
+	text = text.replaceAll("XSTARTCBX", "<pre class=&quot;lolight&quot; style=&quot;color: DarkRed; background-color: #f3f3f3;&quot;>");
+	text = text.replaceAll("XENDCBX", "</pre>");
 	el.innerHTML = text;
 }
 
@@ -6602,12 +6741,12 @@ function putInLolightPreAndClassForFootnoteRefsSTARTEND(el) {
 	
 	let text = el.innerHTML;
 
-	text = text.replaceAll("XX_STARTCB_XFL_X", "");
+	text = text.replaceAll("XSTARTCB_FLX", "");
 
 	el.innerHTML = text;	
 }
 
-// repeatedly extract X_STARTCB_X...X_ENDCB_X chunks,
+// repeatedly extract XSTARTCBX...XENDCBX chunks,
 // "decode",
 // tokenize with lolight.tok(), get the innerHTML,
 // "encode",
@@ -6629,15 +6768,15 @@ function putInLolightPreAndClassForFootnoteRefs(el) {
 	let text = el.innerHTML;
 
 	// Fancy approach: decodeURIComponent, apply lolight, encodeURIComponent
-	text = text.replace(/X_STARTCB_X(.*?)X_ENDCB_X/g, (match) => {return lolightit(match)});
+	text = text.replace(/XSTARTCBX(.*?)XENDCBX/g, (match) => {return lolightit(match)});
 
 	el.innerHTML = text;
 }
 
 // Man, this one was fun.
 function lolightit(text) {
-	text = text.replace("X_STARTCB_X", "");
-	text = text.replace("X_ENDCB_X", "");
+	text = text.replace("XSTARTCBX", "");
+	text = text.replace("XENDCBX", "");
 	
 	text = decodeURIComponent(text);
 	text = horribleUnescape(text);
@@ -6700,6 +6839,8 @@ function doPopupMath() {
 						putInMathForPopups(el);
 					});
 				}
+
+			putGutterDiffMarksForMathJax();
 			}
 		}
 }
@@ -6722,15 +6863,15 @@ function putInMathForPopups(el) {
 	// Now MathJax.
 	if (typeof MathJax !== 'undefined')
 		{
-		text = text.replace(/_START_MATH_(.*?)_END_MATH_/g, (match) => {return mathit(match)});
+		text = text.replace(/XSTART_MATHX(.*?)XEND_MATHX/g, (match) => {return mathit(match)});
 		}
 	
 	el.innerHTML = text;
 }
 
 function mathit(text) {
-	text = text.replace("_START_MATH_", "");
-	text = text.replace("_END_MATH_", "");
+	text = text.replace("XSTART_MATHX", "");
+	text = text.replace("XEND_MATHX", "");
 	text = decodeURIComponent(text);
 	if (typeof text !== 'undefined' && text !== null)
 		{
@@ -6746,7 +6887,15 @@ function mathit(text) {
 	return(text);
 }
 
-
+function putGutterDiffMarksForMathJax() {
+	return;
+	document.querySelectorAll('.mathJaxWrapper').forEach((el) => {
+		//console.log("mathJaxWrapper");
+		let first = el.getAttribute('data-first-line');
+		let last = el.getAttribute('data-last-line');
+		console.log("F,L: |" + first + "|, |" + last + "|");
+	});
+}
 
 function doFootnoteMermaidDiagrams() {
 	if (thePath.match(/\.(txt|log|bat)$/))
@@ -6764,9 +6913,9 @@ async function putInMermaidForPopups() {
 			.replace(/&gt;/g, ">")
 			.replace(/&lt;/g, "<");
 
-		if (text.indexOf('__START_MERMAID__') >= 0)
+		if (text.indexOf('XXSTART_MERMAIDXX') >= 0)
 			{
-			const matches = [...text.matchAll(/__START_MERMAID__(.*?)__END_MERMAID__/gs)];
+			const matches = [...text.matchAll(/XXSTART_MERMAIDXX(.*?)XXEND_MERMAIDXX/gs)];
 			for (const match of matches)
 				{
 				const fullMatchText = match[0];
@@ -6793,9 +6942,9 @@ async function putInMermaidForFootnoteBodies(el) {
 	let text = el.innerHTML;
 
 
-	if (text.indexOf('__START_MERMAID__') >= 0) {
+	if (text.indexOf('XXSTART_MERMAIDXX') >= 0) {
 		// 1. Convert matchAll into a true array
-		const matches = [...text.matchAll(/__START_MERMAID__(.*?)__END_MERMAID__/gs)];
+		const matches = [...text.matchAll(/XXSTART_MERMAIDXX(.*?)XXEND_MERMAIDXX/gs)];
 		
 		for (const match of matches) {
 			// FIX: Extract index 0 to get the actual text string, not the match array object!
@@ -6813,8 +6962,8 @@ async function putInMermaidForFootnoteBodies(el) {
 }
 
 async function mermaidit(text) {
-	text = text.replace("__START_MERMAID__", "");
-	text = text.replace("__END_MERMAID__", "");
+	text = text.replace("XXSTART_MERMAIDXX", "");
+	text = text.replace("XXEND_MERMAIDXX", "");
 	text = decodeURIComponent(text);
 	if (typeof text !== 'undefined' && text !== null)
 		{
@@ -6837,8 +6986,8 @@ async function mermaidit(text) {
 }
 
 async function mermaiditForFootnoteBodies(text) {
-	text = text.replace("__START_MERMAID__", "");
-	text = text.replace("__END_MERMAID__", "");
+	text = text.replace("XXSTART_MERMAIDXX", "");
+	text = text.replace("XXEND_MERMAIDXX", "");
 	text = decodeURIComponent(text);
 	if (typeof text !== 'undefined' && text !== null)
 		{
@@ -7387,7 +7536,7 @@ function markHitsInScrollbar(textClassName, scrollHitClassName) {
 		}
 }
 
-function markDiffsInScrollbar(scrollHitClassName) {
+function delayedMarkDiffsInScrollbar(scrollHitClassName) {	
 	// Remove any current scroll markers (for when we are reloading).
 	removeElementsByClass(scrollHitClassName);
 
@@ -7455,7 +7604,7 @@ function markDiffsInScrollbar(scrollHitClassName) {
 	for (let i = 0; i < numDiffArrayEntries; ++i)
 		{
 		let lineTypeNum = textDiffChangedLines[i];
-		if (lineTypeNum === '0')
+		if (lineTypeNum === '0' || lineTypeNum === '')
 			{
 			continue;
 			}
@@ -7467,10 +7616,14 @@ function markDiffsInScrollbar(scrollHitClassName) {
 			continue;
 			}
 		
-		let rowElem = document.getElementById("R" + lineNum);
-		if (rowElem !== null)
+		let elem = document.getElementById("R" + lineNum);
+		if (elem === null)
 			{
-			let elementBoundRect = rowElem.getBoundingClientRect();
+			elem = getNonBodyElementForLineNum(lineNum);
+			}
+		if (elem !== null)
+			{
+			let elementBoundRect = elem.getBoundingClientRect();
 			let textHitY = elementBoundRect.top;
 			let positionInDoc = mainScrollY + textHitY - yTop;
 			let positionRatio = positionInDoc / mainScrolllHeight;
@@ -7487,9 +7640,77 @@ function markDiffsInScrollbar(scrollHitClassName) {
 	maintainShowHideDiffs();
 }
 
+// Delayed, to allow MathJax and Mermaid to finish rendering.
+function markDiffsInScrollbar(scrollHitClassName) {
+	setTimeout(function() {
+		delayedMarkDiffsInScrollbar(scrollHitClassName);
+		}, 3000);
+}
+
+// For raw HTML chunks and footnote bodies, retrieve elements based on having
+// custom data-first-line and data-last-line attributes.
+// Check if lineNum is in that range, return found element or null.
+function getNonBodyElementForLineNum(lineNum) {
+	let elements = document.querySelectorAll('[data-first-line]');
+	if (elements.length > 0)
+		{
+		for (let element of elements)
+			{
+			let first = element.getAttribute('data-first-line');
+			let last = element.getAttribute('data-last-line');
+			if (first !== null && last !== null)
+				{
+				first = parseInt(first, 10);
+				last = parseInt(last, 10);
+				if (lineNum >= first && lineNum <= last)
+					{
+					return(element);
+					}
+				}
+			}
+		}
+	
+	return(null);
+}
+
+async function delayedReloadDiffs(scrollHitClassName) {
+	setTimeout(function() {
+		reloadDiffs(scrollHitClassName);
+		}, 500);
+}
+
 async function reloadDiffs(scrollHitClassName) {
 	let theAction = 'http://' + mainIP + ':' + ourServerPort + '/?req=reloadDiffs' + '&FULLPATH=' + encodeURIComponent(thePath);
 
+	document.querySelectorAll('.diffRowGutterMarker').forEach(el => {
+		let nAttr = el.getAttribute('n');
+		if (nAttr !== null)
+			{
+			let strippedN = nAttr.split(" ")[0];
+			el.setAttribute('n', strippedN);
+			}
+		el.removeEventListener('click', diffMarkerClicked);
+		el.removeEventListener('mouseover', overDiffMarker);
+		el.removeEventListener('mouseout', outOfDiffMarker);
+		el.classList.remove('diffRowGutterMarker');
+	  });
+
+
+	document.querySelectorAll('.diffGutterMarker').forEach(el => {
+		el.classList.remove('diffGutterMarker');
+	  });
+	document.querySelectorAll('.diffGutterMarkerForFootnotes').forEach(el => {
+		el.classList.remove('diffGutterMarkerForFootnotes');
+	  });
+	  document.querySelectorAll('.diffGutterMarkerMathJax').forEach(el => {
+		el.classList.remove('diffGutterMarkerMathJax');
+	  });
+
+	if (typeof textDiffChangedLines === 'undefined')
+		{
+		console.log("textDiffChangedLines is undefined!");
+		return;
+		}
 	textDiffChangedLines.length = 0;
 
 	try {
@@ -7540,6 +7761,7 @@ async function reloadDiffs(scrollHitClassName) {
 								firstTD.addEventListener("click", diffMarkerClicked);
 								firstTD.addEventListener("mouseover", overDiffMarker);
 								firstTD.addEventListener("mouseout", outOfDiffMarker);
+								firstTD.classList.add("diffRowGutterMarker");
 								}
 							else if (type === 'D')
 								{
@@ -7547,6 +7769,7 @@ async function reloadDiffs(scrollHitClassName) {
 								firstTD.addEventListener("click", diffMarkerClicked);
 								firstTD.addEventListener("mouseover", overDiffMarker);
 								firstTD.addEventListener("mouseout", outOfDiffMarker);
+								firstTD.classList.add("diffRowGutterMarker");
 								}
 							}
 
@@ -7554,7 +7777,44 @@ async function reloadDiffs(scrollHitClassName) {
 						}
 					}
 
-				markDiffsInScrollbar(scrollHitClassName);
+				// Now look for raw HTML and footnote changes.
+				let elements = document.querySelectorAll('[data-first-line]');
+				if (elements.length > 0)
+					{
+					elements.forEach((element) => 
+						{
+						let first = element.getAttribute('data-first-line');
+						let last = element.getAttribute('data-last-line');
+						if (first !== null && last !== null)
+							{
+							first = parseInt(first, 10);
+							last = parseInt(last, 10);
+							for (let i = 0; i < diffsLen; ++i)
+								{
+								let type = diffs[i].substring(0, 1);
+								let lineNum = diffs[i].substring(1);
+								let lnum = parseInt(lineNum, 10);
+								if (lnum >= first && lnum <= last)
+									{
+									let gutterClass = 'diffGutterMarkerForFootnotes';
+									if (hasClass(element, 'rawHTML'))
+										{
+										gutterClass = 'diffGutterMarker';
+										}
+									else if (hasClass(element, 'mathJaxWrapper'))
+										{
+										gutterClass = 'diffGutterMarkerMathJax';
+										}
+									element.classList.add(gutterClass);
+									element.addEventListener("click", nonBodyMarkerClicked);
+									element.addEventListener("mouseover", overNonBodyMarker);
+									element.addEventListener("mouseout", outOfNonBodyMarker);
+									textDiffChangedLines.push(diffs[i]);
+									}
+								}
+							}
+						});
+					}
 				}
 			}
 		else
@@ -8129,7 +8389,6 @@ if (((typeof usingMathJax !== 'undefined') && usingMathJax) || ((typeof usingMer
 	{
 	ready(checkAndRunMathJaxAndMermaidForPopups);
 	}
-
 </script>
 <script type="text/javascript">
 /**

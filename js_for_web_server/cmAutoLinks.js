@@ -297,9 +297,11 @@ function lolightTokWrapped(kv) {
 
 async function addGitDiffMarkers(cm, firstVisibleLineNum, lastVisibleLineNum, linkerPort) {
 
-	if (!diffMarkersLoaded)
+	document.querySelectorAll('.' + diffScrollMarkerClass).forEach(el => {
+		el.classList.remove('diffScrollMarkerClass');
+		});	
+		if (!diffMarkersLoaded)
 		{
-		//.log("INITIAL DIFF");
 			try {
 				let theAction = 'http://' + mainIP + ':' + linkerPort + '/?req=gitdiffs'
 				+ '&peeraddress=' + encodeURIComponent(peeraddress)
@@ -339,6 +341,8 @@ async function addGitDiffMarkers(cm, firstVisibleLineNum, lastVisibleLineNum, li
 					addDiffScrollMarkers();
 
 					diffMarkersLoaded = true;
+
+					maintainShowHideDiffs();
 					}
 			}
 			catch(error) {
@@ -361,19 +365,21 @@ async function addGitDiffMarkers(cm, firstVisibleLineNum, lastVisibleLineNum, li
 			}
 		// Avoid visiting the same lines twice.
 		rememberGitDiffLinesSeen(firstVisibleLineNum, lastVisibleLineNum);
+		maintainShowHideDiffs();
 		}
 }
 
 // Put markers for changes in the scroll bar.
 async function addDiffScrollMarkers() {
+	// Remove all existing mark elements first.
+	markerMainElement.querySelectorAll('mark').forEach(el => el.remove());
+
 	if (diffLineNumbers.length == 0)
 		{
 		maintainShowHideDiffs();
 		return;
 		}
 
-	// For reload, remove all existing mark elements first.
-	markerMainElement.querySelectorAll('mark').forEach(el => el.remove());
 	
 	let rect = markerMainElement.getBoundingClientRect();
 	let yTop = rect.top;
